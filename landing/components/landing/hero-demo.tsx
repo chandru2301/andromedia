@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useReducedMotion } from "motion/react";
 import { GitPullRequest, Hash, RotateCcw, SquareKanban, type LucideIcon } from "lucide-react";
 
@@ -22,7 +22,14 @@ const KIND_ICON: Record<DemoSourceKind, LucideIcon> = {
 };
 
 export function HeroDemo() {
-  const reduce = useReducedMotion();
+  // Server and first client render must match, so the reduced-motion
+  // preference only applies after hydration (server snapshot is false).
+  const hydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const reduce = useReducedMotion() === true && hydrated;
   const [run, setRun] = useState(0);
   const [animStage, setAnimStage] = useState(0);
   const [typedLen, setTypedLen] = useState(0);

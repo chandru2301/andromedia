@@ -133,7 +133,7 @@ export function WaitlistForm({
           {error}
         </p>
       ) : null}
-      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "submitting"}>
+      <Button type="submit" size="lg" className="w-full bg-mint text-black hover:bg-mint/85 sm:w-auto" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending…" : submitLabel}
       </Button>
     </form>

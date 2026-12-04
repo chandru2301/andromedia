@@ -89,8 +89,8 @@ export function InstallSection() {
           {setup.heading}
         </h2>
 
-        <ol className="mt-10 grid gap-4 lg:grid-cols-[1.4fr_1fr_1fr]">
-          <li className="min-w-0 rounded-xl border border-border bg-card p-5">
+        <ol className="mt-10 grid gap-4 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[auto_1fr]">
+          <li className="min-w-0 rounded-xl lg:row-span-2 border border-border bg-card p-5">
             <StepHeader n={1} {...setup.steps[0]} />
             <ConfigTabs />
           </li>
@@ -100,7 +100,7 @@ export function InstallSection() {
             <div className="mt-4 flex flex-wrap gap-2" aria-hidden="true">
               {(["slack", "git", "jira", "linear", "notion", "zoho"] as const).map((id) => (
                 <span key={id} className="flex size-9 items-center justify-center rounded-md border border-border bg-background">
-                  <IntegrationIcon id={id} size="sm" />
+                  <IntegrationIcon id={id} size="sm" onDark />
                 </span>
               ))}
             </div>

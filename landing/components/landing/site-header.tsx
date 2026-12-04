@@ -44,9 +44,13 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
   const pathname = usePathname();
   const menuId = useId();
 
-  useEffect(() => {
+  // Close the mobile menu on navigation by adjusting state during render
+  // (React's documented alternative to setState in an effect).
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setMenuOpen(false);
-  }, [pathname]);
+  }
 
   useEffect(() => {
     if (!menuOpen) {
@@ -96,7 +100,7 @@ export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
 
         <div className="flex items-center gap-2">
           {forceDark ? null : <ThemeToggle />}
-          <Button asChild size="sm">
+          <Button asChild size="sm" className="bg-mint text-black hover:bg-mint/85">
             <Link href={nav.primaryCta.href}>{nav.primaryCta.label}</Link>
           </Button>
           <Button

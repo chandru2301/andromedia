@@ -12,7 +12,7 @@ export function PricingSection() {
           {homePricing.heading}
         </h2>
 
-        <div className="mt-10 grid gap-4 md:max-w-3xl md:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
           {homePricing.plans.map((plan, index) => (
             <div
               key={plan.name}
@@ -37,7 +37,7 @@ export function PricingSection() {
             </div>
           ))}
         </div>
-        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted-foreground">{homePricing.note}</p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted-foreground">{homePricing.note}</p>
       </div>
     </section>
   );

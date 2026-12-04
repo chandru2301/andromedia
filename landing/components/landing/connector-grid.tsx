@@ -22,7 +22,7 @@ export function ConnectorGrid() {
                 item.brandId === "zoho" ? "border-mint/50" : "border-border",
               )}
             >
-              <IntegrationIcon id={item.brandId} size="md" className="size-6" />
+              <IntegrationIcon id={item.brandId} size="md" className="size-6" onDark />
               <span className="truncate text-sm text-foreground">{item.name}</span>
             </li>
           ))}

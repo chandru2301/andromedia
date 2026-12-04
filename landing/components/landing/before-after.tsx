@@ -52,7 +52,11 @@ export function BeforeAfter() {
           </div>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-xl border border-border">
+        <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-mint/40 px-3 py-1 font-mono text-xs uppercase tracking-wider text-mint">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-mint" />
+          Benchmark in progress
+        </p>
+        <div className="mt-3 overflow-hidden rounded-xl border border-border">
           <table className="w-full table-fixed text-left text-sm">
             <caption className="sr-only">Benchmark: plain agent versus Andro (not yet measured)</caption>
             <thead className="border-b border-border bg-card font-mono text-xs uppercase tracking-wider text-muted-foreground">
@@ -75,10 +79,10 @@ export function BeforeAfter() {
                     {metric}
                   </th>
                   <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground sm:px-4">
-                    {beforeAfter.benchmarkPlaceholder}
+                    <span aria-label="Not yet measured">—</span>
                   </td>
                   <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground sm:px-4">
-                    {beforeAfter.benchmarkPlaceholder}
+                    <span aria-label="Not yet measured">—</span>
                   </td>
                 </tr>
               ))}
