@@ -39,7 +39,7 @@ function NavLink({
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ forceDark = false }: { forceDark?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const menuId = useId();
@@ -76,7 +76,9 @@ export function SiteHeader() {
             alt={siteConfig.name}
             width={107}
             height={20}
-            className="h-5 w-auto [[data-theme='light']_&]:brightness-0"
+            className={
+              forceDark ? "h-5 w-auto" : "h-5 w-auto [[data-theme='light']_&]:brightness-0"
+            }
             priority
           />
         </Link>
@@ -93,7 +95,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          {forceDark ? null : <ThemeToggle />}
           <Button asChild size="sm">
             <Link href={nav.primaryCta.href}>{nav.primaryCta.label}</Link>
           </Button>

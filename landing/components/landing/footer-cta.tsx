@@ -1,40 +1,34 @@
-import Link from "next/link";
-import { Reveal } from "@/components/landing/reveal";
-import { footerCta } from "@/lib/site-content";
+import { WaitlistForm } from "@/components/landing/waitlist-form";
+import { testerCta } from "@/lib/site-content";
 
 export function FooterCta() {
   return (
-    <section className="border-t border-border px-6 py-28">
-      <Reveal className="mx-auto max-w-2xl text-center">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-          {footerCta.eyebrow}
-        </p>
-        <p className="mt-4 rounded-lg border border-border bg-card px-6 py-4 font-mono text-lg text-foreground md:text-xl">
-          {footerCta.command}
-        </p>
-        <p className="mt-5 text-lg text-muted-foreground">{footerCta.heading}</p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          {footerCta.links.map((link) =>
-            link.enabled === false ? (
-              <span
-                key={link.label}
-                className="cursor-not-allowed text-sm text-muted-foreground/50"
-              >
-                {link.label}
-              </span>
-            ) : (
-              <Link
-                key={link.label}
-                href={link.href ?? "#"}
-                className="text-sm text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
-              >
-                {link.label}
-              </Link>
-            ),
-          )}
+    <section id="join" aria-labelledby="join-heading" className="scroll-mt-16 border-t border-border px-5 py-20 sm:px-6 md:py-24">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-widest text-mint">{testerCta.eyebrow}</p>
+          <h2 id="join-heading" className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            {testerCta.heading}
+          </h2>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">{testerCta.body}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
+            {testerCta.contact.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className="text-foreground underline underline-offset-4 hover:text-mint"
+                  {...(link.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                >
+                  {link.label} →
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-      </Reveal>
+        <div className="min-w-0 rounded-xl border border-border bg-card p-5 sm:p-6">
+          <WaitlistForm />
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,164 +1,149 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Search } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import { GitPullRequest, Hash, RotateCcw, SquareKanban, type LucideIcon } from "lucide-react";
 
-type DemoRound = {
-  question: string;
-  answer: string;
-  sources: string[];
+import { homeDemo, type DemoSourceKind } from "@/lib/site-content";
+import { cn } from "@/lib/utils";
+
+/**
+ * Stages: 0 typing the question → 1 tool call running → 2 tool result →
+ * 3 answer streaming in → 4 source chips visible (final).
+ * Reduced motion renders stage 4 immediately with no timers.
+ */
+const FINAL_STAGE = 4;
+const TYPE_MS = 38;
+
+const KIND_ICON: Record<DemoSourceKind, LucideIcon> = {
+  slack: Hash,
+  git: GitPullRequest,
+  jira: SquareKanban,
 };
 
-const ROUNDS: DemoRound[] = [
-  {
-    question: "Which account should we focus on this quarter?",
-    answer: "TechNova — CRM License Renewal, $250k, 92% probability, closing this month.",
-    sources: ["zoho: TechNova — CRM License Renewal", "slack: #accounts, Aug 2"],
-  },
-  {
-    question: "How do we onboard a new client?",
-    answer:
-      "Kickoff call → Jira project from the ONB template → Slack #client-<name> channel. Full steps in the Notion runbook.",
-    sources: ["notion: Client Onboarding SOP", "jira: ONB project template"],
-  },
-  {
-    question: "What did we decide about pricing in July?",
-    answer:
-      "₹10,500/mo for new deals, agreed in #sales-decisions on Aug 14 — supersedes the ₹12,000 still on the pricing page.",
-    sources: ["slack: #sales-decisions, Aug 14", "notion: pricing-v2 — stale"],
-  },
-];
-
-const TYPE_MS = 32;
-const THINK_MS = 550;
-const HOLD_MS = 3200;
-
-type Phase = "typing" | "thinking" | "answering" | "holding";
-
 export function HeroDemo() {
-  const shouldReduceMotion = useReducedMotion();
-  const [roundIndex, setRoundIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>("typing");
-  const [typed, setTyped] = useState("");
+  const reduce = useReducedMotion();
+  const [run, setRun] = useState(0);
+  const [animStage, setAnimStage] = useState(0);
+  const [typedLen, setTypedLen] = useState(0);
+  const [openChip, setOpenChip] = useState<number | null>(0);
 
-  const round = ROUNDS[roundIndex];
+  const stage = reduce ? FINAL_STAGE : animStage;
+  const typed = reduce ? homeDemo.question : homeDemo.question.slice(0, typedLen);
 
-  // One self-contained timer chain per round — deliberately not split across
-  // multiple effects: two effects sharing a single timer ref raced each
-  // other (a phase-change effect's cleanup was cancelling this effect's
-  // still-pending timeout), which froze the animation after the first frame.
   useEffect(() => {
-    let cancelled = false;
-    let timer: ReturnType<typeof setTimeout>;
-    const current = ROUNDS[roundIndex];
+    if (reduce) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const at = (ms: number, fn: () => void) => timers.push(setTimeout(fn, ms));
+    const q = homeDemo.question.length;
 
-    const advanceRound = () => {
-      if (!cancelled) setRoundIndex((i) => (i + 1) % ROUNDS.length);
-    };
+    for (let i = 1; i <= q; i += 1) at(500 + i * TYPE_MS, () => setTypedLen(i));
+    const typedDone = 500 + q * TYPE_MS;
+    at(typedDone + 300, () => setAnimStage(1));
+    at(typedDone + 1300, () => setAnimStage(2));
+    at(typedDone + 1800, () => setAnimStage(3));
+    at(typedDone + 2800, () => setAnimStage(FINAL_STAGE));
 
-    if (shouldReduceMotion) {
-      setTyped(current.question);
-      setPhase("holding");
-      timer = setTimeout(advanceRound, HOLD_MS);
-      return () => {
-        cancelled = true;
-        clearTimeout(timer);
-      };
-    }
+    return () => timers.forEach(clearTimeout);
+  }, [reduce, run]);
 
-    setTyped("");
-    setPhase("typing");
-    let charIndex = 0;
+  const replay = () => {
+    setTypedLen(0);
+    setAnimStage(0);
+    setOpenChip(0);
+    setRun((n) => n + 1);
+  };
 
-    const typeStep = () => {
-      if (cancelled) return;
-      charIndex += 1;
-      setTyped(current.question.slice(0, charIndex));
-      if (charIndex < current.question.length) {
-        timer = setTimeout(typeStep, TYPE_MS);
-        return;
-      }
-      timer = setTimeout(() => {
-        if (cancelled) return;
-        setPhase("thinking");
-        timer = setTimeout(() => {
-          if (cancelled) return;
-          setPhase("answering");
-          timer = setTimeout(() => {
-            if (cancelled) return;
-            setPhase("holding");
-            timer = setTimeout(advanceRound, HOLD_MS);
-          }, 500);
-        }, THINK_MS);
-      }, 400);
-    };
-
-    timer = setTimeout(typeStep, 300);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [roundIndex, shouldReduceMotion]);
-
-  const showAnswer = phase === "answering" || phase === "holding";
+  const open = openChip !== null ? homeDemo.sources[openChip] : null;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_0_0_1px_rgba(255,255,255,0.02),0_40px_80px_-40px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center gap-2 border-b border-border px-4 py-3">
-        <span className="flex size-6 items-center justify-center rounded-md border border-mint/30 bg-mint/10">
-          <Search className="size-3 text-mint" />
+    <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card font-mono text-[13px] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+      <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+        <span className="flex gap-1.5" aria-hidden="true">
+          <span className="size-2.5 rounded-full bg-border" />
+          <span className="size-2.5 rounded-full bg-border" />
+          <span className="size-2.5 rounded-full bg-border" />
         </span>
-        <span className="font-mono text-xs text-muted-foreground">andro.investigate</span>
-        <span className="ml-auto rounded-full border border-border bg-secondary/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-          preview
+        <span className="ml-2 truncate text-xs text-muted-foreground">cursor · agent</span>
+        <span className="ml-auto shrink-0 rounded border border-border px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-muted-foreground">
+          sample
         </span>
       </div>
 
-      <div className="min-h-[220px] px-5 py-6">
-        <div className="flex items-center gap-2 rounded-lg border border-input bg-background px-3 py-2.5">
-          <span className="font-mono text-sm text-foreground">{typed}</span>
-          {phase === "typing" && (
-            <span className="h-4 w-px animate-pulse bg-mint" aria-hidden="true" />
-          )}
-        </div>
+      <div className="min-h-[340px] space-y-4 px-4 py-4 sm:px-5">
+        <p className="break-words text-foreground">
+          <span className="text-mint">›</span> {typed}
+          {stage === 0 && !reduce ? (
+            <span className="ml-0.5 inline-block h-4 w-[7px] translate-y-0.5 animate-pulse bg-mint" aria-hidden="true" />
+          ) : null}
+        </p>
 
-        <div className="mt-4 min-h-[120px]">
-          {phase === "thinking" && (
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-              <span className="flex gap-1">
-                <span className="size-1 animate-bounce rounded-full bg-mint [animation-delay:-0.2s]" />
-                <span className="size-1 animate-bounce rounded-full bg-mint [animation-delay:-0.1s]" />
-                <span className="size-1 animate-bounce rounded-full bg-mint" />
-              </span>
-              grounding against your indexed sources…
-            </div>
-          )}
+        {stage >= 1 ? (
+          <div className="space-y-1 rounded-md border border-border bg-background px-3 py-2.5 text-xs">
+            <p className="break-all text-muted-foreground">
+              <span className="text-mint">⏵ {homeDemo.tool}</span> {homeDemo.toolArgs}
+            </p>
+            <p className="text-muted-foreground">
+              {stage === 1 ? (
+                <span className="animate-pulse">searching slack, git, jira…</span>
+              ) : (
+                <>✓ {homeDemo.toolResult}</>
+              )}
+            </p>
+          </div>
+        ) : null}
 
-          <AnimatePresence mode="wait">
-            {showAnswer && (
-              <motion.div
-                key={roundIndex}
-                initial={shouldReduceMotion ? undefined : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-              >
-                <p className="text-sm leading-relaxed text-foreground">{round.answer}</p>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {round.sources.map((source) => (
-                    <li
-                      key={source}
-                      className="rounded-md border border-border bg-secondary px-2 py-1 font-mono text-[10px] text-muted-foreground"
+        {stage >= 3 ? (
+          <p className="font-sans text-sm leading-relaxed text-foreground">{homeDemo.answer}</p>
+        ) : null}
+
+        {stage >= 4 ? (
+          <div className="space-y-2">
+            <ul className="flex flex-wrap gap-2" aria-label="Sources">
+              {homeDemo.sources.map((source, index) => {
+                const Icon = KIND_ICON[source.kind];
+                const active = openChip === index;
+                return (
+                  <li key={source.label}>
+                    <button
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setOpenChip(active ? null : index)}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint",
+                        active
+                          ? "border-mint/60 bg-mint/10 text-foreground"
+                          : "border-border bg-secondary text-muted-foreground hover:border-mint/40 hover:text-foreground",
+                      )}
                     >
-                      {source}
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+                      <Icon className="size-3.5 text-mint" aria-hidden="true" />
+                      {source.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+            {open ? (
+              <div className="rounded-md border border-border bg-background px-3 py-2 text-xs leading-relaxed">
+                <p className="text-muted-foreground">{open.meta}</p>
+                <p className="mt-1 break-words text-foreground">{open.excerpt}</p>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      <div className="flex items-center justify-between border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
+        <span>Illustrative sample. Click a source to preview it.</span>
+        {!reduce ? (
+          <button
+            type="button"
+            onClick={replay}
+            className="inline-flex items-center gap-1 rounded px-1.5 py-1 hover:text-foreground focus-visible:outline-2 focus-visible:outline-mint"
+          >
+            <RotateCcw className="size-3" aria-hidden="true" /> replay
+          </button>
+        ) : null}
       </div>
     </div>
   );

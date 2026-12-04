@@ -10,6 +10,8 @@ export interface NotifyPayload {
   name: string;
   company?: string;
   role?: string;
+  teamSize?: string;
+  stack?: string;
   userId?: string;
   context?: string;
   rating?: number | string;
@@ -55,6 +57,8 @@ export async function sendNotifyEmail(payload: NotifyPayload): Promise<void> {
     `email: ${payload.email}`,
     payload.company ? `company: ${payload.company}` : null,
     payload.role ? `role: ${payload.role}` : null,
+    payload.teamSize ? `teamSize: ${payload.teamSize}` : null,
+    payload.stack ? `stack: ${payload.stack}` : null,
     payload.userId ? `userId: ${payload.userId}` : null,
     payload.context ? `context: ${payload.context}` : null,
     payload.rating != null && payload.rating !== "" ? `rating: ${payload.rating}` : null,
@@ -89,6 +93,8 @@ export async function appendSheetRow(payload: NotifyPayload): Promise<void> {
     name: payload.name,
     company: payload.company ?? "",
     role: payload.role ?? "",
+    teamSize: payload.teamSize ?? "",
+    stack: payload.stack ?? "",
     userId: payload.userId ?? "",
     context: payload.context ?? "",
     rating: payload.rating ?? "",

@@ -79,13 +79,14 @@ export const desktopRelease = {
 
 export const nav = {
   links: [
-    { label: "How it works", href: "/#how-it-works" },
-    { label: "Sources", href: "/#sources" },
+    { label: "Demo", href: "/#demo" },
+    { label: "Install", href: "/#install" },
+    { label: "Sources", href: "/#integrations" },
+    { label: "Trust", href: "/#trust" },
+    { label: "Pricing", href: "/#pricing" },
     { label: "Docs", href: siteConfig.docsUrl },
-    { label: "FAQ", href: siteConfig.faqUrl },
-    { label: "Download", href: siteConfig.downloadUrl },
   ],
-  primaryCta: { label: "Try Andro", href: siteConfig.trialUrl },
+  primaryCta: { label: "Install free", href: "/#install" },
 };
 
 export const hero = {
@@ -190,6 +191,205 @@ export const trust = {
   ],
   setupHref: siteConfig.setupGuidePath,
   setupLabel: "Read the setup guide",
+};
+
+/* ------------------------------------------------------------------ */
+/* Homepage (app/page.tsx): one job — get a dev to install the MCP     */
+/* ------------------------------------------------------------------ */
+
+const MCP_ENV = {
+  ANDRO_BASE_URL: "http://localhost:8083",
+  ANDRO_SERVICE: "local",
+};
+
+/**
+ * Mirrors buildClaudeSnippet() in hooks/use-andro-config.tsx (stdio transport),
+ * with the machine-specific path replaced by a placeholder.
+ * TODO: replace the path placeholder with a published package (e.g. npx) once one exists.
+ */
+const MCP_SERVER_PATH = "<path-to-andro-mcp>/server.js";
+
+export const mcpSnippets = [
+  {
+    id: "cursor",
+    label: "Cursor",
+    hint: "Add to .cursor/mcp.json (project) or ~/.cursor/mcp.json (global)",
+    code: JSON.stringify(
+      { mcpServers: { andro: { command: "node", args: [MCP_SERVER_PATH], env: MCP_ENV } } },
+      null,
+      2,
+    ),
+  },
+  {
+    id: "claude-code",
+    label: "Claude Code",
+    hint: "Run once in your terminal",
+    code: [
+      "claude mcp add andro \\",
+      `  -e ANDRO_BASE_URL=${MCP_ENV.ANDRO_BASE_URL} \\`,
+      `  -e ANDRO_SERVICE=${MCP_ENV.ANDRO_SERVICE} \\`,
+      `  -- node ${MCP_SERVER_PATH}`,
+    ].join("\n"),
+  },
+];
+
+export const homeHero = {
+  eyebrow: "MCP server for Cursor & Claude Code",
+  headline: "Your coding agent finally knows why.",
+  sub: "Slack, Git, Jira, Linear and Zoho → Cursor & Claude Code. Ask “why was this built this way?” and get the thread, commit and ticket as proof.",
+  primaryCta: { label: "Install free", href: "#install" },
+  // TODO: demo video isn't ready. Point this at the real video (or a modal) when it ships.
+  secondaryCta: { label: "Watch 60s demo", href: "#demo" },
+  note: "Free tier · no card · about 2 minutes",
+};
+
+export type DemoSourceKind = "slack" | "git" | "jira";
+
+export const homeDemo = {
+  question: "why is this timeout 15 min?",
+  tool: "andro_investigate",
+  toolArgs: '{ query: "why is the export timeout 15 min?" }',
+  toolResult: "4 sources searched · 3 cited",
+  answer:
+    "Raised from 30s to 15 min in PR #412 after bulk exports for large Zoho orgs kept failing. The thread agreed on 15 min as a ceiling; ENG-218 tracks pagination so it can come back down.",
+  // Illustrative sample content, not a real customer record.
+  sources: [
+    {
+      kind: "slack",
+      label: "Slack thread",
+      meta: "#eng-integrations · Mar 3",
+      excerpt: "“exports for the big Zoho orgs die at 30s. Can we go to 15 min until we paginate?”",
+    },
+    {
+      kind: "git",
+      label: "PR #412",
+      meta: "commit a41c9e2",
+      excerpt: "fix(export): raise EXPORT_TIMEOUT to 15m for bulk Zoho sync",
+    },
+    {
+      kind: "jira",
+      label: "ENG-218",
+      meta: "Jira · Open",
+      excerpt: "Paginate bulk export so the timeout can be reduced",
+    },
+  ] as { kind: DemoSourceKind; label: string; meta: string; excerpt: string }[],
+};
+
+export const beforeAfter = {
+  heading: "Five searches and a guess, or one cited answer.",
+  before: {
+    label: "Plain agent + connectors",
+    steps: [
+      'grep -rn "TIMEOUT" src/',
+      'git log -S"900000" --oneline',
+      'slack.search "timeout"',
+      'jira.search "timeout export"',
+      'slack.search "15 min"',
+    ],
+    ending: "Best guess: probably a slow upstream API. (unverified, no source found)",
+  },
+  after: {
+    label: "With Andro",
+    call: "andro_investigate",
+    answer: "Raised in PR #412 for bulk Zoho exports; agreed in Slack, tracked in ENG-218.",
+    chips: ["Slack thread", "PR #412", "ENG-218"],
+  },
+  benchmarkPlaceholder: "— (benchmark coming)",
+  metrics: ["Accuracy", "Time to answer", "Tokens used"],
+  benchmarkNote:
+    "We’re benchmarking against plain Claude Code + official connectors. Numbers get published here once measured, not before.",
+};
+
+export const setup = {
+  eyebrow: "Setup · about 2 minutes",
+  heading: "Install in three steps.",
+  steps: [
+    {
+      title: "Copy the MCP config",
+      body: "Pick your client. Replace the path placeholder with where andro-mcp lives on your machine.",
+    },
+    {
+      title: "Connect your tools",
+      body: "In Andro: Sources → Configure → Test → Index. Read-only access, a couple of minutes each.",
+    },
+    { title: "Ask a why question", body: "In Cursor or Claude Code, ask your agent:" },
+  ],
+  prompt: "Why is the export timeout 15 minutes? Use andro_investigate.",
+  appCta: { label: "Open Andro", href: siteConfig.trialUrl },
+  docsCta: { label: "Full setup docs", href: siteConfig.docsUrl },
+};
+
+export const integrationsRow = {
+  label: "Connects to",
+  items: [
+    { brandId: "slack", name: "Slack" },
+    { brandId: "git", name: "GitHub / Git" },
+    { brandId: "jira", name: "Jira" },
+    { brandId: "linear", name: "Linear" },
+    { brandId: "notion", name: "Notion" },
+    { brandId: "zoho", name: "Zoho" },
+  ] as { brandId: Exclude<BrandId, "salesforce" | "hubspot">; name: string }[],
+  note: "Zoho is a first-class connector, built for the Indian SaaS stack.",
+};
+
+export const homeTrust = {
+  eyebrow: "Trust",
+  heading: "Runs where you run it.",
+  points: [
+    {
+      title: "Self-host",
+      body: "The index, ingestion jobs and API run as a service you deploy: Docker Compose or your own host. There is no Andro-hosted data plane.",
+    },
+    {
+      title: "What is stored",
+      body: "Text chunks and metadata (author, timestamp, link) from the sources you connect, in a local index on your host. Connectors use read-only access.",
+    },
+    {
+      title: "What leaves your machine",
+      body: "Only the snippets retrieved for a question go to the chat model provider you configure (Groq or OpenRouter today). Nothing else is sent to Andro.",
+    },
+  ],
+  setupHref: siteConfig.setupGuidePath,
+  setupLabel: "Self-host guide",
+};
+
+export const homePricing = {
+  eyebrow: "Pricing",
+  heading: "Free to start. One plan for the team.",
+  plans: [
+    {
+      name: "Free",
+      price: "₹0",
+      per: "forever",
+      features: ["2 connectors", "Cited answers", "MCP server", "Local-first, self-host"],
+    },
+    {
+      name: "Team",
+      price: "TBD",
+      per: "per team",
+      features: [
+        "All connectors incl. Zoho",
+        "Conflict detection & supersession",
+        "Permission-aware answers",
+        "Full MCP tool set",
+      ],
+    },
+  ],
+  note: "Meant to be priced per team, not per seat, so adding an engineer doesn’t change your bill. Final Team price is set with our first 20 teams.",
+};
+
+export const testerCta = {
+  eyebrow: "Early access",
+  heading: "Join the first 20 teams.",
+  body: "Free forever for the first 20 teams, plus a direct line to the founder. You tell us what breaks, we fix it that week.",
+  submitLabel: "Request a spot",
+  success: "You’re in the queue. The founder will email you personally.",
+  teamSizes: ["1–4", "5–10", "11–30", "31+"],
+  stackPlaceholder: "Cursor, Slack, Linear, Zoho…",
+  contact: [
+    { label: "Email the founder", href: `mailto:${siteConfig.feedbackEmail}` },
+    { label: "DM on LinkedIn", href: siteConfig.linkedinUrl },
+  ],
 };
 
 export type ConnectorStatus = "available" | "soon";

@@ -14,6 +14,8 @@ interface WaitlistBody {
   email?: string;
   company?: string;
   role?: string;
+  teamSize?: string;
+  stack?: string;
   notes?: string;
   website?: string; // honeypot
 }
@@ -64,12 +66,17 @@ export async function POST(request: Request) {
   const company = typeof body.company === "string" ? body.company.trim() : "";
   const role = typeof body.role === "string" ? body.role.trim() : "";
   const notes = typeof body.notes === "string" ? body.notes.trim() : "";
+  const teamSize = typeof body.teamSize === "string" ? body.teamSize.trim() : "";
+  const stack = typeof body.stack === "string" ? body.stack.trim() : "";
 
   if (!name || name.length < 2) {
     return NextResponse.json({ error: "name is required" }, { status: 400 });
   }
   if (!email || !isValidEmail(email)) {
     return NextResponse.json({ error: "valid email is required" }, { status: 400 });
+  }
+  if (teamSize.length > 20 || stack.length > 300) {
+    return NextResponse.json({ error: "teamSize or stack is too long" }, { status: 400 });
   }
   if (notes.length > 2000) {
     return NextResponse.json({ error: "notes are too long" }, { status: 400 });
@@ -95,6 +102,8 @@ export async function POST(request: Request) {
       name,
       company: company || undefined,
       role: role || undefined,
+      teamSize: teamSize || undefined,
+      stack: stack || undefined,
       notes: notes || undefined,
       userId,
       context: "waitlist",

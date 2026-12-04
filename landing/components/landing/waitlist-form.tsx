@@ -5,24 +5,25 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { testerCta } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
-
-const ROLES = ["Founder", "Eng", "Sales", "Other"] as const;
 
 interface WaitlistFormProps {
   className?: string;
   submitLabel?: string;
 }
 
+const selectClass =
+  "flex h-9 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:border-mint";
+
 export function WaitlistForm({
   className,
-  submitLabel = "Join the waitlist",
+  submitLabel = testerCta.submitLabel,
 }: WaitlistFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [company, setCompany] = useState("");
-  const [role, setRole] = useState("");
-  const [notes, setNotes] = useState("");
+  const [teamSize, setTeamSize] = useState("");
+  const [stack, setStack] = useState("");
   const [website, setWebsite] = useState("");
   const [status, setStatus] = useState<"idle" | "submitting" | "done" | "error">("idle");
   const [error, setError] = useState<string | null>(null);
@@ -35,23 +36,26 @@ export function WaitlistForm({
       const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, company, role, notes, website }),
+        body: JSON.stringify({ name, email, teamSize, stack, website }),
       });
       const data = (await response.json().catch(() => ({}))) as { error?: string };
       if (!response.ok) {
-        throw new Error(data.error || "Could not join waitlist");
+        throw new Error(data.error || "Could not submit. Try again or email us.");
       }
       setStatus("done");
     } catch (err) {
       setStatus("error");
-      setError(err instanceof Error ? err.message : "Could not join waitlist");
+      setError(err instanceof Error ? err.message : "Could not submit. Try again or email us.");
     }
   };
 
   if (status === "done") {
     return (
-      <p className={cn("text-sm leading-relaxed text-muted-foreground", className)}>
-        You’re on the list — we’ll email you when billing is live.
+      <p
+        role="status"
+        className={cn("font-mono text-sm leading-relaxed text-mint", className)}
+      >
+        ✓ {testerCta.success}
       </p>
     );
   }
@@ -64,6 +68,7 @@ export function WaitlistForm({
           <Input
             id="waitlist-name"
             required
+            minLength={2}
             autoComplete="name"
             value={name}
             onChange={(event) => setName(event.target.value)}
@@ -71,7 +76,7 @@ export function WaitlistForm({
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="waitlist-email">Email</Label>
+          <Label htmlFor="waitlist-email">Work email</Label>
           <Input
             id="waitlist-email"
             type="email"
@@ -83,45 +88,34 @@ export function WaitlistForm({
           />
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
         <div className="space-y-2">
-          <Label htmlFor="waitlist-company">Company / team (optional)</Label>
-          <Input
-            id="waitlist-company"
-            autoComplete="organization"
-            value={company}
-            onChange={(event) => setCompany(event.target.value)}
-            placeholder="Acme"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="waitlist-role">Role (optional)</Label>
+          <Label htmlFor="waitlist-team-size">Engineers</Label>
           <select
-            id="waitlist-role"
-            value={role}
-            onChange={(event) => setRole(event.target.value)}
-            className="flex h-9 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground"
+            id="waitlist-team-size"
+            required
+            value={teamSize}
+            onChange={(event) => setTeamSize(event.target.value)}
+            className={selectClass}
           >
-            <option value="">Select</option>
-            {ROLES.map((option) => (
+            <option value="">Team size</option>
+            {testerCta.teamSizes.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
           </select>
         </div>
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="waitlist-notes">What do you need Andro for? (optional)</Label>
-        <textarea
-          id="waitlist-notes"
-          rows={3}
-          maxLength={2000}
-          value={notes}
-          onChange={(event) => setNotes(event.target.value)}
-          className="flex w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-          placeholder="CRM follow-ups, deal risk, onboarding…"
-        />
+        <div className="space-y-2">
+          <Label htmlFor="waitlist-stack">Your stack</Label>
+          <Input
+            id="waitlist-stack"
+            maxLength={300}
+            value={stack}
+            onChange={(event) => setStack(event.target.value)}
+            placeholder={testerCta.stackPlaceholder}
+          />
+        </div>
       </div>
       {/* Honeypot */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -134,9 +128,13 @@ export function WaitlistForm({
           onChange={(event) => setWebsite(event.target.value)}
         />
       </div>
-      {error ? <p className="text-sm text-destructive">{error}</p> : null}
-      <Button type="submit" className="w-full sm:w-auto" disabled={status === "submitting"}>
-        {status === "submitting" ? "Joining…" : submitLabel}
+      {error ? (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+      <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={status === "submitting"}>
+        {status === "submitting" ? "Sending…" : submitLabel}
       </Button>
     </form>
   );
