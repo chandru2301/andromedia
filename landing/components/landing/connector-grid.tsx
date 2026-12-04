@@ -1,33 +1,33 @@
 import { IntegrationIcon } from "@/components/app-shell/integration-icon";
 import { integrationsRow } from "@/lib/site-content";
-import { cn } from "@/lib/utils";
 
+/** One quiet line of logos between two hairlines. Zoho gets the highlighter. */
 export function ConnectorGrid() {
   return (
-    <section
-      id="integrations"
-      aria-labelledby="integrations-heading"
-      className="scroll-mt-16 border-t border-border px-5 py-16 sm:px-6"
-    >
-      <div className="mx-auto max-w-6xl">
-        <h2 id="integrations-heading" className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+    <section id="integrations" aria-labelledby="integrations-heading" className="scroll-mt-16 bg-mist px-5 sm:px-8">
+      <div className="mx-auto grid max-w-[88rem] gap-6 border-y border-ink/15 py-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-24">
+        <h2 id="integrations-heading" className="max-w-sm text-lg font-medium leading-snug text-ink">
           {integrationsRow.label}
         </h2>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {integrationsRow.items.map((item) => (
-            <li
-              key={item.brandId}
-              className={cn(
-                "flex items-center gap-2.5 rounded-lg border bg-card px-3 py-3",
-                item.brandId === "zoho" ? "border-mint/50" : "border-border",
-              )}
-            >
-              <IntegrationIcon id={item.brandId} size="md" className="size-6" onDark />
-              <span className="truncate text-sm text-foreground">{item.name}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-sm text-muted-foreground">{integrationsRow.note}</p>
+        <div>
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-4">
+            {integrationsRow.items.map((item) => (
+              <li key={item.brandId} className="flex items-center gap-2.5">
+                <IntegrationIcon id={item.brandId} size="md" className="size-6" />
+                <span
+                  className={
+                    item.brandId === "zoho"
+                      ? "bg-[linear-gradient(transparent_58%,#ffc53d_58%,#ffc53d_92%,transparent_92%)] px-0.5 text-base font-semibold text-ink"
+                      : "text-base font-medium text-ink"
+                  }
+                >
+                  {item.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-4 text-[15px] text-graphite">{integrationsRow.note}</p>
+        </div>
       </div>
     </section>
   );

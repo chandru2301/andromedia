@@ -1,50 +1,90 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+
 import { beforeAfter } from "@/lib/site-content";
+
+/**
+ * One search line. As the section scrolls through, each line is struck out in
+ * turn: five dead ends, then the guess. Without motion, lines are struck at once.
+ */
+function SearchLine({
+  step,
+  index,
+  total,
+  progress,
+  reduce,
+}: {
+  step: string;
+  index: number;
+  total: number;
+  progress: MotionValue<number>;
+  reduce: boolean;
+}) {
+  const start = 0.18 + (index / total) * 0.4;
+  const scaleX = useTransform(progress, [start, start + 0.08], [0, 1]);
+  return (
+    <li className="relative w-fit max-w-full font-code text-[13px] leading-[2.1] text-[#aab2c2] sm:text-sm">
+      <code className="break-all">{step}</code>
+      <motion.span
+        aria-hidden="true"
+        style={reduce ? undefined : { scaleX }}
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-px origin-left bg-[#aab2c2]"
+      />
+    </li>
+  );
+}
 
 export function BeforeAfter() {
   const { before, after } = beforeAfter;
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion() === true;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const guessOpacity = useTransform(scrollYProgress, [0.55, 0.7], [0, 1]);
+
   return (
-    <section aria-labelledby="before-after-heading" className="border-t border-border px-5 py-20 sm:px-6">
-      <div className="mx-auto max-w-6xl">
+    <section ref={ref} aria-labelledby="before-after-heading" className="andro-ink bg-night px-5 pb-24 pt-20 sm:px-8 md:pb-32 md:pt-28">
+      <div className="mx-auto max-w-[88rem]">
         <h2
           id="before-after-heading"
-          className="max-w-2xl text-balance text-2xl font-semibold tracking-tight sm:text-3xl"
+          className="max-w-[18ch] text-balance font-display text-[clamp(2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
         >
           {beforeAfter.heading}
         </h2>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          <div className="min-w-0 rounded-xl border border-border bg-card p-5 font-mono text-[13px]">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground">{before.label}</p>
-            <ol className="mt-4 space-y-1.5">
+        <div className="mt-14 grid gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-24">
+          <div className="min-w-0">
+            <h3 className="text-base font-medium text-foreground">{before.label}</h3>
+            <ol className="mt-5 space-y-0">
               {before.steps.map((step, i) => (
-                <li key={step} className="flex gap-3 text-muted-foreground">
-                  <span aria-hidden="true" className="w-3 shrink-0 text-right">
-                    {i + 1}
-                  </span>
-                  <code className="min-w-0 break-all">{step}</code>
-                </li>
+                <SearchLine
+                  key={step}
+                  step={step}
+                  index={i}
+                  total={before.steps.length}
+                  progress={scrollYProgress}
+                  reduce={reduce}
+                />
               ))}
             </ol>
-            <p className="mt-4 rounded-md border border-dashed border-border px-3 py-2 text-foreground">
+            <motion.p
+              style={reduce ? undefined : { opacity: guessOpacity }}
+              className="mt-6 max-w-md border-l border-white/25 pl-4 text-[17px] leading-relaxed"
+            >
               {before.ending}
-            </p>
+            </motion.p>
           </div>
 
-          <div className="min-w-0 rounded-xl border border-mint/40 bg-card p-5 font-mono text-[13px]">
-            <p className="text-xs uppercase tracking-widest text-mint">{after.label}</p>
-            <p className="mt-4 text-muted-foreground">
-              <span className="text-mint">⏵ {after.call}</span>
-              <span aria-hidden="true"> ×1</span>
-            </p>
-            <p className="mt-4 rounded-md border border-border bg-background px-3 py-2 font-sans text-sm leading-relaxed text-foreground">
+          <div className="min-w-0 border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+            <h3 className="text-base font-medium text-foreground">{after.label}</h3>
+            <p className="mt-5 font-code text-sm text-amber">{after.call}</p>
+            <p className="mt-3 font-display text-[clamp(1.5rem,2.4vw,2.1rem)] font-medium leading-[1.2] tracking-[-0.02em]">
               {after.answer}
             </p>
-            <ul className="mt-3 flex flex-wrap gap-2">
+            <ul className="mt-6 flex flex-wrap gap-2">
               {after.chips.map((chip) => (
-                <li
-                  key={chip}
-                  className="rounded-md border border-border bg-secondary px-2 py-1 text-xs text-muted-foreground"
-                >
+                <li key={chip} className="rounded-full border border-white/25 px-3 py-1 text-[14px]">
                   {chip}
                 </li>
               ))}
@@ -52,44 +92,17 @@ export function BeforeAfter() {
           </div>
         </div>
 
-        <p className="mt-8 inline-flex items-center gap-2 rounded-full border border-mint/40 px-3 py-1 font-mono text-xs uppercase tracking-wider text-mint">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-mint" />
-          Benchmark in progress
-        </p>
-        <div className="mt-3 overflow-hidden rounded-xl border border-border">
-          <table className="w-full table-fixed text-left text-sm">
-            <caption className="sr-only">Benchmark: plain agent versus Andro (not yet measured)</caption>
-            <thead className="border-b border-border bg-card font-mono text-xs uppercase tracking-wider text-muted-foreground">
-              <tr>
-                <th scope="col" className="px-3 py-2 font-normal sm:px-4">
-                  Metric
-                </th>
-                <th scope="col" className="px-3 py-2 font-normal sm:px-4">
-                  Plain
-                </th>
-                <th scope="col" className="px-3 py-2 font-normal text-mint sm:px-4">
-                  Andro
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {beforeAfter.metrics.map((metric) => (
-                <tr key={metric} className="border-b border-border last:border-0">
-                  <th scope="row" className="px-3 py-2.5 font-normal text-foreground sm:px-4">
-                    {metric}
-                  </th>
-                  <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground sm:px-4">
-                    <span aria-label="Not yet measured">—</span>
-                  </td>
-                  <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground sm:px-4">
-                    <span aria-label="Not yet measured">—</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-20 max-w-4xl">
+          <p className="text-[15px] leading-relaxed text-muted-foreground">{beforeAfter.benchmarkNote}</p>
+          <dl className="mt-4 grid gap-x-8 sm:grid-cols-3">
+            {beforeAfter.metrics.map((metric) => (
+              <div key={metric} className="border-t border-white/20 py-3">
+                <dt className="text-[15px] font-medium">{metric}</dt>
+                <dd className="mt-1 text-[15px] text-muted-foreground">{beforeAfter.benchmarkPlaceholder}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">{beforeAfter.benchmarkNote}</p>
       </div>
     </section>
   );

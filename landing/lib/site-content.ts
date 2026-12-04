@@ -81,7 +81,6 @@ export const nav = {
   links: [
     { label: "Demo", href: "/#demo" },
     { label: "Install", href: "/#install" },
-    { label: "Sources", href: "/#integrations" },
     { label: "Trust", href: "/#trust" },
     { label: "Pricing", href: "/#pricing" },
     { label: "Docs", href: siteConfig.docsUrl },
@@ -233,46 +232,57 @@ export const mcpSnippets = [
   },
 ];
 
+/** Short single-line form of the Claude Code command, built from the same values. */
+export const claudeOneLiner = `claude mcp add andro -e ANDRO_BASE_URL=${MCP_ENV.ANDRO_BASE_URL} -e ANDRO_SERVICE=${MCP_ENV.ANDRO_SERVICE} -- node ${MCP_SERVER_PATH}`;
+
 export const homeHero = {
-  eyebrow: "MCP server for Cursor & Claude Code",
   headline: "Your coding agent finally knows why.",
-  sub: "Slack, Git, Jira, Linear and Zoho → Cursor & Claude Code. Ask “why was this built this way?” and get the thread, commit and ticket as proof.",
+  sub: "Connect Slack, Git, Jira, Linear and Zoho to Cursor and Claude Code. Ask why something was built that way and get the thread, commit and ticket as proof.",
   primaryCta: { label: "Install free", href: "#install" },
   // TODO: demo video isn't ready. Point this at the real video (or a modal) when it ships.
   secondaryCta: { label: "Watch 60s demo", href: "#demo" },
-  note: "Free tier · no card · about 2 minutes",
+  note: "Free tier, no card, about two minutes.",
 };
 
 export type DemoSourceKind = "slack" | "git" | "jira";
 
+// Illustrative sample content, not a real customer record.
 export const homeDemo = {
+  file: "export-job.ts",
   question: "why is this timeout 15 min?",
   tool: "andro_investigate",
-  toolArgs: '{ query: "why is the export timeout 15 min?" }',
-  toolResult: "4 sources searched · 3 cited",
+  toolArgs: '{ query: "why is the export TIMEOUT 15 * 60?" }',
+  toolResult: "Searched 4 sources, cited 3",
+  blame: {
+    author: "R. Menon",
+    when: "Mar 3",
+    summary: "fix(export): raise timeout for bulk Zoho sync",
+  },
   answer:
     "Raised from 30s to 15 min in PR #412 after bulk exports for large Zoho orgs kept failing. The thread agreed on 15 min as a ceiling; ENG-218 tracks pagination so it can come back down.",
-  // Illustrative sample content, not a real customer record.
   sources: [
     {
       kind: "slack",
       label: "Slack thread",
-      meta: "#eng-integrations · Mar 3",
-      excerpt: "“exports for the big Zoho orgs die at 30s. Can we go to 15 min until we paginate?”",
+      meta: "#eng-integrations, Mar 3",
+      from: "Asha K.",
+      excerpt: "exports for the big Zoho orgs die at 30s. Can we go to 15 min until we paginate?",
     },
     {
       kind: "git",
       label: "PR #412",
       meta: "commit a41c9e2",
+      from: "R. Menon",
       excerpt: "fix(export): raise EXPORT_TIMEOUT to 15m for bulk Zoho sync",
     },
     {
       kind: "jira",
       label: "ENG-218",
-      meta: "Jira · Open",
+      meta: "Jira, open",
+      from: "R. Menon",
       excerpt: "Paginate bulk export so the timeout can be reduced",
     },
-  ] as { kind: DemoSourceKind; label: string; meta: string; excerpt: string }[],
+  ] as { kind: DemoSourceKind; label: string; meta: string; from: string; excerpt: string }[],
 };
 
 export const beforeAfter = {
@@ -301,8 +311,7 @@ export const beforeAfter = {
 };
 
 export const setup = {
-  eyebrow: "Setup · about 2 minutes",
-  heading: "Install in three steps.",
+  heading: "Two minutes to your first cited answer.",
   steps: [
     {
       title: "Copy the MCP config",
@@ -320,7 +329,7 @@ export const setup = {
 };
 
 export const integrationsRow = {
-  label: "Connects to",
+  label: "Reads from the tools where decisions get made.",
   items: [
     { brandId: "slack", name: "Slack" },
     { brandId: "git", name: "GitHub / Git" },
@@ -333,8 +342,7 @@ export const integrationsRow = {
 };
 
 export const homeTrust = {
-  eyebrow: "Trust",
-  heading: "Runs where you run it.",
+  heading: "The index lives on your host, not ours.",
   points: [
     {
       title: "Self-host",
@@ -354,8 +362,7 @@ export const homeTrust = {
 };
 
 export const homePricing = {
-  eyebrow: "Pricing",
-  heading: "Free to start. One plan for the team.",
+  heading: "Free to start, then one price per team.",
   plans: [
     {
       name: "Free",
@@ -379,7 +386,6 @@ export const homePricing = {
 };
 
 export const testerCta = {
-  eyebrow: "Early access",
   heading: "Join the first 20 teams.",
   body: "Free forever for the first 20 teams, plus a direct line to the founder. You tell us what breaks, we fix it that week.",
   submitLabel: "Request a spot",

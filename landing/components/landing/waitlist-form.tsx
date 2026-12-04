@@ -53,9 +53,9 @@ export function WaitlistForm({
     return (
       <p
         role="status"
-        className={cn("font-mono text-sm leading-relaxed text-mint", className)}
+        className={cn("text-lg leading-relaxed text-foreground", className)}
       >
-        ✓ {testerCta.success}
+        {testerCta.success}
       </p>
     );
   }
@@ -133,7 +133,7 @@ export function WaitlistForm({
           {error}
         </p>
       ) : null}
-      <Button type="submit" size="lg" className="w-full bg-mint text-black hover:bg-mint/85 sm:w-auto" disabled={status === "submitting"}>
+      <Button type="submit" size="lg" className="h-12 w-full bg-amber px-6 text-base font-semibold text-ink hover:bg-[#ffd264] sm:w-auto" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending…" : submitLabel}
       </Button>
     </form>

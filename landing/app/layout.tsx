@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, IBM_Plex_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Geist,
+  IBM_Plex_Mono,
+  Instrument_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 import { ClerkProviderRoot } from "@/components/clerk-provider-root";
 import { ThemeProviderRoot } from "@/components/theme-provider-root";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -16,6 +22,24 @@ const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+});
+
+// Homepage identity: Bricolage Grotesque for display, Instrument Sans for body,
+// JetBrains Mono only inside code and the product shot.
+const display = Bricolage_Grotesque({
+  variable: "--nf-display",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
+const body = Instrument_Sans({
+  variable: "--nf-body",
+  subsets: ["latin"],
+});
+
+const code = JetBrains_Mono({
+  variable: "--nf-code",
+  subsets: ["latin"],
 });
 
 const siteUrl = getSiteUrl();
@@ -80,7 +104,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${plexMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${plexMono.variable} ${display.variable} ${body.variable} ${code.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
