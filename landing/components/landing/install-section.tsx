@@ -4,19 +4,19 @@ import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy } from "lucide-react";
 
-import { claudeOneLiner, mcpSnippets, setup } from "@/lib/site-content";
+import { mcpSnippets, setup } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
 const claude = mcpSnippets.find((s) => s.id === "claude-code")!;
 const cursor = mcpSnippets.find((s) => s.id === "cursor")!;
 
-// Claude Code leads with a short one-liner; Cursor gets the mcp.json.
+// Claude Code gets the multi-line shell command (one flag per line); Cursor gets the mcp.json.
 const tabs = [
-  { id: claude.id, label: claude.label, hint: claude.hint, code: claudeOneLiner, wrap: true },
-  { id: cursor.id, label: cursor.label, hint: cursor.hint, code: cursor.code, wrap: false },
+  { id: claude.id, label: claude.label, hint: claude.hint, code: claude.code },
+  { id: cursor.id, label: cursor.label, hint: cursor.hint, code: cursor.code },
 ];
 
-function CodeBlock({ code, wrap, label }: { code: string; wrap: boolean; label: string }) {
+function CodeBlock({ code, label }: { code: string; label: string }) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -30,27 +30,27 @@ function CodeBlock({ code, wrap, label }: { code: string; wrap: boolean; label: 
   };
 
   return (
-    <div className="relative rounded-lg bg-night text-[#e6e9ef]">
+    <div className="rounded-lg bg-night text-[#e6e9ef]">
+      {/* The button sits in its own row above the code so it can never cover text. */}
+      <div className="flex justify-end px-2.5 pt-2.5">
+        <button
+          type="button"
+          onClick={copy}
+          className="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-amber"
+        >
+          {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
       <pre
         tabIndex={0}
         aria-label={label}
         // The block scrolls on its own; keep native scrolling instead of Lenis.
         data-lenis-prevent
-        className={cn(
-          "max-w-full p-4 pr-24 font-code text-[13px] leading-[1.75] focus-visible:outline-amber",
-          wrap ? "whitespace-pre-wrap break-all" : "overflow-x-auto whitespace-pre",
-        )}
+        className="max-w-full overflow-x-auto whitespace-pre px-4 pb-4 pt-1 font-code text-[13px] leading-[1.75] focus-visible:outline-amber sm:text-sm"
       >
         {code}
       </pre>
-      <button
-        type="button"
-        onClick={copy}
-        className="absolute right-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-amber"
-      >
-        {copied ? <Check className="size-3.5" aria-hidden="true" /> : <Copy className="size-3.5" aria-hidden="true" />}
-        {copied ? "Copied" : "Copy"}
-      </button>
       <span role="status" className="sr-only">
         {copied ? "Copied to clipboard" : ""}
       </span>
@@ -104,9 +104,9 @@ function ConfigTabs() {
       </div>
       <div role="tabpanel" id={`${baseId}-panel`} aria-labelledby={`${baseId}-tab-${current.id}`} className="mt-5">
         <p className="mb-3 text-[15px] text-graphite">{current.hint}</p>
-        <CodeBlock code={current.code} wrap={current.wrap} label={`${current.label} MCP config`} />
+        <CodeBlock code={current.code} label={`${current.label} MCP config`} />
         <p className="mt-3 text-[15px] text-graphite">
-          Replace <code className="font-code text-[13px] text-ink">&lt;path-to-andro-mcp&gt;</code> with your install path.
+          Replace <code className="font-code text-[14px] text-ink">&lt;path-to-andro-mcp&gt;</code> with your install path.
         </p>
       </div>
     </div>
@@ -136,7 +136,7 @@ export function InstallSection() {
     {
       ...three,
       extra: (
-        <p className="mt-3 rounded-md bg-ink/[0.06] px-3 py-2 font-code text-[13px] leading-relaxed text-ink">
+        <p className="mt-3 rounded-md bg-ink/[0.06] px-3 py-2 font-code text-[14px] leading-relaxed text-ink">
           {setup.prompt}
         </p>
       ),
@@ -144,8 +144,8 @@ export function InstallSection() {
   ];
 
   return (
-    <section id="install" aria-labelledby="install-heading" className="scroll-mt-16 bg-mist px-5 py-24 sm:px-8 md:py-32">
-      <div className="mx-auto grid max-w-[88rem] gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
+    <section id="install" aria-labelledby="install-heading" className="scroll-mt-16 bg-mist py-24 md:py-32">
+      <div className="andro-container grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-24">
         <div>
           <h2
             id="install-heading"

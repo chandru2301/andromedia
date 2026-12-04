@@ -176,7 +176,7 @@
   --secondary: #262d3b;
   --secondary-foreground: #e6e9ef;
   --muted: #262d3b;
-  --muted-foreground: #aab2c2;
+  --muted-foreground: #c3c9d6;
   --accent: #262d3b;
   --accent-foreground: #e6e9ef;
   --border: #323a4b;
@@ -207,6 +207,23 @@
 }
 
 @layer utilities {
+  /* One page container: 1200px max, 20/32/56px gutters. Same left edge for every section. */
+  .andro-container {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 75rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .andro-container {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .andro-container {
+      padding-inline: 3.5rem;
+    }
+  }
   .text-balance {
     text-wrap: balance;
   }

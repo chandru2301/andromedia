@@ -4,8 +4,8 @@ import { integrationsRow } from "@/lib/site-content";
 /** One quiet line of logos between two hairlines. Zoho gets the highlighter. */
 export function ConnectorGrid() {
   return (
-    <section id="integrations" aria-labelledby="integrations-heading" className="scroll-mt-16 bg-mist px-5 sm:px-8">
-      <div className="mx-auto grid max-w-[88rem] gap-6 border-y border-ink/15 py-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-24">
+    <section id="integrations" aria-labelledby="integrations-heading" className="scroll-mt-16 bg-mist">
+      <div className="andro-container grid gap-6 border-y border-ink/15 py-9 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-24">
         <h2 id="integrations-heading" className="max-w-sm text-lg font-medium leading-snug text-ink">
           {integrationsRow.label}
         </h2>

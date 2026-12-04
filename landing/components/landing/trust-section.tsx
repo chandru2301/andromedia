@@ -4,8 +4,8 @@ import { homeTrust } from "@/lib/site-content";
 
 export function TrustSection() {
   return (
-    <section id="trust" aria-labelledby="trust-heading" className="scroll-mt-16 bg-mist px-5 pb-8 pt-28 sm:px-8 md:pt-40">
-      <div className="mx-auto grid max-w-[88rem] gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
+    <section id="trust" aria-labelledby="trust-heading" className="scroll-mt-16 bg-mist pb-8 pt-28 md:pt-40">
+      <div className="andro-container grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
         <div>
           <h2
             id="trust-heading"

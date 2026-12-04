@@ -1,7 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 
 import { beforeAfter } from "@/lib/site-content";
 
@@ -40,12 +48,18 @@ export function BeforeAfter() {
   const { before, after } = beforeAfter;
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion() === true;
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
-  const guessOpacity = useTransform(scrollYProgress, [0.55, 0.7], [0, 1]);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.7"] });
+  // Latch the furthest progress so scrolling back up never undoes the end state.
+  const progress = useMotionValue(0);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    if (v > progress.get()) progress.set(v);
+  });
+  // The guess is always in the DOM, dimmed until the scrub reaches it.
+  const guessOpacity = useTransform(progress, [0.55, 0.7], [0.4, 1]);
 
   return (
-    <section ref={ref} aria-labelledby="before-after-heading" className="andro-ink bg-night px-5 pb-24 pt-20 sm:px-8 md:pb-32 md:pt-28">
-      <div className="mx-auto max-w-[88rem]">
+    <section ref={ref} aria-labelledby="before-after-heading" className="andro-ink bg-night pb-16 pt-20 md:pb-20 md:pt-28">
+      <div className="andro-container">
         <h2
           id="before-after-heading"
           className="max-w-[18ch] text-balance font-display text-[clamp(2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
@@ -63,7 +77,7 @@ export function BeforeAfter() {
                   step={step}
                   index={i}
                   total={before.steps.length}
-                  progress={scrollYProgress}
+                  progress={progress}
                   reduce={reduce}
                 />
               ))}
@@ -92,7 +106,7 @@ export function BeforeAfter() {
           </div>
         </div>
 
-        <div className="mt-20 max-w-4xl">
+        <div className="mt-14 max-w-4xl">
           <p className="text-[15px] leading-relaxed text-muted-foreground">{beforeAfter.benchmarkNote}</p>
           <dl className="mt-4 grid gap-x-8 sm:grid-cols-3">
             {beforeAfter.metrics.map((metric) => (

@@ -17,16 +17,16 @@ export function Hero() {
 
   return (
     <section ref={ref} className="overflow-x-clip bg-mist pt-12 md:pt-20">
-      <div className="mx-auto max-w-[88rem] px-5 sm:px-8">
+      <div className="andro-container">
         <h1 className="max-w-[13ch] text-balance font-display text-[clamp(2.9rem,7.4vw,6.2rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-ink sm:max-w-[16ch]">
           {homeHero.headline}
         </h1>
 
-        <div className="mt-7 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-7">
           <p className="max-w-[34rem] text-pretty text-lg leading-relaxed text-graphite sm:text-xl">
             {homeHero.sub}
           </p>
-          <div className="shrink-0">
+          <div className="mt-8">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={homeHero.primaryCta.href}
@@ -46,11 +46,11 @@ export function Hero() {
           </div>
         </div>
 
-        {/* The shot bleeds ~3rem past the right edge of the viewport on desktop. */}
+        {/* On desktop the shot starts at the container edge and bleeds off the right of the viewport. */}
         <div id="demo" className="mt-12 scroll-mt-20 md:mt-16">
           <motion.div
             style={{ y, scale, transformOrigin: "top left" }}
-            className="lg:w-[calc(100vw-max(2rem,(100vw-88rem)/2+2rem)+3rem)]"
+            className="lg:w-[calc(100vw-max(0px,(100vw-75rem)/2)-3.5rem)]"
           >
             <HeroDemo />
           </motion.div>

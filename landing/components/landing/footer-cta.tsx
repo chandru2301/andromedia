@@ -10,9 +10,9 @@ export function FooterCta() {
       <section
         id="join"
         aria-labelledby="join-heading"
-        className="scroll-mt-16 px-5 pb-20 pt-24 sm:px-8 md:pb-28 md:pt-32"
+        className="scroll-mt-16 pb-20 pt-24 md:pb-24 md:pt-32"
       >
-        <div className="mx-auto grid max-w-[88rem] gap-12 lg:grid-cols-2 lg:gap-24">
+        <div className="andro-container grid gap-12 lg:grid-cols-2 lg:gap-24">
           <div>
             <h2
               id="join-heading"
@@ -41,8 +41,8 @@ export function FooterCta() {
         </div>
       </section>
 
-      <footer className="px-5 pb-10 sm:px-8">
-        <div className="mx-auto flex max-w-[88rem] flex-col gap-3 border-t border-white/15 pt-6 text-[15px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <footer className="pb-10">
+        <div className="andro-container flex flex-col gap-3 border-t border-white/15 pt-6 text-[15px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {siteConfig.name}. Local-first context for AI coding agents.
           </p>
