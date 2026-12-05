@@ -42,18 +42,20 @@ export function FooterCta() {
       </section>
 
       <footer className="pb-10">
-        <div className="andro-container flex flex-col gap-3 border-t border-white/15 pt-6 text-[15px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p suppressHydrationWarning>
-            © {new Date().getFullYear()} {siteConfig.name}. Local-first context for AI coding agents.
-          </p>
-          <nav className="flex gap-6" aria-label="Footer">
-            <Link href={siteConfig.docsUrl} className="hover:text-foreground">
-              Docs
-            </Link>
-            <Link href={siteConfig.faqUrl} className="hover:text-foreground">
-              FAQ
-            </Link>
-          </nav>
+        <div className="andro-container">
+          <div className="flex flex-col gap-3 border-t border-white/15 pt-6 text-[15px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p suppressHydrationWarning>
+              © {new Date().getFullYear()} {siteConfig.name}. Local-first context for AI coding agents.
+            </p>
+            <nav className="flex gap-6" aria-label="Footer">
+              <Link href={siteConfig.docsUrl} className="hover:text-foreground">
+                Docs
+              </Link>
+              <Link href={siteConfig.faqUrl} className="hover:text-foreground">
+                FAQ
+              </Link>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>

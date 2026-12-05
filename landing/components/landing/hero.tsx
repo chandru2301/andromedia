@@ -55,7 +55,7 @@ export function Hero() {
           {/* Soft amber light behind the window: one ellipse, fading out well inside the section. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -inset-x-[6%] -bottom-[14%] -top-[18%] opacity-90 [background:radial-gradient(ellipse_52%_50%_at_46%_46%,rgba(255,197,61,0.34),rgba(255,197,61,0.1)_55%,transparent_100%)]"
+            className="pointer-events-none absolute -inset-x-[6%] -bottom-[14%] -top-[18%] [background:radial-gradient(ellipse_62%_58%_at_46%_40%,rgba(255,189,46,0.62),rgba(255,197,61,0.26)_50%,transparent_100%)]"
           />
           <div className="relative [perspective:1600px]">
             <motion.div

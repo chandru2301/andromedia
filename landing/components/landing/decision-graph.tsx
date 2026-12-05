@@ -5,6 +5,7 @@ import {
   animate,
   motion,
   useMotionValueEvent,
+  useMotionValue,
   useScroll,
   useTransform,
   type MotionValue,
@@ -122,8 +123,16 @@ export function DecisionGraph() {
   const nodeEls = useRef<(HTMLLIElement | null)[]>([]);
   const [geo, setGeo] = useState<Geometry | null>(null);
 
-  const { scrollYProgress } = useScroll({ target: wrapRef, offset: ["start 0.85", "end 0.6"] });
-  const sourceOpacity = useTransform(scrollYProgress, [0, 0.06], [0.35, 1]);
+  const { scrollYProgress: rawProgress } = useScroll({ target: wrapRef, offset: ["start 0.9", "end 0.85"] });
+  // Latch: keep the furthest progress reached so the graph never un-draws.
+  const scrollYProgress = useMotionValue(0);
+  useMotionValueEvent(rawProgress, "change", (v) => {
+    if (v > scrollYProgress.get()) scrollYProgress.set(Math.min(1, v));
+  });
+  useEffect(() => {
+    const v = rawProgress.get();
+    if (v > scrollYProgress.get()) scrollYProgress.set(Math.min(1, v));
+  }, [rawProgress, scrollYProgress]);
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -162,9 +171,9 @@ export function DecisionGraph() {
   }, []);
 
   return (
-    <section aria-labelledby="graph-heading" className="bg-mist pb-16 pt-6 md:pb-24 md:pt-12">
+    <section aria-labelledby="graph-heading" className="bg-mist pb-14 pt-6 md:pb-14 md:pt-12">
       <div className="andro-container">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-2">
+        <div>
           <div className="max-w-2xl">
             <h2
               id="graph-heading"
@@ -174,21 +183,20 @@ export function DecisionGraph() {
             </h2>
             <p className="mt-5 max-w-lg text-pretty text-lg leading-relaxed text-graphite">{decisionGraph.body}</p>
           </div>
-          {/* Typographic moment: the question the product answers, drawn as outline only. */}
+        </div>
+
+        <div ref={wrapRef} className="relative mt-10 md:mt-6">
+          {/* Typographic moment: a low-contrast outlined backdrop behind the graph (desktop only, so it never touches text). */}
           <span
             aria-hidden="true"
-            className="andro-outline ml-auto select-none font-display text-[clamp(6rem,15vw,13rem)] font-semibold leading-[0.8] tracking-[-0.05em]"
+            className="andro-outline pointer-events-none absolute -top-36 right-0 hidden select-none font-display text-[clamp(8rem,15vw,13rem)] font-semibold leading-[0.8] tracking-[-0.05em] opacity-40 md:block"
           >
             why?
           </span>
-        </div>
-
-        <div ref={wrapRef} className="relative mt-12 md:mt-16">
-          <div className="grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-x-[clamp(5rem,12vw,10rem)]">
+          <div className="relative grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-x-[clamp(5rem,12vw,10rem)]">
             {/* Code node: an editor line with the amber blame mark. */}
             <motion.div
               ref={sourceRef}
-              style={reduce ? undefined : { opacity: sourceOpacity }}
               className="min-w-0 overflow-hidden rounded-lg bg-night text-[#e6e9ef] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_24px_48px_-24px_rgba(17,20,26,0.6)]"
             >
               <p className="border-b border-white/10 px-4 py-2 text-[13px] text-[#aab2c2]">export-job.ts</p>
@@ -244,7 +252,7 @@ export function DecisionGraph() {
           ) : null}
         </div>
 
-        <p className="mt-8 text-[13px] text-graphite">{decisionGraph.sampleNote}</p>
+        <p className="mt-5 text-[13px] text-graphite">{decisionGraph.sampleNote}</p>
       </div>
     </section>
   );
