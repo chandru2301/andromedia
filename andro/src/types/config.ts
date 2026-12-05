@@ -38,6 +38,7 @@ export type McpToolId =
   | 'andro_list_sources'
   | 'andro_get_file_history';
 
+/** MVP scope: mirrors the sources shown on the landing page. Everything else is hidden in the UI. */
 export const SUPPORTED_INTEGRATION_IDS: IntegrationId[] = [
   'git',
   'slack',
@@ -45,7 +46,6 @@ export const SUPPORTED_INTEGRATION_IDS: IntegrationId[] = [
   'jira',
   'linear',
   'zoho',
-  'google_chat',
 ];
 
 export function isSupportedIntegration(id: IntegrationId): boolean {
@@ -218,7 +218,6 @@ export const PRODUCT_SOURCE_IDS: SourceId[] = [
   'JIRA',
   'LINEAR',
   'ZOHO',
-  'GOOGLE_CHAT',
 ];
 
 export interface SourceFilterOption {

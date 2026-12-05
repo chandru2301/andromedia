@@ -15,9 +15,7 @@ import SlackIcon from '@hugeicons/core-free-icons/SlackIcon';
 import Note01Icon from '@hugeicons/core-free-icons/Note01Icon';
 import Task01Icon from '@hugeicons/core-free-icons/Task01Icon';
 import KanbanIcon from '@hugeicons/core-free-icons/KanbanIcon';
-import Analytics01Icon from '@hugeicons/core-free-icons/Analytics01Icon';
 import UserGroupIcon from '@hugeicons/core-free-icons/UserGroupIcon';
-import BubbleChatIcon from '@hugeicons/core-free-icons/BubbleChatIcon';
 
 export interface SourceOption {
   key: string;
@@ -37,9 +35,7 @@ const SOURCE_META: SourceMeta[] = [
   { key: 'NOTION', name: 'Notion', label: 'Notion', description: 'Pages and notes', icon: Note01Icon },
   { key: 'JIRA', name: 'Jira', label: 'Jira', description: 'Issues and epics', icon: Task01Icon },
   { key: 'LINEAR', name: 'Linear', label: 'Linear', description: 'Issues and projects', icon: KanbanIcon },
-  { key: 'DATADOG', name: 'Datadog', label: 'Datadog', description: 'Metrics and monitors', icon: Analytics01Icon },
   { key: 'ZOHO', name: 'Zoho', label: 'Zoho', description: 'CRM records', icon: UserGroupIcon },
-  { key: 'GOOGLE_CHAT', name: 'Chat', label: 'Google Chat', description: 'Space messages', icon: BubbleChatIcon },
 ];
 const BY_LABEL = new Map(SOURCE_META.map((s) => [s.label.toLowerCase(), s.key]));
 

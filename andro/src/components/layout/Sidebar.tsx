@@ -123,11 +123,26 @@ export function Sidebar({ activePage, onNavigate, onOpenSettings }: SidebarProps
         : 'Trial'
       : 'Local Pro';
 
-  if (collapsed) {
-    return (
-      <aside
+  const layer =
+    'absolute inset-y-0 left-0 flex flex-col transition-[opacity,filter] duration-200 ease-out motion-reduce:transition-none';
+
+  return (
+    <aside
+      style={{
+        width: collapsed ? SIDEBAR_COLLAPSED_WIDTH : width,
+        transition: isResizing ? 'none' : undefined,
+      }}
+      className="relative z-10 h-full shrink-0 overflow-hidden border-r border-border bg-card transition-[width] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
+    >
+      <div
+        aria-hidden={!collapsed}
+        inert={!collapsed}
         style={{ width: SIDEBAR_COLLAPSED_WIDTH }}
-        className="relative z-10 flex h-full shrink-0 flex-col items-center border-r border-border bg-card py-3"
+        className={cn(
+          layer,
+          'items-center py-3',
+          collapsed ? 'opacity-100 blur-0 delay-100' : 'pointer-events-none opacity-0 blur-sm',
+        )}
       >
         <button
           type="button"
@@ -165,7 +180,10 @@ export function Sidebar({ activePage, onNavigate, onOpenSettings }: SidebarProps
 
         <div className="mt-auto flex flex-col items-center gap-1">
           <span
-            className={cn('mb-1 h-1.5 w-1.5 shrink-0 rounded-full', apiUp ? 'bg-primary' : 'bg-muted-foreground')}
+            className={cn(
+              'mb-1 h-1.5 w-1.5 shrink-0 rounded-full',
+              apiUp ? 'bg-primary' : 'bg-muted-foreground',
+            )}
             title={`Local API ${apiLabel}`}
           />
           <button
@@ -185,140 +203,139 @@ export function Sidebar({ activePage, onNavigate, onOpenSettings }: SidebarProps
             <Settings className="h-3.5 w-3.5" />
           </button>
         </div>
-      </aside>
-    );
-  }
-
-  return (
-    <aside
-      style={{ width }}
-      className="relative z-10 flex h-full shrink-0 flex-col border-r border-border bg-card"
-    >
-      <div
-        onMouseDown={startResize}
-        className={cn(
-          'absolute right-0 top-0 z-10 h-full w-1.5 translate-x-0.5 cursor-col-resize select-none hover:bg-muted-foreground/20',
-          isResizing && 'bg-muted-foreground/30',
-        )}
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="Resize sidebar"
-      />
-
-      <div className="flex items-center justify-between px-4 py-4">
-        <AndroLogo />
-        <button
-          type="button"
-          onClick={() => setCollapsed(true)}
-          aria-label="Minimize sidebar"
-          title="Minimize sidebar"
-          className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-        >
-          <ChevronsLeft className="h-3.5 w-3.5" />
-        </button>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-0.5 px-2">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = activePage === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              aria-current={active ? 'page' : undefined}
-              className={cn(
-                'flex h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] transition-colors',
-                active
-                  ? 'bg-muted text-foreground'
-                  : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
-              )}
-            >
-              <Icon className="h-3.5 w-3.5 shrink-0" />
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
+      <div
+        aria-hidden={collapsed}
+        inert={collapsed}
+        style={{ width }}
+        className={cn(
+          layer,
+          collapsed ? 'pointer-events-none opacity-0 blur-sm' : 'opacity-100 blur-0 delay-100',
+        )}
+      >
+        <div
+          onMouseDown={startResize}
+          className={cn(
+            'absolute right-0 top-0 z-10 h-full w-1.5 cursor-col-resize select-none hover:bg-muted-foreground/20',
+            isResizing && 'bg-muted-foreground/30',
+          )}
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize sidebar"
+        />
 
-      {/*
+        <div className="flex items-center justify-between px-4 py-4">
+          <AndroLogo />
+          <button
+            type="button"
+            onClick={() => setCollapsed(true)}
+            aria-label="Minimize sidebar"
+            title="Minimize sidebar"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+          >
+            <ChevronsLeft className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <nav className="flex flex-1 flex-col gap-0.5 px-2">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                aria-current={active ? 'page' : undefined}
+                className={cn(
+                  'flex h-8 cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] transition-colors',
+                  active
+                    ? 'bg-muted text-foreground'
+                    : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground',
+                )}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                {item.label}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/*
         Workspace switcher, then the sources inside it. The corpus is app-wide
         context rather than a property of one query, so it belongs in the
         sidebar — and the picker sits above the source list because it selects
         which corpus those sources describe.
       */}
-      <div className="border-t border-border pt-1">
-        <WorkspacePicker />
-      </div>
+        <div className="border-t border-border pt-1">
+          <WorkspacePicker />
+        </div>
 
-      <div className="border-t border-border px-2 py-3">
-        <p className="px-2.5 pb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">
-          Indexed sources
-        </p>
-        {overview.loading && !overview.raw ? (
-          <p className="px-2.5 text-[10px] text-muted-foreground">checking…</p>
-        ) : overview.raw?.sourceTypes?.length ? (
-          <ul className="space-y-0.5">
-            {overview.raw.sourceTypes.map((type) => (
-              <li
-                key={type}
-                className="flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] text-muted-foreground"
-              >
-                <span className="h-1 w-1 shrink-0 rounded-full bg-primary" />
-                <span className="truncate">{sourceTypeLabel(type)}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
+        <div className="border-t border-border px-2 py-3">
+          <p className="px-2.5 pb-1.5 text-[10px] uppercase tracking-wider text-muted-foreground">
+            Indexed sources
+          </p>
+          {overview.loading && !overview.raw ? (
+            <p className="px-2.5 text-[10px] text-muted-foreground">checking…</p>
+          ) : overview.raw?.sourceTypes?.length ? (
+            <ul className="space-y-0.5">
+              {overview.raw.sourceTypes.map((type) => (
+                <li
+                  key={type}
+                  className="flex items-center gap-2 rounded-md px-2.5 py-1 text-[11px] text-muted-foreground"
+                >
+                  <span className="h-1 w-1 shrink-0 rounded-full bg-primary" />
+                  <span className="truncate">{sourceTypeLabel(type)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('connect')}
+              className="w-full cursor-pointer rounded-md px-2.5 py-1 text-left text-[10px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            >
+              Nothing indexed here yet
+            </button>
+          )}
+          <p className="px-2.5 pt-1.5 text-[10px] tabular-nums text-muted-foreground">
+            {overview.loading && !overview.raw
+              ? '— chunks · —'
+              : `${overview.totalChunks.toLocaleString()} chunks · ${overview.lastSync}`}
+          </p>
+        </div>
+
+        <div className="space-y-1 border-t border-border px-2 py-3">
+          <div className="flex items-center gap-2 px-2.5 py-1 text-[11px] text-muted-foreground">
+            <span
+              className={cn(
+                'h-1.5 w-1.5 shrink-0 rounded-full',
+                apiUp ? 'bg-primary' : 'bg-muted-foreground',
+              )}
+            />
+            <span>API</span>
+            <span className="ml-auto tabular-nums">{apiLabel}</span>
+          </div>
+          <p className="px-2.5 text-[10px] leading-4 text-muted-foreground">{modeLabel}</p>
+          <ProfileMenu variant="sidebar" />
           <button
             type="button"
-            onClick={() => onNavigate('connect')}
-            className="w-full cursor-pointer rounded-md px-2.5 py-1 text-left text-[10px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+            onClick={toggleTheme}
+            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
           >
-            Nothing indexed here yet
+            {theme === 'dark' ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            Appearance
           </button>
-        )}
-        <p className="px-2.5 pt-1.5 text-[10px] tabular-nums text-muted-foreground">
-          {overview.loading && !overview.raw
-            ? '— chunks · —'
-            : `${overview.totalChunks.toLocaleString()} chunks · ${overview.lastSync}`}
-        </p>
-      </div>
-
-      <div className="space-y-1 border-t border-border px-2 py-3">
-        <div className="flex items-center gap-2 px-2.5 py-1 text-[11px] text-muted-foreground">
-          <span
-            className={cn(
-              'h-1.5 w-1.5 shrink-0 rounded-full',
-              apiUp ? 'bg-primary' : 'bg-muted-foreground',
-            )}
-          />
-          <span>API</span>
-          <span className="ml-auto tabular-nums">{apiLabel}</span>
+          <button
+            type="button"
+            onClick={onOpenSettings}
+            className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
+          >
+            <Settings className="h-3.5 w-3.5" />
+            Settings
+          </button>
         </div>
-        <p className="px-2.5 text-[10px] leading-4 text-muted-foreground">{modeLabel}</p>
-        <ProfileMenu variant="sidebar" />
-        <button
-          type="button"
-          onClick={toggleTheme}
-          className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-        >
-          {theme === 'dark' ? (
-            <Sun className="h-3.5 w-3.5" />
-          ) : (
-            <Moon className="h-3.5 w-3.5" />
-          )}
-          Appearance
-        </button>
-        <button
-          type="button"
-          onClick={onOpenSettings}
-          className="flex h-8 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/60 hover:text-foreground"
-        >
-          <Settings className="h-3.5 w-3.5" />
-          Settings
-        </button>
       </div>
     </aside>
   );
