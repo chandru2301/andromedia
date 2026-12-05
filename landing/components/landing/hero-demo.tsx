@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { useReducedMotion } from "motion/react";
 import { FileCode2, Folder, GitPullRequest, Hash, RotateCcw, SquareKanban, type LucideIcon } from "lucide-react";
 
+import { PrCard, SlackCard, TicketCard } from "@/components/landing/source-cards";
 import { homeDemo, type DemoSourceKind } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
@@ -113,51 +114,10 @@ function Editor() {
 }
 
 function SourcePreview({ index }: { index: number }) {
-  const source = homeDemo.sources[index];
-  const initial = source.from.charAt(0);
-
-  if (source.kind === "slack") {
-    return (
-      <div className="flex gap-3">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[#3a4357] text-[13px] font-semibold text-white">
-          {initial}
-        </span>
-        <div className="min-w-0">
-          <p className="text-[13px] text-[#e6e9ef]">
-            <span className="font-semibold">{source.from}</span>{" "}
-            <span className="text-[#aab2c2]">{source.meta}</span>
-          </p>
-          <p className="mt-0.5 text-[13px] leading-relaxed text-[#e6e9ef]">{source.excerpt}</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (source.kind === "git") {
-    return (
-      <div className="min-w-0">
-        <p className="text-[13px] text-[#aab2c2]">
-          <span className="font-code text-[#ffd98a]">{source.meta.replace("commit ", "")}</span> by {source.from}
-        </p>
-        <p className="mt-0.5 text-[13px] leading-relaxed text-[#e6e9ef]">{source.excerpt}</p>
-        <div className="mt-2 overflow-hidden rounded bg-black/25 font-code text-[11.5px] leading-[1.7]">
-          <p className="bg-[#ff7b72]/15 px-2 text-[#ffb3ad]">- const TIMEOUT = 30;</p>
-          <p className="bg-[#56d364]/15 px-2 text-[#9be9a8]">+ const TIMEOUT = 15 * 60;</p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-w-0">
-      <p className="flex items-center gap-2 text-[13px] text-[#aab2c2]">
-        <span className="font-code text-[#e6e9ef]">ENG-218</span>
-        <span className="rounded bg-[#3a4357] px-1.5 py-px text-[11.5px] text-[#e6e9ef]">Open</span>
-        <span>{source.from}</span>
-      </p>
-      <p className="mt-1 text-[13px] leading-relaxed text-[#e6e9ef]">{source.excerpt}</p>
-    </div>
-  );
+  const kind = homeDemo.sources[index].kind;
+  if (kind === "slack") return <SlackCard />;
+  if (kind === "git") return <PrCard />;
+  return <TicketCard />;
 }
 
 function AgentPanel({ reduce }: { reduce: boolean }) {
@@ -165,6 +125,9 @@ function AgentPanel({ reduce }: { reduce: boolean }) {
   const [animStage, setAnimStage] = useState(0);
   const [typedLen, setTypedLen] = useState(0);
   const [openChip, setOpenChip] = useState<number | null>(0);
+  // Hover (mouse) and keyboard focus preview a chip without pinning it; a click or tap pins it.
+  const [peekChip, setPeekChip] = useState<number | null>(null);
+  const shownChip = peekChip ?? openChip;
 
   const stage = reduce ? FINAL_STAGE : animStage;
   const typed = reduce ? homeDemo.question : homeDemo.question.slice(0, typedLen);
@@ -241,6 +204,10 @@ function AgentPanel({ reduce }: { reduce: boolean }) {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setOpenChip(active ? null : index)}
+                      onPointerEnter={(e) => e.pointerType === "mouse" && setPeekChip(index)}
+                      onPointerLeave={() => setPeekChip(null)}
+                      onFocus={(e) => e.currentTarget.matches(":focus-visible") && setPeekChip(index)}
+                      onBlur={() => setPeekChip(null)}
                       className={cn(
                         "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[13px] transition-colors focus-visible:outline-amber",
                         active
@@ -255,11 +222,13 @@ function AgentPanel({ reduce }: { reduce: boolean }) {
                 );
               })}
             </ul>
-            {openChip !== null ? (
-              <div className="border-t border-white/10 pt-3">
-                <SourcePreview index={openChip} />
-              </div>
-            ) : null}
+            <div className="min-h-[9.75rem]" aria-live="polite">
+              {shownChip !== null ? (
+                <div key={shownChip} className="andro-pop">
+                  <SourcePreview index={shownChip} />
+                </div>
+              ) : null}
+            </div>
           </div>
         ) : null}
       </div>
@@ -280,7 +249,7 @@ export function HeroDemo() {
   return (
     <figure
       aria-label="Editor with the Andro agent answering why a timeout is 15 minutes. Sample data."
-      className="m-0 min-w-0 overflow-hidden rounded-t-xl bg-night text-[#e6e9ef] shadow-[0_40px_80px_-30px_rgba(17,20,26,0.55),0_0_0_1px_rgba(17,20,26,0.9)]"
+      className="andro-light m-0 min-w-0 overflow-hidden rounded-xl bg-night text-[#e6e9ef] shadow-[0_0_0_1px_rgba(17,20,26,0.92),0_2px_4px_rgba(17,20,26,0.18),0_12px_24px_-6px_rgba(17,20,26,0.26),0_36px_60px_-20px_rgba(17,20,26,0.45),0_80px_120px_-40px_rgba(17,20,26,0.4)]"
     >
       <div className="flex items-center gap-2 border-b border-white/10 bg-night-2 px-4 py-2.5 lg:pr-16">
         <span className="flex gap-1.5" aria-hidden="true">

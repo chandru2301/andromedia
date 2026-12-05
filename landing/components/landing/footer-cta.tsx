@@ -6,7 +6,7 @@ import { siteConfig, testerCta } from "@/lib/site-content";
 /** Final band: the tester call to action and the page footer share one dark surface. */
 export function FooterCta() {
   return (
-    <div className="andro-ink bg-night">
+    <div className="andro-ink andro-dots andro-light bg-night">
       <section
         id="join"
         aria-labelledby="join-heading"

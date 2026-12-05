@@ -119,3 +119,65 @@ Mobile (390px): the hero shot drops the file tree and the agent panel stacks und
 - "Watch 60s demo" still anchors to the live demo (`#demo`); the video does not exist yet. TODO in `lib/site-content.ts`.
 - Team price is TBD. Benchmark numbers are placeholders.
 - The MCP server path stays a `<path-to-andro-mcp>` placeholder until the package is published.
+
+---
+
+# v4 additions
+
+Why: the founder says v3 is clean but too plain. v4 adds richness that comes from Andro's own subject (a line of code traced back to the places it was decided), not generic AI decoration. Identity is unchanged: light Mist page, Night product bands, single amber "blame" accent, Bricolage + Instrument Sans, mono only in code and product UI.
+
+## Plan
+
+**One memorable new thing: the decision graph.** The hero already shows a blamed line. Directly under it, a graph shows where that line leads: the code line is a node, and four edges draw to the Slack thread, PR #412, ENG-218 and an Export limits RFC in Notion. Everything else added in v4 is atmosphere or a response to interaction, kept quiet.
+
+```
+HERO (Mist)  IDE tilts (rotateX ~6deg) and straightens on scroll, soft amber light behind it
+GRAPH (Mist)   h2: "The reason for a line is rarely in the line."         outlined "why?" (stroke only)
+  desktop                                              mobile
+  [12 const TIMEOUT = 15*60;]---- Slack #eng-integrations      [code line]
+        (Night, amber bar)   +--- PR #412                        |  (spine)
+                             +--- ENG-218                        +-- Slack
+                             +--- Notion: Export limits RFC      +-- PR / ENG-218 / Notion
+  edges draw with scroll, nodes appear as the edge arrives, one amber pulse runs each edge
+ ----- slope into Night
+BEFORE/AFTER (Night, faint dot grid, cursor-follow light)
+ ----- gentle curve into Mist
+INSTALL: right column = code block + dark "connected" panel (sources index, then a cited answer)
+SOURCES: one line, six real marks, inside the container, hover lift
+ ----- slope into Night
+JOIN (Night, dot grid)
+```
+
+- Colour: unchanged. New: a restrained amber glow (one radial ellipse, about 30% alpha at its centre) behind the hero IDE; amber pulse dots on graph edges; dot grid at 6-7% white on Night.
+- Type: unchanged. One outlined "why?" in Bricolage (stroke only, ink at 1.5px) beside the graph heading. No other display tricks.
+- Texture: fixed film grain overlay (inline SVG feTurbulence tile, about 6% opacity, no pointer events).
+- Source previews: Slack, GitHub PR and ticket cards rendered inside the agent panel, each marked "Sample".
+- Edges between bands: a slope (Mist to Night), a gentle curve (Night to Mist), a slope the other way (Mist to Night), so the page does not repeat one cut.
+- Micro-interactions: CTA press scale and a magnetic pull (fine pointer only); a cursor-follow soft light on dark surfaces driven by CSS variables from one delegated pointermove listener.
+- Motion budget: the graph is the only new scroll-scrubbed moment. The status panel plays once when it enters view. Everything respects reduced motion with static end states.
+
+## Review against the generic defaults
+
+| Default | Where the plan could slide into it | Change |
+|---|---|---|
+| Gradient wash glow behind hero | an amber radial behind the IDE | one ellipse sized to the window that fades out well inside the viewport; amber because it is the product accent. No full-bleed gradients anywhere |
+| Glassmorphism cards | source previews | flat Night surfaces with 1px hairlines, no blur |
+| Particle / mesh / "neural network" background for an AI product | the graph | it is not decoration: every node is an artifact from the sample thread, every edge is a citation, and it is labelled as sample data |
+| Grid backgrounds everywhere | dot grid | faint, masked to fade out, only on the dark bands (a blueprint feel suits tracing a decision) |
+| Big outlined type as filler | "why?" | used once, tied to the question the product answers, aria-hidden |
+| Marquee of logos | integrations | dropped the marquee; a static single line stays legible |
+| Fade-up on everything | graph and panel | graph is scroll-scrubbed (it shows progress), panel plays once on entering view; no section-level reveals |
+| Emoji reactions in the Slack card | reaction row | drawn with line icons and counts |
+
+## Built in v4
+
+- `components/landing/decision-graph.tsx`: edges are measured from the real node boxes, so one component gives a horizontal fan on desktop and a vertical spine on mobile. Edges use `pathLength` from `useScroll`; nodes fade in as their edge arrives; one amber pulse per edge runs once via `getPointAtLength`. Reduced motion shows the finished graph.
+- Atmosphere: `.andro-grain` (page.tsx), amber glow plus `rotateX` tilt and layered shadows on the hero IDE, `.andro-dots` on the two dark bands (`app/v4.css`).
+- `source-cards.tsx`: Slack, PR and ticket previews inside the hero agent panel. Mouse hover and keyboard focus peek; click or tap pins.
+- `brand-marks.tsx` and a rewritten `connector-grid.tsx`: six inline marks on one line at desktop, hairlines now inside the container, hover lift. No marquee: it would have hurt legibility for little gain.
+- `connected-panel.tsx`: install-section status panel that indexes sample sources on entering view, then prints a cited answer.
+- `band-edge.tsx`: slope, curve, slope between bands.
+- `magnetic-link.tsx`, `pointer-effects.tsx`: CTA press and magnetic pull, and the cursor-follow light. Both gate on `(hover: hover) and (pointer: fine)` and reduced motion inside effects, after mount.
+- Hero now has bottom padding and a fully rounded window, since the graph (Mist) follows it instead of a dark band.
+
+Stubbed or approximate: the Zoho mark is a redrawn four-tile approximation (the repo only had a placeholder red square); swap in the official asset. All counts, names and cards are sample data and say so on the page. Not verified visually (no browser in the build environment): check the graph edges at 390px and 1440px, and the hero tilt, in a real browser.

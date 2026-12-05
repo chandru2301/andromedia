@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { ConnectedPanel } from "@/components/landing/connected-panel";
 import { mcpSnippets, setup } from "@/lib/site-content";
 import { cn } from "@/lib/utils";
 
@@ -170,6 +171,7 @@ export function InstallSection() {
         </div>
         <div className="min-w-0 lg:pt-3">
           <ConfigTabs />
+          <ConnectedPanel />
         </div>
       </div>
     </section>

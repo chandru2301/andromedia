@@ -1,0 +1,76 @@
+/* ---------------------------------------------------------------------------
+ * v4: atmosphere and micro-interactions (homepage only)
+ * ------------------------------------------------------------------------- */
+
+/* Film grain: a tiny inline-SVG noise tile, static, ignores the pointer. */
+.andro-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.07;
+  background-size: 180px 180px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .11  0 0 0 0 .14  1.3 0 0 0 -.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Faint dot grid for the dark bands. Masked so it fades out and never reads as a pattern fill. */
+.andro-dots {
+  position: relative;
+  isolation: isolate;
+}
+.andro-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(230, 233, 239, 0.16) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 78% 18%, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse 75% 70% at 78% 18%, #000 0%, transparent 72%);
+}
+
+/* Cursor-follow soft light. --mx/--my/--lit are set by PointerEffects without re-rendering React. */
+.andro-light {
+  position: relative;
+}
+.andro-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--lit, 0);
+  transition: opacity 300ms ease;
+  background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), rgba(255, 197, 61, 0.075), transparent 70%);
+}
+
+/* Preview card entrance in the hero agent panel (answers a hover or tap). */
+@keyframes andro-pop {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.andro-pop {
+  animation: andro-pop 160ms ease-out;
+}
+
+/* The one outlined type moment. */
+.andro-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(17, 20, 26, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .andro-pop {
+    animation: none;
+  }
+  .andro-light::after {
+    transition: none;
+  }
+}

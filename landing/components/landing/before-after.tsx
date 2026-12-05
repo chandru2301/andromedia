@@ -58,7 +58,7 @@ export function BeforeAfter() {
   const guessOpacity = useTransform(progress, [0.55, 0.7], [0.4, 1]);
 
   return (
-    <section ref={ref} aria-labelledby="before-after-heading" className="andro-ink bg-night pb-16 pt-20 md:pb-20 md:pt-28">
+    <section ref={ref} aria-labelledby="before-after-heading" className="andro-ink andro-dots andro-light bg-night pb-16 pt-12 md:pb-20 md:pt-16">
       <div className="andro-container">
         <h2
           id="before-after-heading"
