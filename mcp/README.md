@@ -26,12 +26,27 @@ Send `Authorization: Bearer <key>` on `/mcp`, `/sse`, and `/messages`.
 
 ## Tools
 
-- `andro_investigate`
-- `andro_search`
-- `andro_list_sources`
-- `andro_get_file_history` — **off by default** (set `ANDRO_ENABLE_FILE_HISTORY=1`); heuristic GIT investigate by path, not a true git log; needs GIT indexed
+Sources accepted by `source_types`: `GIT`, `SLACK`, `NOTION`, `JIRA`, `LINEAR`, `ZOHO`
+(plus `CODE` on the hosted server). This matches the six MVP sources in the desktop app.
+A tool-by-tool reference with inputs is in [`tools.html`](./tools.html).
+
+### Hosted / relay server (`server.js`)
+
+- `andro_investigate` — grounded decision question over the indexed sources
+- `andro_search` — hybrid BM25 + vector search, returns evidence snippets
+- `andro_list_sources` — indexed sources for a service: chunk counts, types, last sync
 - `search` / `fetch` — ChatGPT connector contract (deep research expects these
-  two names); both wrap the same hybrid search so one URL serves both vendors.
+  two names); both wrap the same hybrid search so one URL serves both vendors
+- `andro_get_file_history` — **off by default** (set `ANDRO_ENABLE_FILE_HISTORY=1`);
+  heuristic GIT investigate by path, not a true git log; needs GIT indexed
+
+### Context server (`context-server.js`, stdio, for coding agents)
+
+Run with `npm run start:context`. CODE is excluded on purpose; use Atlas for repository code.
+
+- `andro_context` — organizational context for the current coding task
+- `andro_context_search` — search non-code organizational knowledge
+- `andro_diagnose` — API reachability, index coverage and a real retrieval test
 
 ## Desktop connector relay (local workspace → ChatGPT / Claude)
 

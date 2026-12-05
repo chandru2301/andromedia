@@ -1,6 +1,7 @@
 import { createHttpTransport } from "./tools.js";
 
-const CONTEXT_SOURCES = ["GIT", "SLACK", "NOTION", "JIRA", "LINEAR", "DATADOG", "ZOHO", "GOOGLE_CHAT"];
+// MVP sources only (matches the landing page and the desktop app). CODE is excluded on purpose.
+const CONTEXT_SOURCES = ["GIT", "SLACK", "NOTION", "JIRA", "LINEAR", "ZOHO"];
 
 function text(value) {
   return { content: [{ type: "text", text: value }] };

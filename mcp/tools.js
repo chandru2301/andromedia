@@ -196,109 +196,6 @@ export async function handleFileHistory(args, t = defaultTransport, fallbackServ
   );
 }
 
-function architectureGraphShape() {
-  return JSON.stringify({
-    version: 1,
-    title: "Architecture",
-    summary: "Grounded repository architecture",
-    nodes: [
-      { id: "stable-id", label: "Payment Service", kind: "service", sourceRefs: [{ path: "src/PaymentService.java", line: 12 }] },
-    ],
-    edges: [
-      { id: "edge-id", from: "stable-id", to: "another-id", label: "publishes", kind: "request|event|dependency|data|unknown" },
-    ],
-  }, null, 2);
-}
-
-export async function handleArchitectureGenerate(args, t = defaultTransport, fallbackService = DEFAULT_SERVICE) {
-  const service = args.service || fallbackService;
-  const query = `${args.request}\nIdentify services, modules, entry points, data stores, queues, caches, external systems, and dependency or event relationships. Include source paths and line references.`;
-  const data = await t.request("POST", "/api/v1/investigate", {
-    service,
-    query,
-    ...(args.source_types?.length ? { sourceTypes: args.source_types } : {}),
-  });
-  return text([
-    "# Andro architecture context",
-    `Service: ${service}`,
-    "",
-    "Use only grounded evidence below. Return ArchitectureGraph JSON matching this shape. Mark uncertain relationships instead of inventing them.",
-    "",
-    "## ArchitectureGraph shape",
-    "```json",
-    architectureGraphShape(),
-    "```",
-    "",
-    "## Grounded evidence",
-    data.summary || "(no summary)",
-    "",
-    data.details || "(no details)",
-  ].join("\n"));
-}
-
-function graphToOperationSet(graph, projectId) {
-  const nodes = Array.isArray(graph.nodes) ? graph.nodes : [];
-  const edges = Array.isArray(graph.edges) ? graph.edges : [];
-  const columns = Math.max(1, Math.ceil(Math.sqrt(nodes.length)));
-  const ids = new Map();
-  const operations = nodes.map((node, index) => {
-    const elementId = `andraw-${node.id}`;
-    ids.set(node.id, elementId);
-    return {
-      type: "create_element",
-      element: {
-        id: elementId,
-        kind: "rectangle",
-        label: node.label || node.id,
-        x: 180 + (index % columns) * 280,
-        y: 160 + Math.floor(index / columns) * 170,
-        width: 210,
-        height: 90,
-      },
-    };
-  });
-  for (const edge of edges) {
-    const fromElementId = ids.get(edge.from);
-    const toElementId = ids.get(edge.to);
-    if (fromElementId && toElementId) {
-      operations.push({ type: "connect_elements", fromElementId, toElementId, label: edge.label });
-    }
-  }
-  return {
-    id: randomUUID(),
-    projectId,
-    graph,
-    operations,
-    summary: {
-      creates: nodes.length,
-      updates: 0,
-      deletes: 0,
-      connections: operations.filter(operation => operation.type === "connect_elements").length,
-    },
-  };
-}
-
-export async function handleCanvasPreviewOperations(args) {
-  let graph;
-  try {
-    graph = JSON.parse(args.graph);
-  } catch {
-    throw new Error("graph must be valid JSON");
-  }
-  if (graph?.version !== 1 || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges)) {
-    throw new Error("graph must contain version: 1, nodes[], and edges[]");
-  }
-  if (graph.nodes.length > 500 || graph.edges.length > 1000) {
-    throw new Error("graph exceeds the safe operation limits");
-  }
-  const operationSet = graphToOperationSet(graph, args.project_id);
-  return text(JSON.stringify({
-    ok: true,
-    operationSet,
-    relay: "Preview generated. Apply it through the connected Andraw Canvas Copilot.",
-  }, null, 2));
-}
-
 /**
  * ChatGPT deep-research connectors expect a `search` tool returning a list of
  * {id, title, url} plus a `fetch` tool that resolves one id to full text.
@@ -329,7 +226,8 @@ export async function handleChatGptFetch(args, t = defaultTransport, fallbackSer
   return { content: [{ type: "text", text: JSON.stringify(doc) }] };
 }
 
-const SOURCE_ENUM = ["CODE", "GIT", "SLACK", "NOTION", "JIRA", "LINEAR", "DATADOG", "ZOHO", "GOOGLE_CHAT"];
+// MVP sources only (matches the landing page and the desktop app). CODE is the code half of the Git connector.
+const SOURCE_ENUM = ["CODE", "GIT", "SLACK", "NOTION", "JIRA", "LINEAR", "ZOHO"];
 
 /**
  * Register every Andro tool on an McpServer.
@@ -367,35 +265,6 @@ export function registerAndroTools(server, z, opts = {}) {
       },
     },
     observed("andro_investigate", "thinking", async (args) => handleInvestigate(args, t, svc)),
-  );
-
-  server.registerTool(
-    "architecture_generate",
-    {
-      description:
-        "Prepare grounded Andro repository context for an editable Andraw architecture diagram. " +
-        "Use the returned evidence to produce ArchitectureGraph JSON before calling canvas_preview_operations.",
-      inputSchema: {
-        request: z.string().describe("Architecture question or diagram scope"),
-        service: z.string().optional().describe("Andro service/workspace"),
-        source_types: z.array(z.enum(SOURCE_ENUM)).optional().describe("Optional source filter"),
-      },
-    },
-    observed("architecture_generate", "thinking", async (args) => handleArchitectureGenerate(args, t, svc)),
-  );
-
-  server.registerTool(
-    "canvas_preview_operations",
-    {
-      description:
-        "Validate ArchitectureGraph JSON and compile it into a deterministic, editable Andraw operation preview. " +
-        "This tool never mutates the canvas.",
-      inputSchema: {
-        graph: z.string().describe("JSON encoded ArchitectureGraph from architecture_generate"),
-        project_id: z.string().optional().describe("Active Tempest project ID"),
-      },
-    },
-    observed("canvas_preview_operations", "command", async (args) => handleCanvasPreviewOperations(args)),
   );
 
   server.registerTool(

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andro MCP — tools reference</title>
+<style>
+  :root{
+    --mist:#f4f6f5; --paper:#fff; --ink:#14181a; --graphite:#4d575c; --hair:rgba(20,24,26,.14);
+    --amber:#ffc53d; --amber-soft:#fff3d1; --ok:#1f7a4d; --warn:#9a6700;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--mist);color:var(--ink);
+    font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--mist) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+  header.top .wrap{display:flex;align-items:center;gap:20px;height:52px}
+  .brand{font-weight:700;letter-spacing:-.01em}
+  nav{display:flex;gap:16px;margin-left:auto;font-size:14px}
+  nav a{color:var(--graphite);text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .hero{padding:72px 0 40px}
+  .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--graphite)}
+  h1{font-size:clamp(34px,5vw,54px);line-height:1.05;letter-spacing:-.03em;margin:12px 0 16px;max-width:16ch}
+  h1 mark{background:linear-gradient(transparent 62%,var(--amber) 62%,var(--amber) 95%,transparent 95%);color:inherit;padding:0 2px}
+  .lede{max-width:60ch;color:var(--graphite);font-size:18px;margin:0}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .stat{background:var(--paper);border:1px solid var(--hair);border-radius:12px;padding:12px 18px;min-width:130px}
+  .stat b{display:block;font-size:26px;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--graphite)}
+  section{padding:40px 0;border-top:1px solid var(--hair)}
+  h2{font-size:26px;letter-spacing:-.02em;margin:0 0 6px}
+  .sub{color:var(--graphite);margin:0 0 24px;max-width:70ch}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .chip{border:1px solid var(--hair);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;color:var(--graphite)}
+  .chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;gap:14px}
+  .tool{background:var(--paper);border:1px solid var(--hair);border-radius:14px;overflow:hidden;
+    transition:box-shadow .2s,transform .2s}
+  .tool:hover{box-shadow:0 8px 24px -12px rgba(20,24,26,.25);transform:translateY(-1px)}
+  .tool summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .tool summary::-webkit-details-marker{display:none}
+  .tool summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--graphite);transition:transform .2s}
+  .tool[open] summary::after{transform:rotate(45deg)}
+  .name{font-weight:600;font-size:16px}
+  .desc{width:100%;color:var(--graphite);font-size:15px;order:3;margin-top:-4px}
+  .tag{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid var(--hair);color:var(--graphite);white-space:nowrap}
+  .tag.on{background:#e6f4ec;color:var(--ok);border-color:#bfe2cf}
+  .tag.flag{background:var(--amber-soft);color:var(--warn);border-color:#f1d78a}
+  .tag.review{background:#fde8e6;color:#a1271b;border-color:#f3bcb6}
+  .body{padding:4px 20px 20px;border-top:1px dashed var(--hair)}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin-top:12px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{font-weight:600;color:var(--graphite);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+  td:first-child{white-space:nowrap}
+  .req{color:#a1271b;font-size:12px}
+  .src{display:flex;flex-wrap:wrap;gap:8px}
+  .src span{background:var(--paper);border:1px solid var(--hair);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:500}
+  .src span.mvp{border-color:#e0b32f;background:var(--amber-soft)}
+  .src span.hide{color:var(--graphite);text-decoration:line-through;opacity:.7}
+  .callout{background:var(--paper);border:1px solid var(--hair);border-left:4px solid var(--amber);border-radius:10px;padding:14px 18px;margin:0 0 12px}
+  .callout b{display:block;margin-bottom:2px}
+  .callout p{margin:0;color:var(--graphite);font-size:15px}
+  pre{background:var(--ink);color:#e8ecee;padding:16px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.6}
+  footer{padding:32px 0 56px;color:var(--graphite);font-size:14px;border-top:1px solid var(--hair)}
+  .hidden{display:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">Andro · MCP</span>
+  <nav><a href="#tools">Tools</a><a href="#sources">Sources</a><a href="#connect">Connect</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Tools reference</div>
+    <h1>What Andro hands to <mark>your agents</mark>.</h1>
+    <p class="lede">Every tool the Andro MCP server exposes today, read from <code>mcp/tools.js</code> and <code>mcp/context-tools.js</code>. Two servers: the hosted/relay server for ChatGPT and Claude, and a stdio context server for coding agents.</p>
+    <div class="stats">
+      <div class="stat"><b>8</b><span>tools on by default</span></div>
+      <div class="stat"><b>1</b><span>behind an env flag</span></div>
+      <div class="stat"><b>2</b><span>servers</span></div>
+      <div class="stat"><b>6</b><span>MVP sources</span></div>
+    </div>
+  </div>
+
+  <section id="tools">
+    <h2>Tools</h2>
+    <p class="sub">Tap a tool for its inputs. Filter by server.</p>
+    <div class="filters" id="filters" role="group" aria-label="Filter tools by server">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="remote" aria-pressed="false">Hosted / relay</button>
+      <button class="chip" data-f="context" aria-pressed="false">Context (stdio)</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <p class="sub">What <code>source_types</code> accepts, against the six sources the landing page and desktop app now show.</p>
+    <div class="src">
+      <span class="mvp">SLACK</span><span class="mvp">GIT</span><span class="mvp">JIRA</span><span class="mvp">LINEAR</span><span class="mvp">NOTION</span><span class="mvp">ZOHO</span>
+      <span>CODE <small>(hosted server only)</small></span>
+    </div>
+    <p class="sub" style="margin-top:14px">Highlighted = the six MVP sources, the only ones the server accepts (plus CODE on the hosted server). The context tools query all six when the caller names none.</p>
+  </section>
+
+  <section id="connect">
+    <h2>Connect</h2>
+    <p class="sub">Desktop app → Settings → “ChatGPT &amp; Claude connector” gives one URL. Run the servers directly for development:</p>
+<pre>cd mcp
+npm run start          # hosted / relay server (HTTP, /mcp)
+npm run start:stdio    # same tools over stdio
+npm run start:context  # context server: andro_context, andro_context_search, andro_diagnose
+
+# opt in to the heuristic file-history tool
+ANDRO_ENABLE_FILE_HISTORY=1 npm run start</pre>
+  </section>
+</main>
+
+<footer><div class="wrap">Generated from the repository source. Re-check against <code>mcp/tools.js</code> after any change.</div></footer>
+
+<script>
+const TOOLS = [
+  {n:"andro_investigate",s:"remote",tag:["on","on by default"],d:"Ask a grounded decision question over indexed CRM and team sources. Best for follow-up, risk and prioritize questions.",
+   p:[["query","string",1,"Question in plain English"],["service","string",0,"Workspace; default from env"],["source_types","enum[]",0,"Optional source filter"]]},
+  {n:"andro_search",s:"remote",tag:["on","on by default"],d:"Hybrid BM25 + vector search over the knowledge index. Returns evidence snippets.",
+   p:[["query","string",1,"Search query"],["service","string",0,"Workspace"],["source_types","enum[]",0,"Source filter"],["top_k","number",0,"Results, default 10"]]},
+  {n:"andro_list_sources",s:"remote",tag:["on","on by default"],d:"List indexed sources for a service: chunk counts, source types, last sync.",
+   p:[["service","string",0,"Workspace"]]},
+  {n:"search",s:"remote",tag:["on","ChatGPT contract"],d:"Returns {results:[{id,title,text,url}]}. ChatGPT connectors and deep research expect this name.",
+   p:[["query","string",1,"Search query"],["top_k","number",0,"Result count"]]},
+  {n:"fetch",s:"remote",tag:["on","ChatGPT contract"],d:"Retrieve the full text of one document by the id returned from search.",
+   p:[["id","string",1,"Document id from search"]]},
+  {n:"andro_get_file_history",s:"remote",tag:["flag","ANDRO_ENABLE_FILE_HISTORY=1"],d:"Heuristic search of indexed GIT commits mentioning a path. Not a true git log; needs GIT indexed.",
+   p:[["file_path","string",1,"Relative path, e.g. src/PaymentService.java"],["service","string",0,"Workspace"]]},
+  {n:"andro_context",s:"context",tag:["on","context server"],d:"Organizational context for the current coding task. CODE excluded; use Atlas for code.",
+   p:[["query","string",1,"Context needed"],["service","string",0,"Workspace"],["file_path","string",0,"Current file (metadata only)"],["symbol","string",0,"Current symbol (metadata only)"],["project","string",0,"Project name"],["source_types","enum[]",0,"Source filter"]]},
+  {n:"andro_context_search",s:"context",tag:["on","context server"],d:"Search non-code organizational knowledge. CODE excluded.",
+   p:[["query","string",1,"Search query"],["service","string",0,"Workspace"],["source_types","enum[]",0,"Source filter"],["top_k","number",0,"Max items"]]},
+  {n:"andro_diagnose",s:"context",tag:["on","context server"],d:"Check API reachability, index coverage and a real retrieval test when context seems unavailable.",
+   p:[["query","string",0,"Optional test query"],["service","string",0,"Workspace"],["source_types","enum[]",0,"Sources to inspect"]]},
+];
+const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const grid = document.getElementById("grid");
+grid.innerHTML = TOOLS.map(t => `
+  <details class="tool" data-s="${t.s}">
+    <summary>
+      <span class="name mono">${t.n}</span>
+      <span class="tag ${t.tag[0]}">${esc(t.tag[1])}</span>
+      <span class="tag">${t.s === "remote" ? "hosted / relay" : "context stdio"}</span>
+      <span class="desc">${esc(t.d)}</span>
+    </summary>
+    <div class="body"><table>
+      <tr><th>Input</th><th>Type</th><th>Description</th></tr>
+      ${t.p.map(r => `<tr><td class="mono">${r[0]}${r[2] ? ' <span class="req">required</span>' : ""}</td><td class="mono">${r[1]}</td><td>${esc(r[3])}</td></tr>`).join("")}
+    </table></div>
+  </details>`).join("");
+document.getElementById("filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  grid.querySelectorAll(".tool").forEach(el => el.classList.toggle("hidden", b.dataset.f !== "all" && el.dataset.s !== b.dataset.f));
+});
+</script>
+</body>
+</html>
