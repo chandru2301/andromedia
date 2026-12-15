@@ -1,277 +1,76 @@
-"use client";
-
-import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { FeedbackForm } from "@/components/feedback-form";
-import { Reveal } from "@/components/landing/reveal";
-import { Button } from "@/components/ui/button";
-import {
-  docsConnectingZoho,
-  docsFeedback,
-  docsLimitations,
-  docsQuestions,
-  docsQuickStart,
-  docsReadingAnswers,
-  type DocsScreenshotSlot,
-} from "@/lib/docs-content";
+import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { connectorGuides, docsCta, docsNav } from "@/lib/docs-content";
 
-function DocsScreenshot({ image }: { image: DocsScreenshotSlot }) {
-  if (image.placeholder) {
-    return (
-      <div
-        aria-hidden
-        className="mt-5 flex aspect-[16/10] w-full items-center justify-center rounded-xl border border-dashed border-border bg-card/60 px-6 text-center"
-      >
-        <p className="font-mono text-xs leading-relaxed text-muted-foreground">
-          {image.placeholderLabel}
-          <span className="mt-1 block text-[10px] opacity-70">{image.src}</span>
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-5 overflow-hidden rounded-xl border border-border bg-card shadow-[0_0_0_1px_rgba(255,255,255,0.02)]">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes="(max-width: 768px) 100vw, 768px"
-        className="h-auto w-full"
-      />
-    </div>
-  );
-}
-
-function SectionShell({
-  id,
-  children,
-  className = "",
-}: {
-  id?: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  return (
-    <section id={id} className={`border-t border-border px-6 py-20 md:py-24 ${className}`}>
-      <div className="mx-auto max-w-3xl">{children}</div>
-    </section>
-  );
+function SectionTitle({ children }: { children: React.ReactNode }) {
+  return <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{children}</h2>;
 }
 
 export function DocsPage() {
   return (
-    <main className="flex-1">
-      {/* 1. Quick start — above the fold */}
-      <section className="px-6 pt-16 pb-20 md:pt-24 md:pb-28">
-        <div className="mx-auto max-w-3xl">
-          <Reveal>
-            <h1 className="text-balance text-4xl font-semibold tracking-tight md:text-5xl">
-              {docsQuickStart.heading}
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <ol className="mt-10 space-y-4">
-              {docsQuickStart.steps.map((step, index) => (
-                <li key={step} className="flex gap-4 text-base leading-relaxed text-foreground md:text-lg">
-                  <span className="font-mono text-sm text-mint tabular-nums">{index + 1}.</span>
-                  <span>{step}</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-
-          <Reveal delay={0.16}>
-            <div className="mt-10">
-              <Button asChild size="lg">
-                <Link href={docsQuickStart.cta.href}>
-                  {docsQuickStart.cta.label}
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* 2. Connecting Zoho */}
-      <SectionShell id="connecting-zoho">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {docsConnectingZoho.eyebrow}
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            {docsConnectingZoho.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-            {docsConnectingZoho.intro}
-          </p>
-        </Reveal>
-
-        <div className="mt-12 space-y-14">
-          {docsConnectingZoho.steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 0.05}>
-              <div>
-                <p className="font-mono text-xs text-mint">
-                  Step {index + 1}
-                </p>
-                <h3 className="mt-2 text-lg font-medium tracking-tight">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                {"code" in step && step.code ? (
-                  <pre className="mt-3 overflow-x-auto rounded-lg border border-border bg-card px-4 py-3 font-mono text-xs text-foreground">
-                    {step.code}
-                  </pre>
-                ) : null}
-                {step.image ? <DocsScreenshot image={step.image} /> : null}
-              </div>
-            </Reveal>
+    <main className="mx-auto grid w-full max-w-7xl gap-10 px-5 pb-24 pt-10 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:pt-16">
+      <aside aria-label="Documentation navigation" className="lg:sticky lg:top-24 lg:h-fit">
+        <p className="mb-4 text-sm font-semibold text-foreground">Documentation</p>
+        <nav className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible" aria-label="On this page">
+          {docsNav.map((item) => (
+            <a key={item.id} href={`#${item.id}`} className="group flex shrink-0 items-center justify-between rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+              {item.label}<ChevronRight className="ml-3 hidden size-3.5 opacity-0 group-hover:opacity-100 lg:block" aria-hidden />
+            </a>
           ))}
-        </div>
-      </SectionShell>
+        </nav>
+      </aside>
 
-      {/* 3. What questions work */}
-      <SectionShell id="questions">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {docsQuestions.eyebrow}
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            {docsQuestions.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-            {docsQuestions.intro}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <ul className="mt-8 space-y-3">
-            {docsQuestions.good.map((q) => (
-              <li
-                key={q}
-                className="flex gap-3 rounded-xl border border-border bg-card/80 px-4 py-3 text-sm leading-relaxed text-foreground"
-              >
-                <span className="shrink-0 text-mint" aria-hidden>
-                  ✓
-                </span>
-                <span>{q}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={0.12}>
-          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{docsQuestions.note}</p>
-        </Reveal>
-      </SectionShell>
-
-      {/* 4. Reading answers */}
-      <SectionShell id="reading-answers">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {docsReadingAnswers.eyebrow}
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            {docsReadingAnswers.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-            {docsReadingAnswers.intro}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <dl className="mt-8 space-y-5">
-            {docsReadingAnswers.parts.map((part) => (
-              <div key={part.title}>
-                <dt className="text-sm font-medium text-foreground">{part.title}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  {part.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-
-        <Reveal delay={0.12}>
-          <DocsScreenshot image={docsReadingAnswers.image} />
-        </Reveal>
-
-        <Reveal delay={0.16}>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            {docsReadingAnswers.note}
-          </p>
-        </Reveal>
-      </SectionShell>
-
-      {/* 5. Limitations */}
-      <SectionShell id="limitations">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {docsLimitations.eyebrow}
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            {docsLimitations.heading}
-          </h2>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <ul className="mt-8 list-disc space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground">
-            {docsLimitations.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm leading-relaxed text-foreground">{docsLimitations.closing}</p>
-        </Reveal>
-      </SectionShell>
-
-      {/* 6. Feedback */}
-      <SectionShell id="feedback" className="pb-28">
-        <Reveal>
-          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-            {docsFeedback.eyebrow}
-          </p>
-          <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:text-4xl">
-            {docsFeedback.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-            {docsFeedback.body}
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {docsFeedback.links.map((link) => (
-              <Button key={link.label} asChild variant="outline">
-                <a href={link.href} target={link.href.startsWith("http") ? "_blank" : undefined} rel={link.href.startsWith("http") ? "noreferrer" : undefined}>
-                  {link.label}
-                </a>
-              </Button>
-            ))}
+      <div className="min-w-0 max-w-3xl">
+        <section id="overview" className="scroll-mt-28 pb-14">
+          <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Connect your team&apos;s knowledge to Andro.</h1>
+          <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground">Andro indexes Slack conversations, Notion pages, Jira issues, and Linear issues. You can search that material in the app or ask an MCP connected agent for answers grounded in those records.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Link href={docsCta.href} className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">{docsCta.label}<ArrowUpRight className="size-4" aria-hidden /></Link>
+            <span className="text-sm text-muted-foreground">Sources → Configure → Test connection → Save &amp; Index</span>
           </div>
-        </Reveal>
+        </section>
 
-        <Reveal delay={0.12}>
-          <p className="mt-8 text-sm font-medium text-foreground">Tell us:</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-            {docsFeedback.prompts.map((prompt) => (
-              <li key={prompt}>{prompt}</li>
-            ))}
-          </ul>
-        </Reveal>
+        {connectorGuides.map((guide) => (
+          <section id={guide.id} key={guide.id} className="scroll-mt-28 border-t border-border py-14">
+            <SectionTitle>{guide.name}</SectionTitle>
+            <p className="mt-4 text-base leading-7 text-muted-foreground">{guide.summary}</p>
+            <div className="mt-9 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">What Andro indexes</h3>
+                <ul className="mt-4 space-y-3">{guide.indexed.map((item) => <li key={item} className="flex gap-2 text-sm leading-6 text-muted-foreground"><Check className="mt-1 size-4 shrink-0 text-mint" aria-hidden />{item}</li>)}</ul>
+              </div>
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">Connect it</h3>
+                <ol className="mt-4 space-y-4">{guide.steps.map((step, index) => <li key={step} className="flex gap-3 text-sm leading-6 text-muted-foreground"><span className="shrink-0 font-mono text-xs tabular-nums text-mint">{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
+              </div>
+            </div>
+            <p className="mt-8 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">{guide.note}</p>
+            <p className="mt-5 text-sm text-foreground"><span className="font-medium">Try asking:</span> “{guide.question}”</p>
+          </section>
+        ))}
 
-        <Reveal delay={0.16}>
-          <FeedbackForm
-            className="mt-10 max-w-xl"
-            context="docs"
-            page="/docs"
-            heading="Send feedback"
-            description="Sign in with your trial account, then tell us what broke."
-          />
-        </Reveal>
-      </SectionShell>
+        <section id="mcp" className="scroll-mt-28 border-t border-border py-14">
+          <SectionTitle>Use with MCP</SectionTitle>
+          <p className="mt-4 text-base leading-7 text-muted-foreground">After indexing a source, connect your MCP client to the Andro MCP server. The server reads from the same Andro index; connecting MCP does not connect Slack or other services by itself.</p>
+          <ol className="mt-7 list-decimal space-y-2 pl-5 text-sm leading-6 text-muted-foreground">
+            <li>Open Andro Settings and find the MCP connection details for your workspace.</li>
+            <li>Add Andro as an MCP server in your client using those connection details.</li>
+            <li>Run <code className="font-mono text-foreground">andro_list_sources</code> to confirm the expected sources are indexed.</li>
+          </ol>
+          <dl className="mt-8 divide-y divide-border border-y border-border">{[
+            ["andro_list_sources", "Check which source types are indexed and when the index last synced."],
+            ["andro_search", "Find matching evidence snippets. Pass source_types, such as [\"SLACK\"], to search one source."],
+            ["andro_investigate", "Ask a question and receive a grounded summary with source details."],
+          ].map(([name, description]) => <div key={name} className="grid gap-2 py-4 sm:grid-cols-[180px_1fr]"><dt className="font-mono text-sm text-foreground">{name}</dt><dd className="text-sm leading-6 text-muted-foreground">{description}</dd></div>)}</dl>
+          <p className="mt-6 text-sm leading-6 text-muted-foreground">Search previews are capped at 400 characters per result. Re-index a source to include new records.</p>
+        </section>
+
+        <section id="answers" className="scroll-mt-28 border-t border-border py-14">
+          <SectionTitle>Reading answers</SectionTitle>
+          <p className="mt-4 text-base leading-7 text-muted-foreground">Start with the summary, then inspect the cited source details. If Andro says there is insufficient data, check that the right channels, pages, projects, or teams are connected and indexed before asking again.</p>
+          <p className="mt-5 text-sm leading-6 text-muted-foreground">For a recent change, run Save &amp; Index again. Slack, Notion, Jira, and Linear do not sync in real time.</p>
+        </section>
+      </div>
     </main>
   );
 }

@@ -415,8 +415,7 @@ function CredentialFields({
     default:
       return (
         <p className="text-sm text-muted-foreground">
-          This integration is not available yet. Only Git, Slack, Notion, Jira, Linear, and Zoho are
-          wired to the Andromedia backend.
+          This integration is not available yet. Connect Slack, Notion, Jira, or Linear instead.
         </p>
       );
   }
