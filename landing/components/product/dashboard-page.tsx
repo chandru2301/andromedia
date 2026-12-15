@@ -108,7 +108,7 @@ export function DashboardPage() {
           </span>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {displayIntegrations.map((integration) => (
+          {supported.map((integration) => (
             <IntegrationGridCard
               key={integration.id}
               integration={integration}

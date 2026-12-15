@@ -40,12 +40,10 @@ export type McpToolId =
 
 /** MVP scope: mirrors the sources shown on the landing page. Everything else is hidden in the UI. */
 export const SUPPORTED_INTEGRATION_IDS: IntegrationId[] = [
-  'git',
   'slack',
   'notion',
   'jira',
   'linear',
-  'zoho',
 ];
 
 export function isSupportedIntegration(id: IntegrationId): boolean {
@@ -211,13 +209,10 @@ export const SOURCE_IDS: SourceId[] = [
 
 /** Product-first sources shown in Global Settings (excludes unused connectors). */
 export const PRODUCT_SOURCE_IDS: SourceId[] = [
-  'CODE',
-  'GIT',
   'SLACK',
   'NOTION',
   'JIRA',
   'LINEAR',
-  'ZOHO',
 ];
 
 export interface SourceFilterOption {
@@ -286,10 +281,10 @@ export function buildSourceFilterOptions(input: {
     push(id);
   }
   for (const id of indexed) {
-    push(id);
+    if (PRODUCT_SOURCE_IDS.includes(id)) push(id);
   }
   for (const id of fromEnabled) {
-    push(id);
+    if (PRODUCT_SOURCE_IDS.includes(id)) push(id);
   }
 
   return ordered.map((id) => {
@@ -320,7 +315,7 @@ export function enabledSourceTypesFromFilters(
   filters: Partial<Record<SourceId, boolean>>,
 ): SourceId[] {
   return (Object.entries(filters) as [SourceId, boolean | undefined][])
-    .filter(([, enabled]) => enabled === true)
+    .filter(([id, enabled]) => PRODUCT_SOURCE_IDS.includes(id) && enabled === true)
     .map(([id]) => id);
 }
 

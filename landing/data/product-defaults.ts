@@ -12,8 +12,8 @@ export const defaultIntegrations: IntegrationConfig[] = [
     id: 'git',
     name: 'Git / GitHub',
     description: PRODUCT_INTEGRATION_META.git.description,
-    enabled: true,
-    status: 'not configured',
+    enabled: false,
+    status: 'disabled',
     testStatus: 'idle',
     credentials: {
       repoPath: '',
@@ -88,8 +88,8 @@ export const defaultIntegrations: IntegrationConfig[] = [
     id: 'zoho',
     name: 'Zoho CRM',
     description: PRODUCT_INTEGRATION_META.zoho.description,
-    enabled: true,
-    status: 'not configured',
+    enabled: false,
+    status: 'disabled',
     testStatus: 'idle',
     credentials: {
       clientId: '',
@@ -133,8 +133,8 @@ export const defaultMcpConfig: McpConfig = {
     andro_get_file_history: false,
   },
   defaultSourceFilters: {
-    CODE: true,
-    GIT: true,
+    CODE: false,
+    GIT: false,
     SLACK: true,
     NOTION: false,
     JIRA: false,
@@ -163,8 +163,8 @@ export const defaultSearchConfig: SearchConfig = {
   topK: 8,
   gitBoost: true,
   sourceFilters: {
-    CODE: true,
-    GIT: true,
+    CODE: false,
+    GIT: false,
     SLACK: true,
     NOTION: false,
     JIRA: false,

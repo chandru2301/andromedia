@@ -23,7 +23,7 @@ import type {
   SourceId,
   TestStatus,
 } from '@/types/config';
-import { isSupportedIntegration, SUPPORTED_INTEGRATION_IDS } from '@/types/config';
+import { isSupportedIntegration, PRODUCT_SOURCE_IDS, SUPPORTED_INTEGRATION_IDS } from '@/types/config';
 
 const STORAGE_KEY = 'andro-config-v2';
 
@@ -288,7 +288,7 @@ export function useAndroConfig() {
 
 export function buildClaudeSnippet(mcp: McpConfig): string {
   const enabledSources = Object.entries(mcp.defaultSourceFilters)
-    .filter(([, enabled]) => enabled === true)
+    .filter(([source, enabled]) => PRODUCT_SOURCE_IDS.includes(source as typeof PRODUCT_SOURCE_IDS[number]) && enabled === true)
     .map(([source]) => source);
   if (mcp.transport === 'stdio') {
     return JSON.stringify(

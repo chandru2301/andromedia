@@ -92,9 +92,9 @@ export const hero = {
   badge: "Decisions never lost. Docs never silently stale.",
   headline: ["Andro is your company's memory.", "Every answer, with its source."],
   subtext:
-    "Andro is a local-first search and Q&A layer over your team's tools — Slack, Notion, Jira, Linear, Git, and Zoho CRM. Ask a question in the app or from your agent in Cursor and Claude Code, and get an answer grounded in your real records. When sources disagree, it tells you which is true, and why.",
+    "Andro is a local-first search and Q&A layer over your team's tools — Slack, Notion, Jira, and Linear. Ask a question in the app or from your agent in Cursor and Claude Code, and get an answer grounded in your real records. When sources disagree, it tells you which is true, and why.",
   proofStrip: {
-    text: "When Slack, Notion, and your CRM disagree, Andro tells you which one is true — and why.",
+    text: "When Slack, Notion, and Jira disagree, Andro tells you which one is true — and why.",
     linkLabel: "See how",
     href: "#one-memory",
   },
@@ -147,7 +147,7 @@ export const howItWorks = {
       step: "01",
       title: "Connect your sources",
       description: "Point Andro at the tools your team already uses.",
-      sources: ["Git", "Slack", "Notion", "Jira", "Linear", "Zoho"],
+      sources: ["Slack", "Notion", "Jira", "Linear"],
     },
     {
       step: "02",
@@ -347,13 +347,11 @@ export const integrationsRow = {
   label: "Reads where decisions get made.",
   items: [
     { brandId: "slack", name: "Slack" },
-    { brandId: "git", name: "GitHub / Git" },
     { brandId: "jira", name: "Jira" },
     { brandId: "linear", name: "Linear" },
     { brandId: "notion", name: "Notion" },
-    { brandId: "zoho", name: "Zoho" },
   ] as { brandId: Exclude<BrandId, "salesforce" | "hubspot">; name: string }[],
-  note: "Zoho is a first-class connector, built for the Indian SaaS stack.",
+  note: "Connect the conversations, documents, and issues behind your team's decisions.",
 };
 
 export const homeTrust = {
@@ -390,7 +388,7 @@ export const homePricing = {
       price: "TBD",
       per: "per team",
       features: [
-        "All connectors incl. Zoho",
+        "All four connectors",
         "Conflict detection & supersession",
         "Permission-aware answers",
         "Full MCP tool set",
@@ -406,7 +404,7 @@ export const testerCta = {
   submitLabel: "Request a spot",
   success: "You’re in the queue. The founder will email you personally.",
   teamSizes: ["1–4", "5–10", "11–30", "31+"],
-  stackPlaceholder: "Cursor, Slack, Linear, Zoho…",
+  stackPlaceholder: "Cursor, Slack, Notion, Linear…",
   contact: [
     { label: "Email the founder", href: `mailto:${siteConfig.feedbackEmail}` },
     { label: "DM on LinkedIn", href: siteConfig.linkedinUrl },
@@ -424,27 +422,14 @@ export type Connector = {
 };
 
 export const connectors: Connector[] = [
-  { brandId: "git", name: "Git / GitHub", status: "available" },
   { brandId: "slack", name: "Slack", status: "available" },
   { brandId: "notion", name: "Notion", status: "available" },
   { brandId: "jira", name: "Jira", status: "available" },
   { brandId: "linear", name: "Linear", status: "available" },
-  {
-    brandId: "zoho",
-    name: "Zoho CRM",
-    status: "available",
-    note: "Includes full CRM intelligence layer — quality scoring, relationship enrichment, demo detection.",
-  },
-  { brandId: "datadog", name: "Datadog", status: "soon" },
-  { brandId: "pagerduty", name: "PagerDuty", status: "soon" },
-  { brandId: "teams", name: "Microsoft Teams", status: "soon" },
-  { brandId: "confluence", name: "Confluence", status: "soon" },
-  { brandId: "salesforce", name: "Salesforce", status: "soon" },
-  { brandId: "hubspot", name: "HubSpot", status: "soon" },
 ];
 
 export const connectorsFootnote =
-  "Zoho includes a full CRM intelligence layer. Other LIVE sources are indexed for retrieval without the same enrichment depth yet.";
+  "Slack, Notion, Jira, and Linear are available to connect.";
 
 /**
  * Pricing is not finalized. `billingLive: false` renders a waitlist
@@ -477,7 +462,7 @@ export const pricing = {
       price: "Custom — TBD",
       description: "For teams who want the full memory.",
       features: [
-        "All connectors — Slack, Notion, Jira, Linear, Zoho CRM",
+        "All connectors — Slack, Notion, Jira, Linear",
         "Conflict detection & supersession",
         "Permission-aware answers",
         "Full MCP tool set",
