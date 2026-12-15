@@ -31,7 +31,7 @@ export const decisionGraph = {
       brandId: "jira",
       kind: "Ticket",
       title: "ENG-218",
-      detail: "Paginate bulk export so the timeout can come down",
+      detail: "Pagination shipped Apr 9; review the temporary timeout",
     },
     {
       id: "doc",
@@ -71,9 +71,9 @@ export const homeSamples = {
   },
   ticket: {
     key: "ENG-218",
-    status: "Open",
+    status: "Done",
     assignee: "R. Menon",
-    title: "Paginate bulk export so the timeout can be reduced",
+    title: "Pagination shipped; review the temporary 15 min timeout",
     label: "Integrations",
   },
 };
@@ -88,6 +88,6 @@ export const connectedPanel = {
     { brandId: "jira", label: "Jira", count: 842, unit: "issues" },
     { brandId: "notion", label: "Notion", count: 216, unit: "pages" },
   ] as { brandId: GraphBrand; label: string; count: number; unit: string }[],
-  query: "why is the export TIMEOUT 15 * 60?",
-  answer: "Raised in PR #412 for bulk Zoho exports. Agreed in #eng-integrations, tracked in ENG-218.",
+  query: "is the export TIMEOUT still right?",
+  answer: "The 15 min rationale may be stale: ENG-218 says pagination shipped after the temporary Slack decision.",
 };

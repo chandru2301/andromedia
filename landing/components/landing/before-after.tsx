@@ -8,7 +8,6 @@ import {
   useReducedMotion,
   useScroll,
   useTransform,
-  type MotionValue,
 } from "motion/react";
 
 import { BrandMark } from "@/components/landing/brand-marks";
@@ -21,33 +20,11 @@ const SOURCE_TONE = {
   jira: { tint: "#e3edff", edge: "#2684ff" },
 } as const;
 
-/**
- * One search line. As the section scrolls through, each line is struck out in
- * turn: five dead ends, then the guess. Without motion, lines are struck at once.
- */
-function SearchLine({
-  step,
-  index,
-  total,
-  progress,
-  reduce,
-}: {
-  step: string;
-  index: number;
-  total: number;
-  progress: MotionValue<number>;
-  reduce: boolean;
-}) {
-  const start = 0.18 + (index / total) * 0.4;
-  const scaleX = useTransform(progress, [start, start + 0.08], [0, 1]);
+/** A connected agent can make these searches; the distinction is the later conflict check. */
+function SearchLine({ step }: { step: string }) {
   return (
     <li className="relative w-fit max-w-full font-code text-[15px] leading-[2.2] text-[#b9cdbd] sm:text-base">
       <code className="break-all">{step}</code>
-      <motion.span
-        aria-hidden="true"
-        style={reduce ? undefined : { scaleX }}
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-[3px] origin-left -translate-y-1/2 bg-[#ff5a6e]"
-      />
     </li>
   );
 }
@@ -74,20 +51,14 @@ export function BeforeAfter() {
         >
           {beforeAfter.heading}
         </h2>
+        <p className="mt-5 max-w-3xl text-lg leading-relaxed text-foreground">{beforeAfter.explanation}</p>
 
         <div className="mt-16 grid items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:gap-20">
           <div className="min-w-0">
             <h3 className="text-xl font-bold text-foreground">{before.label}</h3>
             <ol className="mt-5 space-y-0">
-              {before.steps.map((step, i) => (
-                <SearchLine
-                  key={step}
-                  step={step}
-                  index={i}
-                  total={before.steps.length}
-                  progress={progress}
-                  reduce={reduce}
-                />
+              {before.steps.map((step) => (
+              <SearchLine key={step} step={step} />
               ))}
             </ol>
             <motion.p

@@ -237,7 +237,7 @@ export const claudeOneLiner = `claude mcp add andro -e ANDRO_BASE_URL=${MCP_ENV.
 
 export const homeHero = {
   headline: "Your coding agent finally knows why.",
-  sub: "Connect Slack, Git, Jira, Linear and Zoho to Cursor and Claude Code. Ask why something was built that way and get the thread, commit and ticket as proof.",
+  sub: "Connect Slack, Notion, Jira and Linear to Cursor and Claude Code. Andro checks dated evidence across them and flags decisions that may have changed.",
   primaryCta: { label: "Install free", href: "#install" },
   // TODO: demo video isn't ready. Point this at the real video (or a modal) when it ships.
   secondaryCta: { label: "Watch 60s demo", href: "#demo" },
@@ -249,17 +249,17 @@ export type DemoSourceKind = "slack" | "git" | "jira";
 // Illustrative sample content, not a real customer record.
 export const homeDemo = {
   file: "export-job.ts",
-  question: "why is this timeout 15 min?",
+  question: "is this 15 min timeout still right?",
   tool: "andro_investigate",
-  toolArgs: '{ query: "why is the export TIMEOUT 15 * 60?" }',
-  toolResult: "Searched 4 sources, cited 3",
+  toolArgs: '{ query: "is the export timeout still right?" }',
+  toolResult: "Found a later update · rationale may be stale",
   blame: {
     author: "R. Menon",
     when: "Mar 3",
     summary: "fix(export): raise timeout for bulk Zoho sync",
   },
   answer:
-    "Raised from 30s to 15 min in PR #412 after bulk exports for large Zoho orgs kept failing. The thread agreed on 15 min as a ceiling; ENG-218 tracks pagination so it can come back down.",
+    "The code still says 15 min, but its reason may be outdated. Slack approved it only until pagination; Jira now says pagination shipped. Check with the owner before keeping or lowering it.",
   sources: [
     {
       kind: "slack",
@@ -280,15 +280,16 @@ export const homeDemo = {
       label: "ENG-218",
       meta: "Jira, open",
       from: "R. Menon",
-      excerpt: "Paginate bulk export so the timeout can be reduced",
+      excerpt: "Pagination shipped; review the temporary 15 min timeout",
     },
   ] as { kind: DemoSourceKind; label: string; meta: string; from: string; excerpt: string }[],
 };
 
 export const beforeAfter = {
-  heading: "Five searches and a guess, or one cited answer.",
+  heading: "A sourced answer can still miss what changed.",
+  explanation: "Claude Code and Cursor can find these records too. Andro checks source disagreements and timing as part of the investigation, then shows what needs verification.",
   before: {
-    label: "Plain agent + connectors",
+    label: "Connected agent, without a conflict check",
     steps: [
       'grep -rn "TIMEOUT" src/',
       'git log -S"900000" --oneline',
@@ -296,28 +297,28 @@ export const beforeAfter = {
       'jira.search "timeout export"',
       'slack.search "15 min"',
     ],
-    ending: "Best guess: probably a slow upstream API. (unverified, no source found)",
+    ending: "15 min was approved in Slack and PR #412. (Misses the later Jira update.)",
   },
   after: {
     label: "With Andro",
     call: "andro_investigate",
-    answer: "Raised in PR #412 for bulk Zoho exports; agreed in Slack, tracked in ENG-218.",
+    answer: "The 15 min rationale may be stale: Slack approved it until pagination, but Jira now says pagination shipped. Verify before changing code.",
     // The same sentence, split so each claim carries its citation inline.
     answerParts: [
-      { text: "Raised in " },
+      { text: "The 15 min limit came from " },
       { cite: "git", label: "PR #412" },
-      { text: " for bulk Zoho exports, agreed in " },
+      { text: " and was temporary in " },
       { cite: "slack", label: "#eng-integrations" },
-      { text: ", and tracked in " },
+      { text: ". Pagination is now marked done in " },
       { cite: "jira", label: "ENG-218" },
-      { text: "." },
+      { text: "; verify the timeout before changing it." },
     ] as ({ text: string } | { cite: "git" | "slack" | "jira"; label: string })[],
     sources: [
       { id: "slack", kind: "Slack thread", title: "“Can we go to 15 min until we paginate?”", meta: "Asha K. in #eng-integrations · Mar 3" },
       { id: "git", kind: "Pull request", title: "PR #412: raise EXPORT_TIMEOUT to 15m", meta: "R. Menon · merged Mar 3" },
-      { id: "jira", kind: "Jira ticket", title: "ENG-218: paginate bulk export", meta: "Open · assigned to R. Menon" },
+      { id: "jira", kind: "Jira ticket", title: "ENG-218: pagination shipped", meta: "Done Apr 9 · assigned to R. Menon" },
     ] as { id: "git" | "slack" | "jira"; kind: string; title: string; meta: string }[],
-    verdict: "3 sources agree",
+    verdict: "Later update found",
   },
   benchmarkPlaceholder: "— (benchmark coming)",
   metrics: ["Accuracy", "Time to answer", "Tokens used"],
@@ -338,7 +339,7 @@ export const setup = {
     },
     { title: "Ask a why question", body: "In Cursor or Claude Code, ask your agent:" },
   ],
-  prompt: "Why is the export timeout 15 minutes? Use andro_investigate.",
+  prompt: "Is the export timeout still right? Check for later decisions with andro_investigate.",
   appCta: { label: "Open Andro", href: siteConfig.trialUrl },
   docsCta: { label: "Full setup docs", href: siteConfig.docsUrl },
 };

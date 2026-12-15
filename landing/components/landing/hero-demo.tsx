@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useReducedMotion } from "motion/react";
-import { FileCode2, Folder, GitPullRequest, Hash, RotateCcw, SquareKanban, type LucideIcon } from "lucide-react";
+import { AlertTriangle, FileCode2, Folder, GitPullRequest, Hash, RotateCcw, SquareKanban, type LucideIcon } from "lucide-react";
 
 import { PrCard, SlackCard, TicketCard } from "@/components/landing/source-cards";
 import { homeDemo, type DemoSourceKind } from "@/lib/site-content";
@@ -185,12 +185,20 @@ function AgentPanel({ reduce }: { reduce: boolean }) {
               <span className="text-amber">{homeDemo.tool}</span> {homeDemo.toolArgs}
             </p>
             <p className="mt-1 text-[#aab2c2]">
-              {stage === 1 ? <span className="animate-pulse">Searching Slack, Git, Jira…</span> : homeDemo.toolResult}
+              {stage === 1 ? <span className="animate-pulse">Checking dates across Slack, PRs, and Jira…</span> : homeDemo.toolResult}
             </p>
           </div>
         ) : null}
 
-        {stage >= 3 ? <p className="text-[14px] leading-relaxed">{homeDemo.answer}</p> : null}
+        {stage >= 3 ? (
+          <div className="space-y-3">
+            <p className="flex items-start gap-2 rounded-lg border border-amber/50 bg-amber/10 px-3 py-2 text-[12px] font-semibold leading-snug text-[#ffe2a1]">
+              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+              Later Jira update may invalidate the earlier decision
+            </p>
+            <p className="text-[14px] leading-relaxed">{homeDemo.answer}</p>
+          </div>
+        ) : null}
 
         {stage >= 4 ? (
           <div className="space-y-3">
@@ -248,7 +256,7 @@ export function HeroDemo() {
 
   return (
     <figure
-      aria-label="Editor with the Andro agent answering why a timeout is 15 minutes. Sample data."
+      aria-label="Sample editor showing Andro flagging a later Jira update that may invalidate an earlier timeout decision."
       data-ui
       className="andro-light m-0 min-w-0 overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink bg-night text-[#e6e9ef] shadow-[10px_10px_0_#111]"
     >
