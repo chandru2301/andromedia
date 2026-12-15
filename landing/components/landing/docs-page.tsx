@@ -3,17 +3,17 @@ import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import { connectorGuides, docsCta, docsNav } from "@/lib/docs-content";
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-3xl font-semibold tracking-tight text-foreground md:text-4xl">{children}</h2>;
+  return <h2 className="andro-display text-[clamp(2.5rem,5vw,4.5rem)] text-ink">{children}</h2>;
 }
 
 export function DocsPage() {
   return (
-    <main className="mx-auto grid w-full max-w-7xl gap-10 px-5 pb-24 pt-10 sm:px-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:pt-16">
-      <aside aria-label="Documentation navigation" className="lg:sticky lg:top-24 lg:h-fit">
-        <p className="mb-4 text-sm font-semibold text-foreground">Documentation</p>
+    <main className="andro-container grid w-full grid-cols-[minmax(0,1fr)] gap-10 pb-24 pt-10 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-16 lg:pt-16">
+      <aside aria-label="Documentation navigation" className="min-w-0 lg:sticky lg:top-24 lg:h-fit">
+        <p className="mb-4 text-sm font-bold text-ink">Documentation</p>
         <nav className="flex gap-1 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible" aria-label="On this page">
           {docsNav.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className="group flex shrink-0 items-center justify-between rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-card hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+            <a key={item.id} href={`#${item.id}`} className="group flex shrink-0 items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-graphite transition-colors hover:bg-[#e9f7ea] hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
               {item.label}<ChevronRight className="ml-3 hidden size-3.5 opacity-0 group-hover:opacity-100 lg:block" aria-hidden />
             </a>
           ))}
@@ -22,11 +22,11 @@ export function DocsPage() {
 
       <div className="min-w-0 max-w-3xl">
         <section id="overview" className="scroll-mt-28 pb-14">
-          <h1 className="max-w-2xl text-balance text-4xl font-semibold tracking-tight text-foreground md:text-5xl">Connect your team&apos;s knowledge to Andro.</h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-muted-foreground">Andro indexes Slack conversations, Notion pages, Jira issues, and Linear issues. You can search that material in the app or ask an MCP connected agent for answers grounded in those records.</p>
+          <h1 className="andro-display max-w-2xl text-balance text-[clamp(3.2rem,7vw,6rem)] text-ink">Connect your team&apos;s knowledge to Andro.</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-graphite">Andro indexes Slack conversations, Notion pages, Jira issues, and Linear issues. You can search that material in the app or ask an MCP connected agent for answers grounded in those records.</p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href={docsCta.href} className="inline-flex items-center gap-2 rounded-md bg-foreground px-4 py-2.5 text-sm font-medium text-background hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">{docsCta.label}<ArrowUpRight className="size-4" aria-hidden /></Link>
-            <span className="text-sm text-muted-foreground">Sources → Configure → Test connection → Save &amp; Index</span>
+            <Link href={docsCta.href} className="andro-btn andro-btn-green h-11 gap-2 px-5 text-base">{docsCta.label}<ArrowUpRight className="size-4" aria-hidden /></Link>
+            <span className="text-sm text-graphite">Sources → Configure → Test connection → Save &amp; Index</span>
           </div>
         </section>
 
@@ -44,7 +44,7 @@ export function DocsPage() {
                 <ol className="mt-4 space-y-4">{guide.steps.map((step, index) => <li key={step} className="flex gap-3 text-sm leading-6 text-muted-foreground"><span className="shrink-0 font-mono text-xs tabular-nums text-mint">{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
               </div>
             </div>
-            <p className="mt-8 rounded-lg border border-border bg-card px-4 py-3 text-sm leading-6 text-muted-foreground">{guide.note}</p>
+            <p className="mt-8 rounded-lg border border-ink/15 bg-white px-4 py-3 text-sm leading-6 text-graphite">{guide.note}</p>
             <p className="mt-5 text-sm text-foreground"><span className="font-medium">Try asking:</span> “{guide.question}”</p>
           </section>
         ))}

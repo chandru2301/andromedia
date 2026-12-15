@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DocsPage } from "@/components/landing/docs-page";
 import { SiteFooter } from "@/components/landing/site-footer";
-import { SiteHeader } from "@/components/landing/site-header";
+import { HomeHeader } from "@/components/landing/home-header";
 import { docsMeta } from "@/lib/docs-content";
 
 export const metadata: Metadata = {
@@ -11,10 +11,10 @@ export const metadata: Metadata = {
 
 export default function DocsRoute() {
   return (
-    <>
-      <SiteHeader />
+    <div className="andro-home min-h-screen bg-mist font-body text-ink">
+      <HomeHeader />
       <DocsPage />
       <SiteFooter />
-    </>
+    </div>
   );
 }
