@@ -53,19 +53,6 @@ export function ConnectorGrid() {
           </MarqueeTrack>
         </div>
       </div>
-      <div className="andro-container mt-16">
-        <div className="andro-sticker mx-auto max-w-5xl overflow-hidden bg-[#f4f2ec]">
-          <Image
-            src="/illustrations/source-to-answer.webp"
-            alt="Conversations, documents, and tickets flowing into one grounded answer"
-            width={1672}
-            height={941}
-            sizes="(max-width: 1024px) calc(100vw - 2.5rem), 1024px"
-            className="andro-art-drift block h-auto w-full"
-          />
-        </div>
-      </div>
     </section>
   );
 }
-import Image from "next/image";

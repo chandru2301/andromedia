@@ -87,15 +87,10 @@
 
 /* Hero entrance. Only runs when motion is welcome; otherwise the content is simply there. */
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes andro-art-drift {
-    0%, 100% { transform: translateX(-0.6%) scale(1.015); }
-    50% { transform: translateX(0.6%) scale(1.015); }
-  }
   @keyframes andro-art-breathe {
     0%, 100% { transform: scale(1); }
     50% { transform: scale(1.025); }
   }
-  .andro-art-drift { animation: andro-art-drift 8s ease-in-out infinite; }
   .andro-art-breathe { animation: andro-art-breathe 7s ease-in-out infinite; }
 }
 
