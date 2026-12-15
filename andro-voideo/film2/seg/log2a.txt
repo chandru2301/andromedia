@@ -1,0 +1,8 @@
+page: 1920x1080 @1x  seek=__seek [main]  videos=0  duration=45 (window.__duration)
+render: 168 frames (5.60s, 22.5s..28.1s) -> /home/chan/Documents/GitHub/andromedia/andro-voideo/film2/seg/seg2a.mp4  shutter 300 deg x 10 sub-frames (1680 captures)  grain 0.03 seed 7
+  t=1s/6s  frame 30/168  0.4 fps render speed
+  t=2s/6s  frame 60/168  0.4 fps render speed
+  t=3s/6s  frame 90/168  0.4 fps render speed
+  t=4s/6s  frame 120/168  0.3 fps render speed
+  t=5s/6s  frame 150/168  0.3 fps render speed
+error: Runtime.evaluate: connection closed

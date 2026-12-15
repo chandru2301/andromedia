@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "andro": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["../mcp/context-server.js"],
+      "env": { "ANDRO_BASE_URL": "http://localhost:8083", "ANDRO_SERVICE": "local" }
+    }
+  }
+}

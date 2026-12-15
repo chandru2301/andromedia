@@ -1,0 +1,10 @@
+Your agent just changed one number.
+It looked like a bug.
+Claude Code thought so too.
+The reason was right here. Your agent never saw it.
+Add Andro.
+Same agent. Same question.
+This time, it follows the line back to the decision.
+It keeps the one, and fixes the real problem.
+In Cursor, in Claude Code, in any agent that speaks MCP.
+Your coding agent finally knows why.

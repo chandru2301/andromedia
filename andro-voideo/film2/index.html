@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andro: before and after</title>
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+/* ONE DESK. A milky white surface; every object is a flat sticker lying on it (ink border, hard offset shadow): the line of code,
+   the Cursor window, the Claude Code terminal, the team's sources, the Andro sticker. One camera travels over the desk; no scene cuts.
+   GREEN #58c760 = "Andro brought the reason" only. Third-party diff colours are neutral. Logo = the wordmark image only. */
+@font-face { font-family:"Bricolage Grotesque"; src:url(./assets/fonts/bricolage.woff2) format("woff2"); font-weight:200 800; font-stretch:75% 100%; }
+@font-face { font-family:"Instrument Sans"; src:url(./assets/fonts/instrument-sans.woff2) format("woff2"); font-weight:400 700; }
+@font-face { font-family:"JetBrains Mono"; src:url(./assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight:100 800; }
+:root { --ink:#111; --milk:#f6f5f1; --green:#58c760; --night:#0f2417; --rose:#ff5a6e; --agent:#9fbaff;
+  --display:"Bricolage Grotesque",sans-serif; --ui:"Instrument Sans",sans-serif; --mono:"JetBrains Mono",monospace; }
+* { box-sizing:border-box; }
+html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#000; }
+#main { position:absolute; inset:0; overflow:hidden; background:var(--milk); }
+#main::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, rgba(255,255,255,0) 55%, rgba(70,62,44,.07) 100%); }
+#view { position:absolute; inset:0; perspective:2400px; perspective-origin:960px 540px; overflow:hidden; }
+#zoom, #rig, #pan { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-style:preserve-3d; }
+#rig { transform-origin:960px 540px 0; }
+/* milky surface: no tile, only very soft pools of light so the ground reads as a surface under a window, not a swatch */
+#desk { position:absolute; left:-1500px; top:-1300px; width:9600px; height:6000px; background:
+  radial-gradient(ellipse 1500px 1100px at 3200px 2000px, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+  radial-gradient(ellipse 1300px 1000px at 4300px 4000px, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+  radial-gradient(ellipse 1400px 1100px at 7400px 3600px, rgba(255,255,255,.95), rgba(255,255,255,0) 70%),
+  radial-gradient(ellipse 2200px 1600px at 5200px 1400px, rgba(232,228,218,.55), rgba(232,228,218,0) 70%),
+  var(--milk); }
+
+.st { position:absolute; border:2.5px solid var(--ink); border-radius:22px; box-shadow:5px 5px 0 var(--ink); }
+.big { border-width:3px; box-shadow:8px 8px 0 var(--ink); border-radius:24px; }
+
+/* ---------- the line ---------- */
+#line { left:1420px; top:1640px; width:1240px; background:var(--night); color:#e6e9ef; padding:24px 0 26px; overflow:hidden; }
+#line .fn { padding:0 40px 16px; font:500 30px/1 var(--ui); color:#aab2c2; border-bottom:2px solid #1f3a2a; }
+#line .rows { padding-top:12px; font:400 54px/84px var(--mono); }
+#line .r { position:relative; padding-left:120px; white-space:pre; } #line .r b { position:absolute; left:0; width:84px; text-align:right; font-weight:400; color:#6f8f78; font-size:34px; }
+#line .hot { background:rgba(159,186,255,.10); }
+#line .blame { font:italic 400 34px/1 var(--ui); color:#8fa597; margin-left:34px; }
+.kw { color:#c3a6ff; } .fx { color:#fff; font-weight:600; } .bt { color:#8fc9e0; }
+#five { position:absolute; top:0; color:var(--agent); }
+#sel { position:absolute; height:70px; top:7px; background:rgba(159,186,255,.38); border-radius:6px; }
+#acar { position:absolute; width:5px; height:64px; top:10px; background:var(--agent); }
+
+/* ---------- the reason ---------- */
+.card { background:#fff; color:#11141a; font-family:var(--ui); }
+#slack { left:1900px; top:2400px; width:1240px; padding:30px 44px; }
+.sk-top { display:flex; align-items:center; gap:14px; font:600 30px/1 var(--ui); color:#4a4f47; }
+.sk-top img { width:38px; height:38px; }
+.sk-msg { display:flex; gap:22px; margin-top:22px; }
+.av { flex:0 0 66px; height:66px; border-radius:14px; background:#f3d9c9; border:2px solid var(--ink); font:700 27px/62px var(--ui); text-align:center; color:#5a3524; }
+.sk-who { font:700 34px/1.1 var(--ui); } .sk-who span { font:500 28px/1 var(--ui); color:#6b7067; margin-left:12px; }
+.sk-body { margin-top:10px; font:500 42px/58px var(--ui); white-space:nowrap; }
+#pr { left:3170px; top:1680px; width:860px; padding:28px 36px; transform:rotate(1.5deg); }
+#bill { left:3080px; top:2740px; width:860px; padding:28px 36px; transform:rotate(-1.2deg); }
+.src-head { display:flex; align-items:center; gap:16px; font:700 36px/1.1 var(--ui); } .src-head img { width:44px; height:44px; }
+.src-title { margin-top:12px; font:500 34px/1.2 var(--ui); white-space:nowrap; }
+.src-meta { margin-top:10px; font:500 27px/1.2 var(--ui); color:#5d6259; white-space:nowrap; }
+
+/* ---------- Cursor: a flat window on the desk ---------- */
+.win { background:#181818; color:#cfcfcf; font-family:var(--ui); overflow:hidden; }
+#cursor { left:200px; top:200px; width:1800px; height:980px; transform:rotate(-0.8deg); }
+.tbar { position:absolute; left:0; top:0; right:0; height:64px; background:#101010; border-bottom:1px solid #2a2a2a; }
+.lights { position:absolute; left:26px; top:24px; display:flex; gap:10px; } .lights i { width:16px; height:16px; border-radius:50%; display:block; background:#3c3c3c; }
+.ttl { position:absolute; left:0; right:0; top:0; text-align:center; font:600 26px/64px var(--ui); color:#bdbdbd; white-space:pre; }
+.ttl img { width:28px; height:28px; vertical-align:-6px; margin-right:12px; }
+#cx-ed { position:absolute; left:0; top:64px; width:860px; bottom:0; background:#181818; }
+.tabs { height:60px; background:#141414; border-bottom:1px solid #2a2a2a; display:flex; }
+.tabs span { padding:0 28px; font:500 25px/60px var(--ui); color:#8a8a8a; border-right:1px solid #2a2a2a; }
+.tabs .on { background:#181818; color:#eee; box-shadow:inset 0 2px 0 #eee; }
+.code { position:absolute; left:0; top:90px; right:0; font:400 33px/58px var(--mono); color:#d4d4d4; font-variant-ligatures:none; }
+.code .l { position:relative; height:58px; padding-left:96px; white-space:pre; } .code .l b { position:absolute; left:0; width:70px; text-align:right; font-weight:400; color:#5a5a5a; }
+.code .cur { background:rgba(255,255,255,.05); }
+#cx5 { position:absolute; top:0; color:var(--agent); }
+.k{color:#c49cff}.f{color:#f2f2f2;font-weight:600}.bi{color:#79b8ff}.s{color:#9ecbff}.p{color:#8b949e}.c{color:#6a737d;font-style:italic}
+#cx-agent { position:absolute; left:860px; top:64px; right:0; bottom:0; background:#141414; border-left:1px solid #2a2a2a; }
+.ag-top { height:60px; border-bottom:1px solid #2a2a2a; font:600 25px/60px var(--ui); color:#d0d0d0; padding-left:30px; }
+.ag-body { position:absolute; left:30px; right:30px; top:84px; font:400 29px/42px var(--ui); color:#d2d2d2; }
+#cxAfterWrap { position:absolute; left:0; right:0; top:60px; bottom:0; background:#141414; clip-path:inset(0 calc(100% - var(--rv, 0%)) 0 0); }
+#cxAfterWrap .ag-body { top:24px; }
+#swipe { position:absolute; top:60px; bottom:0; left:0; width:16px; margin-left:-8px; background:var(--green); border-left:4px solid var(--ink); border-right:4px solid var(--ink); }
+.bubble { background:#232323; border:1px solid #333; border-radius:14px; padding:14px 20px; color:#ececec; }
+.tool { color:#9d9d9d; font-size:26px; margin:14px 0 4px; }
+.msg { margin:12px 0; } .msg code { font:500 26px/1 var(--mono); background:#2a2a2a; border-radius:6px; padding:3px 8px; color:#eee; }
+.editcard { border:1px solid #353535; border-radius:12px; overflow:hidden; margin-top:14px; background:#1b1b1b; }
+.editcard .eh { display:flex; justify-content:space-between; padding:9px 18px; background:#222; font:500 25px/32px var(--ui); color:#bdbdbd; }
+.editcard pre { margin:0; font:400 25px/40px var(--mono); padding:6px 0; }
+.editcard pre span { display:block; padding:0 18px; white-space:pre; }
+.ad { background:rgba(255,255,255,.10); color:#f4f4f4; } .dl { background:rgba(255,255,255,.03); color:#8d8d8d; text-decoration:line-through; text-decoration-color:rgba(255,255,255,.35); }
+.keep { display:flex; gap:12px; justify-content:flex-end; margin-top:14px; }
+.keep span { font:600 25px/46px var(--ui); padding:0 22px; border-radius:10px; background:#2a2a2a; color:#d0d0d0; }
+.keep .pri { background:#eee; color:#111; }
+.andro { display:inline-flex; align-items:center; gap:14px; background:var(--night); border:3px solid var(--green); border-radius:999px; padding:7px 20px 7px 18px; font:600 25px/1 var(--ui); color:#e9efe9; }
+.andro img { height:20px; } .andro code { font:600 24px/1 var(--mono); color:#fff; background:none; padding:0; }
+.chip { display:inline-flex; align-items:center; gap:8px; height:42px; padding:0 14px; border-radius:10px; font:600 23px/1 var(--ui); color:#111; background:#fff; border:2px solid #111; vertical-align:middle; }
+.chip img { width:24px; height:24px; }
+#ptr { position:absolute; left:0; top:0; width:40px; height:52px; }
+
+/* ---------- Claude Code: a flat terminal, branded header ---------- */
+#cc { left:2260px; top:300px; width:1560px; height:900px; background:#141413; color:#e8e6e1; transform:rotate(1deg); }
+#cc .tbar { background:#0e0e0d; border-bottom:1px solid #2a2a28; }
+#cc .ttl { color:#e8e6e1; }
+.term { position:absolute; left:44px; right:44px; top:96px; font:400 30px/46px var(--mono); font-variant-ligatures:none; }
+.term .e { white-space:pre; margin-bottom:23px; }
+.term .u { color:#a8a6a0; } .term .g { color:#8b8a85; } .term .tl { font-weight:700; } .term .ad, .term .dl { display:inline-block; }
+.term .an { display:inline-block; background:var(--night); color:#fff; border:3px solid var(--green); border-radius:12px; padding:0 14px; font-weight:600; }
+.prompt { position:absolute; left:44px; right:44px; bottom:34px; border-top:1.5px solid #3b3a36; border-bottom:1.5px solid #3b3a36; height:76px; font:400 30px/74px var(--mono); padding-left:6px; color:#e8e6e1; white-space:pre; }
+#ccCar { position:absolute; top:19px; width:17px; height:38px; background:#e8e6e1; }
+/* the Andro sticker: the only logo on the desk until the end */
+#andro { left:2120px; top:1080px; width:600px; height:150px; background:var(--night); transform:rotate(-3deg); display:flex; align-items:center; gap:30px; padding:0 34px; }
+#andro img.w { height:50px; }
+#andro .srcs { display:flex; gap:10px; margin-left:auto; }
+#andro .srcs i { width:54px; height:54px; border-radius:50%; background:#fff; border:2.5px solid #111; display:flex; align-items:center; justify-content:center; }
+#andro .srcs img { width:30px; height:30px; }
+
+/* threads */
+svg.thr { position:absolute; left:0; top:0; width:1px; height:1px; overflow:visible; }
+.th-ink { fill:none; stroke:#111; stroke-linecap:round; stroke-linejoin:round; }
+.th-g { fill:none; stroke:var(--green); stroke-linecap:round; stroke-linejoin:round; }
+.th-x { fill:none; stroke:#111; stroke-linecap:round; stroke-dasharray:3 22; }
+.pin { position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; background:var(--green); border:4px solid #111; box-shadow:3px 3px 0 #111; }
+.pin::after { content:""; position:absolute; left:11px; top:11px; width:14px; height:14px; border-radius:50%; background:#111; }
+#miss { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; }
+
+/* lockup */
+#tag { position:absolute; left:4600px; top:2040px; width:2600px; text-align:center; font:650 112px/1.05 var(--display); letter-spacing:-.025em; color:#111; white-space:nowrap; }
+#lockCard { left:5270px; top:2290px; width:900px; height:290px; background:var(--night); display:flex; align-items:center; justify-content:center; transform:rotate(-1.4deg); }
+#lockCard img.w { height:112px; }
+#cmdCard { left:5940px; top:2490px; width:740px; height:150px; background:#fff; font:500 66px/144px var(--mono); color:#111; padding-left:46px; white-space:pre; transform:rotate(2.2deg); }
+#cmdCar { position:absolute; top:38px; width:36px; height:72px; background:#111; }
+</style>
+</head>
+<body>
+<div id="main">
+<div id="view"><div id="zoom"><div id="rig"><div id="pan">
+  <div id="desk"></div>
+
+  <div id="cursor" class="st big win" data-ui="captured">
+    <div class="tbar"><div class="lights"><i></i><i></i><i></i></div><div class="ttl"><img src="./assets/logos/cursor-w.svg" alt="">Cursor</div></div>
+    <div id="cx-ed"><div class="tabs"><span class="on">charge.py</span><span>gateway.py</span></div><div class="code" id="cxCode"></div></div>
+    <div id="cx-agent">
+      <div class="ag-top">Agent</div>
+      <div class="ag-body" id="cxBefore">
+        <div class="bubble">Charges keep failing on gateway timeouts. Make the retry more resilient.</div>
+        <div class="tool" id="cb1">Read charge.py</div>
+        <div class="msg" id="cb2"><code>max_retries</code> is 1, so one timeout fails the charge. I'll raise it to 5.</div>
+        <div class="editcard" id="cb3"><div class="eh"><span>charge.py</span><span>+1 −1</span></div>
+          <pre><span class="dl">-    max_retries = 1</span><span class="ad">+    max_retries = 5</span></pre></div>
+        <div class="keep" id="cb4"><span>Undo</span><span class="pri" id="kpb">Keep</span></div>
+      </div>
+      <div id="cxAfterWrap">
+        <div class="ag-body" id="cxAfter">
+          <div class="bubble">Charges keep failing on gateway timeouts. Make the retry more resilient.</div>
+          <div class="tool"><span class="andro"><img src="./assets/brand/andro-wordmark.png" alt="Andro"><code>andro_investigate</code> charge.py:39</span></div>
+          <div class="msg"><code>max_retries = 1</code> is on purpose: retries double-charged customers.</div>
+          <div class="msg"><span class="chip"><img src="./assets/logos/slack-icon.svg" alt="">Slack</span> <span class="chip"><img src="./assets/logos/github-icon.svg" alt="">PR #318</span> <span class="chip"><img src="./assets/logos/jira.svg" alt="">BILL-481</span></div>
+          <div class="editcard"><div class="eh"><span>charge.py</span><span>+2 −1</span></div>
+            <pre><span class="ad">+    idem_key = f"charge:{order.id}"</span><span class="dl">-    return gateway.charge(order)</span><span class="ad">+    return gateway.charge(order, idem_key)</span></pre></div>
+        </div>
+      </div>
+      <div id="swipe"></div>
+    </div>
+  </div>
+
+  <div id="cc" class="st big win" data-ui="captured">
+    <div class="tbar"><div class="lights"><i></i><i></i><i></i></div><div class="ttl"><img src="./assets/logos/claude-c.svg" alt="">Claude Code  <span style="color:#8b8a85;font-weight:500">~/payments</span></div></div>
+    <div class="term" id="ccBefore">
+<div class="e" id="b0"><span class="u">&gt; charges keep failing on gateway timeouts,
+  make the retry more resilient</span></div>
+<div class="e" id="b1">⏺ <span class="tl">Read</span>(payments/charge.py)</div>
+<div class="e" id="b2">⏺ max_retries is 1, so one timeout fails
+  the charge. Raising it to 5.</div>
+<div class="e" id="b3">⏺ <span class="tl">Update</span>(payments/charge.py)
+  <span class="g">⎿</span>  <span class="dl"><span class="g">39</span> -    max_retries = 1 </span>
+     <span class="ad"><span class="g">39</span> +    max_retries = 5 </span></div>
+<div class="e" id="i1"><span class="u">! claude mcp add andro -- npx andro-mcp</span>
+  <span class="g">⎿</span>  Added stdio MCP server andro</div>
+    </div>
+    <div class="term" id="ccAfter">
+<div class="e" id="a0"><span class="u">&gt; charges keep failing on gateway timeouts,
+  make the retry more resilient</span></div>
+<div class="e" id="a1">⏺ <span class="an">andro · andro_investigate</span> <span class="g">(MCP)</span></div>
+<div class="e" id="a2">  <span class="g">⎿</span>  Set to 1 on purpose: retries double-charged
+     customers. Slack · PR #318 · BILL-481</div>
+<div class="e" id="a3">⏺ Keeping max_retries = 1. Adding an
+  idempotency key instead.</div>
+<div class="e" id="a4">⏺ <span class="tl">Update</span>(payments/charge.py)
+  <span class="g">⎿</span>  <span class="ad">+    idem_key = f"charge:{order.id}" </span>
+     <span class="dl">-    return gateway.charge(order) </span>
+     <span class="ad">+    return gateway.charge(order, idem_key) </span></div>
+    </div>
+    <div class="prompt">&gt; <span id="ccIn">! claude mcp add andro -- npx andro-mcp</span><i id="ccCar"></i></div>
+  </div>
+
+  <svg class="thr" id="thr" aria-hidden="true"></svg>
+
+  <div id="pr" class="st card" data-ui="captured"><div class="src-head"><img src="./assets/logos/github-icon.svg" alt="">PR #318</div><div class="src-title">Cap charge retries at 1</div><div class="src-meta">R. Menon · merged Mar 3</div></div>
+  <div id="bill" class="st card" data-ui="captured"><div class="src-head"><img src="./assets/logos/jira.svg" alt="">BILL-481</div><div class="src-title">Add idempotency key to gateway charges</div><div class="src-meta">Open · assigned to R. Menon</div></div>
+  <div id="line" class="st big" data-ui="captured">
+    <div class="fn">payments/charge.py</div>
+    <div class="rows">
+      <div class="r"><b>38</b><span class="kw">def</span> <span class="fx">charge</span>(order):</div>
+      <div class="r hot" id="r39"><b>39</b>    max_retries = <span id="one">1</span><span class="blame">R. Menon, Mar 3</span><span id="five">5</span><div id="sel"></div><div id="acar"></div></div>
+      <div class="r"><b>40</b>    <span class="kw">for</span> attempt <span class="kw">in</span> <span class="bt">range</span>(...):</div>
+    </div>
+  </div>
+  <div id="slack" class="st card" data-ui="captured">
+    <div class="sk-top"><img src="./assets/logos/slack-icon.svg" alt="">#payments</div>
+    <div class="sk-msg"><div class="av">AK</div><div><div class="sk-who">Asha K.<span>Mar 14</span></div>
+      <div class="sk-body">Retries double-charged two customers.<br><span id="keep">Keep it at 1</span> until the idempotency fix ships.</div></div></div>
+  </div>
+  <div id="andro" class="st big"><img class="w" src="./assets/brand/andro-wordmark.png" alt="Andro">
+    <div class="srcs"><i><img src="./assets/logos/slack-icon.svg" alt=""></i><i><img src="./assets/logos/github-icon.svg" alt=""></i><i><img src="./assets/logos/jira.svg" alt=""></i></div></div>
+  <svg class="thr" id="thrTop" aria-hidden="true"></svg>
+  <svg id="miss" viewBox="0 0 120 120" aria-hidden="true"><path d="M30 30 L90 90 M90 30 L30 90" stroke="#ff5a6e" stroke-width="16" stroke-linecap="round"/></svg>
+  <svg id="ptr" viewBox="-3 -3 40 52" aria-hidden="true"><path d="M0 0 L0 38 L10 29 L17 45 L24 42 L17 27 L30 27 Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>
+
+  <div id="tag">Your coding agent finally knows why.</div>
+  <div id="lockCard" class="st big"><img class="w" src="./assets/brand/andro-wordmark.png" alt="Andro"></div>
+  <div id="cmdCard" class="st big"><span id="cmdTx">npx andro-mcp</span><div id="cmdCar"></div></div>
+  <svg class="thr" id="thrEnd" aria-hidden="true"></svg>
+</div></div></div></div>
+</div>
+
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+const M = Motion.film({ fps: 30, duration: 45, width: 1920, height: 1080, clock: 'smooth' });
+const $ = s => document.querySelector(s);
+const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+const CODE = [
+ [36,''],[37,'<span class="c"># charge an order through the gateway</span>'],[38,'<span class="k">def</span> <span class="f">charge</span><span class="p">(</span>order<span class="p">):</span>'],
+ [39,'    max_retries <span class="p">=</span> <span id="cx1">1</span><span id="cx5">5</span>','cur'],[40,'    <span class="k">for</span> attempt <span class="k">in</span> <span class="bi">range</span><span class="p">(</span>max_retries + 1<span class="p">):</span>'],
+ [41,'        <span class="k">try</span><span class="p">:</span>'],[42,'            <span class="k">return</span> gateway.charge<span class="p">(</span>...<span class="p">)</span>'],
+ [43,'        <span class="k">except</span> gateway.Timeout<span class="p">:</span>'],[44,'            log.warn<span class="p">(</span><span class="s">"timeout"</span><span class="p">)</span>'],
+ [45,'    <span class="k">raise</span> ChargeFailed<span class="p">(</span>order.id<span class="p">)</span>'],[46,''],[47,''],[48,''],
+];
+$('#cxCode').innerHTML = CODE.map(([n, h, c]) => '<div class="l ' + (c || '') + '"><b>' + n + '</b>' + h + '</div>').join('');
+
+const PERS = 2400;
+function cam(keys) {
+  const k = f => keys.map(([fr, c, e]) => [fr, f(c), e]);
+  M.kf('#pan', 'x', k(c => 960 - c.fx)); M.kf('#pan', 'y', k(c => 540 - c.fy));
+  M.kf('#zoom', 'z', k(c => PERS * (1 - 1 / c.s)));
+  M.kf('#rig', 'rotationX', k(c => c.rx || 0)); M.kf('#rig', 'rotationY', k(c => c.ry || 0)); M.kf('#rig', 'rotation', k(c => c.rz || 0));
+}
+// a settle: an element answers an arrival 1-3 f later (secondary motion), pure kf
+function nudge(sel, at, prop, amt, back = 9) { const b = prop === 'scale' ? 1 : 0; M.kf(sel, prop, [[at, b], [at + 2, b + amt, 'softLand'], [at + 2 + back, b, 'softInOut']]); }
+
+function build() {
+  const W = $('#pan');
+  const rel = el => { let x = 0, y = 0, e = el; while (e && e !== W) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+  // a point inside a rotated host, in world px (host rotates about its centre)
+  const rot = (p, host, deg) => { const h = rel(host), cx = h.x + h.w / 2, cy = h.y + h.h / 2, a = deg * Math.PI / 180, dx = p.x - cx, dy = p.y - cy;
+    return { x: cx + dx * Math.cos(a) - dy * Math.sin(a), y: cy + dx * Math.sin(a) + dy * Math.cos(a) }; };
+  const one = rel($('#one')), ln = rel($('#line')), sk = rel($('#slack')), kp = rel($('#keep')), pr = rel($('#pr')), bl = rel($('#bill')), an = rel($('#andro'));
+  $('#five').style.left = $('#one').offsetLeft + 'px';
+  $('#cx5').style.left = $('#cx1').offsetLeft + 'px';
+  $('#sel').style.left = ($('#one').offsetLeft - 6) + 'px'; $('#sel').style.width = ($('#one').offsetWidth + 12) + 'px';
+  $('#acar').style.left = ($('#one').offsetLeft + $('#one').offsetWidth + 4) + 'px';
+
+  /* ================= CAMERA: one travelling shot over the desk ================= */
+  const C = {
+    hookA:  { fx: 2040, fy: 1820, s: 1.0, rx: 1.5, ry: -2, rz: -1.2 },
+    hookA2: { fx: 2050, fy: 1826, s: 1.03, rx: 1.5, ry: -2.2, rz: -1.3 },
+    hookB:  { fx: 2150, fy: 1940, s: 0.92, rx: 1.5, ry: -2, rz: -1.2 },
+    hookB2: { fx: 2160, fy: 1950, s: 0.95, rx: 1.5, ry: -2.4, rz: -1.4 },
+    cursW:  { fx: 1100, fy: 690, s: 0.82, rx: .2, ry: -.3, rz: .5 },
+    cursW2: { fx: 1110, fy: 690, s: 0.85, rx: .2, ry: -.3, rz: .5 },
+    agent:  { fx: 1450, fy: 640, s: 1.12, rx: .2, ry: -.3, rz: .5 },
+    agent2: { fx: 1465, fy: 650, s: 1.16, rx: .2, ry: -.3, rz: .5 },
+    ccB:    { fx: 3040, fy: 750, s: 1.0, rx: .2, ry: .3, rz: -.7 },
+    ccB2:   { fx: 3045, fy: 755, s: 1.04, rx: .2, ry: .3, rz: -.7 },
+    gap:    { fx: 2660, fy: 2190, s: 0.55, rx: 4, ry: 0, rz: .5 },
+    gap2:   { fx: 2640, fy: 2200, s: 0.57, rx: 4, ry: .5, rz: .3 },
+    inst:   { fx: 2700, fy: 950, s: 0.95, rx: .2, ry: .3, rz: -.7 },
+    inst2:  { fx: 2690, fy: 960, s: 0.98, rx: .2, ry: .3, rz: -.7 },
+    ccA:    { fx: 3040, fy: 750, s: 1.0, rx: .2, ry: .3, rz: -.7 },
+    dive:   { fx: 2300, fy: 1600, s: 0.8, rx: 2.5, ry: 0, rz: -.4 },
+    slackC: { fx: 2420, fy: 2400, s: 0.9, rx: 2, ry: -1, rz: -.6 },
+    hero:   { fx: 2725, fy: 2250, s: 0.62, rx: 2.5, ry: 0, rz: -.6 },
+    hero2:  { fx: 2705, fy: 2260, s: 0.65, rx: 2.5, ry: .6, rz: -.4 },
+    ccAns:  { fx: 3040, fy: 750, s: 1.0, rx: .2, ry: .3, rz: -.7 },
+    ccAns2: { fx: 3045, fy: 760, s: 1.04, rx: .2, ry: .3, rz: -.7 },
+    cmp:    { fx: 1450, fy: 640, s: 1.12, rx: .2, ry: -.3, rz: .5 },
+    cmp2:   { fx: 1490, fy: 680, s: 1.22, rx: .2, ry: -.3, rz: .5 },
+    lift:   { fx: 3700, fy: 1700, s: 0.36, rx: 3, ry: 0, rz: .3 },
+    lock:   { fx: 5930, fy: 2350, s: 0.72, rx: 0, ry: 0, rz: 0 },
+    lock2:  { fx: 5930, fy: 2355, s: 0.75, rx: 0, ry: 0, rz: 0 },
+  };
+  const K = [
+    [0, 'hookA'], [42, 'hookA2', 'cruise'], [60, 'hookB', 'softInOut'], [96, 'hookB2', 'cruise'],
+    [122, 'cursW', 'whip'], [140, 'cursW2', 'cruise'], [168, 'agent', 'softInOut'], [228, 'agent2', 'cruise'],
+    [254, 'ccB', 'softInOut'], [318, 'ccB2', 'cruise'],
+    [366, 'gap', 'softInOut'], [450, 'gap2', 'cruise'],
+    [482, 'inst', 'softInOut'], [540, 'inst2', 'cruise'],
+    [574, 'ccA', 'softInOut'], [632, 'ccA', 'cruise'],
+    [682, 'dive', 'softInOut'], [728, 'slackC', 'softInOut'], [740, 'slackC', 'cruise'], [792, 'hero', 'softInOut'], [858, 'hero2', 'cruise'],
+    [896, 'ccAns', 'softInOut'], [980, 'ccAns2', 'cruise'],
+    [1016, 'cmp', 'softInOut'], [1166, 'cmp2', 'cruise'],
+    [1190, 'lift', 'gentleIn'], [1222, 'lock', 'softLand'], [1350, 'lock2', 'cruise'],
+  ];
+  cam(K.map(([f, n, e]) => [f, C[n], e]));
+
+  /* ================= 0-3.2 s HOOK: the agent changes one number; the reason slaps down ================= */
+  M.show('#acar', 0, 42);
+  M.kf('#acar', 'x', [[0, 0], [22, 0], [22, -($('#one').offsetWidth + 6)], [30, -($('#one').offsetWidth + 6)], [30, 0]]);
+  M.kf('#acar', 'opacity', [[0, 1], [8, 1], [8, 0], [14, 0], [14, 1], [36, 1], [36, 0]]);
+  M.show('#sel', 9, 22); M.mark(9, 'press', 'select 1');
+  M.hide('#one', 22); M.show('#one', 560); M.mark(22, 'press', 'delete 1');
+  M.show('#five', 30, 560); M.mark(30, 'type', 'type 5');
+  M.enter('#five', { at: 30, frames: 6, ease: 'softLand', from: { y: -10 } });
+  // the Slack card is ONE object: it slaps onto the line, then is set aside on the desk where it lies all film
+  const slap = { x: 1700 - sk.x, y: 1930 - sk.y };
+  M.show('#slack', 44);
+  M.kf('#slack', 'x', [[44, slap.x + 120], [52, slap.x, 'softLand'], [104, slap.x], [150, 0, 'softInOut']]);
+  M.kf('#slack', 'y', [[44, slap.y - 300], [52, slap.y, 'softLand'], [104, slap.y], [150, 0, 'softInOut']]);
+  M.kf('#slack', 'rotation', [[44, -13], [52, -5, 'softLand'], [104, -5], [150, .8, 'softInOut']]);
+  M.kf('#slack', 'scale', [[44, 1.5], [52, .82, 'softLand'], [104, .82], [150, 1, 'softInOut']]);
+  M.mark(52, 'snap', 'slack lands');
+  nudge('#line', 53, 'y', 7);
+
+  /* ================= 3.2-7.6 s CURSOR, before ================= */
+  [['#cb1', 132], ['#cb2', 140], ['#cb3', 150], ['#cb4', 158]].forEach(([s, at]) => M.enter(s, { at, frames: 9, ease: 'softLand', from: { y: 18 } }));
+  const kb = rel($('#kpb')), kpt = rot({ x: kb.x + kb.w * .55, y: kb.y + kb.h * .6 }, $('#cursor'), -0.8);
+  M.cursor('#ptr', { keys: [[168, kpt.x + 380, kpt.y + 320, 3.2, -18], [186, kpt.x, kpt.y, 1, 0], [214, kpt.x + 60, kpt.y + 40, 1, 0]], ease: 'glide' });
+  M.show('#ptr', 168, 232);
+  M.press('#ptr', '#kpb', { at: 190, cursorDepth: .82, targetDepth: .9, lag: 1, frames: 3, release: true });
+  M.hide('#cx1', 192); M.show('#cx5', 192, 1030); M.show('#cx1', 1030);
+
+  /* ================= 7.6-10.8 s CLAUDE CODE, before ================= */
+  M.show('#ccBefore', 0, 600); M.show('#ccAfter', 590);
+  [['#b1', 262], ['#b2', 272], ['#b3', 288]].forEach(([s, at]) => { M.enter(s, { at, frames: 8, ease: 'softLand', from: { y: 14 } }); M.mark(at, 'enter', s); });
+  M.show('#i1', 510, 600);
+
+  /* ================= 10.8-15 s THE REASON, OUT OF REACH ================= */
+  const NS = 'http://www.w3.org/2000/svg';
+  const path = (svg, d, cls, w) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('class', cls); p.setAttribute('stroke-width', w); $(svg).appendChild(p); return p; };
+  const ccB = rot({ x: 3120, y: 1200 }, $('#cc'), 1), aim = { x: sk.x + sk.w * .52, y: sk.y }, stop = { x: aim.x + (ccB.x - aim.x) * .26, y: aim.y + (ccB.y - aim.y) * .26 };
+  const reach = path('#thr', 'M ' + P(ccB.x, ccB.y) + ' L ' + P(stop.x, stop.y), 'th-x', 8);
+  const mk = document.createElementNS(NS, 'mask'); mk.id = 'rm'; mk.setAttribute('maskUnits', 'userSpaceOnUse');
+  [['x', -2000], ['y', -2000], ['width', 12000], ['height', 9000]].forEach(([k, v]) => mk.setAttribute(k, v));
+  const mp = document.createElementNS(NS, 'path'); mp.setAttribute('d', 'M ' + P(ccB.x, ccB.y) + ' L ' + P(stop.x, stop.y));
+  mp.setAttribute('stroke', '#fff'); mp.setAttribute('stroke-width', 40); mp.setAttribute('fill', 'none'); mp.setAttribute('pathLength', '1000'); mp.setAttribute('stroke-dasharray', '1000 1200');
+  mk.appendChild(mp); $('#thr').appendChild(mk); reach.setAttribute('mask', 'url(#rm)');
+  M.show(reach, 324, 452);
+  M.kf(mp, 'strokeDashoffset', [[326, 1000], [362, 0, 'softLand']]);
+  M.mark(326, 'whip', 'reach');
+  $('#miss').style.left = stop.x + 'px'; $('#miss').style.top = stop.y + 'px';
+  M.show('#miss', 364, 452); M.enter('#miss', { at: 364, frames: 8, ease: 'softLand', from: { scale: 2.2, rotation: -20 } });
+  M.mark(364, 'snap', 'miss');
+
+  /* ================= 15-18.7 s ADD ANDRO ================= */
+  M.show('#ccIn', 484, 509);
+  M.type('#ccIn', { at: 486, style: 'prompt', seed: 7, caret: '#ccCar', caretGap: 4, caretOff: 509 });
+  M.mark(486, 'type', 'install typed'); M.mark(508, 'press', 'enter');
+  M.enter('#i1', { at: 510, frames: 8, ease: 'softLand', from: { y: 14 } });
+  M.show('#andro', 520);
+  M.enter('#andro', { at: 520, frames: 9, ease: 'softLand', from: { scale: 1.55, rotation: -11, y: -90 } });
+  M.mark(520, 'snap', 'andro sticker');
+  nudge('#cc', 521, 'y', 6);
+
+  /* ================= 18.7-20.7 s REWIND, same question ================= */
+  ['#i1', '#b3', '#b2', '#b1', '#b0'].forEach((s, i) => M.exit(s, { at: 548 + i * 4, frames: 6, ease: 'accelExit', to: { y: -16, opacity: 0 }, hide: true }));
+  M.mark(548, 'whip', 'rewind');
+  M.enter('#a0', { at: 590, frames: 9, ease: 'softLand', from: { y: 16 } }); M.mark(590, 'enter', 'same question');
+
+  /* ================= 20.7-28.6 s HERO: Andro follows the line back to the decision ================= */
+  M.show('#a1', 612); M.enter('#a1', { at: 612, frames: 8, ease: 'softLand', from: { y: 14 } }); M.mark(612, 'press', 'andro_investigate');
+  const thread = (svg, d, a, b, ease) => {
+    const ps = [path(svg, d, 'th-ink', 20), path(svg, d, 'th-g', 11)];
+    ps.forEach(p => { p.setAttribute('pathLength', '1000'); p.setAttribute('stroke-dasharray', '1000 1200'); M.kf(p, 'strokeDashoffset', [[a, 1000], [b, 0, ease || 'softInOut']]); M.show(p, a); });
+    return ps;
+  };
+  const src = rot({ x: an.x + an.w * .42, y: an.y + an.h }, $('#andro'), -3);
+  const pinT = { x: one.x + one.w / 2, y: ln.y - 2 }, pinB = { x: pinT.x, y: ln.y + ln.h + 2 };
+  const J = { x: pinB.x + 330, y: pinB.y + 200 };
+  thread('#thr', 'M ' + P(src.x, src.y - 20) + ' C ' + P(src.x, src.y + 170) + ' ' + P(pinT.x, pinT.y - 220) + ' ' + P(pinT.x, pinT.y), 640, 668, 'gentleIn');
+  nudge('#andro', 641, 'scale', .04, 8); M.mark(640, 'whip', 'thread out');
+  const pn = document.createElement('div'); pn.className = 'pin'; pn.style.left = pinT.x + 'px'; pn.style.top = pinT.y + 'px'; W.appendChild(pn);
+  M.show(pn, 668); M.enter(pn, { at: 668, frames: 7, ease: 'softLand', from: { scale: 2 } }); M.mark(668, 'snap', 'pin');
+  nudge('#line', 669, 'y', 6);
+  // under the card (hidden by it), out of its bottom edge, then one trunk
+  thread('#thr', 'M ' + P(pinT.x, pinT.y) + ' L ' + P(pinB.x, pinB.y) + ' C ' + P(pinB.x, pinB.y + 120) + ' ' + P(J.x - 220, J.y) + ' ' + P(J.x, J.y), 670, 694);
+  // into the Slack card: tucks under its top edge, surfaces as a stitch under the whole phrase "Keep it at 1"
+  const ulA = { x: kp.x - 12, y: kp.y + kp.h + 4 }, ulB = { x: kp.x + kp.w + 12, y: kp.y + kp.h + 4 };
+  thread('#thr', 'M ' + P(J.x, J.y) + ' C ' + P(J.x - 160, J.y + 40) + ' ' + P(ulA.x + 60, sk.y - 160) + ' ' + P(ulA.x + 40, sk.y + 40), 694, 712);
+  thread('#thrTop', 'M ' + P(ulA.x, ulA.y) + ' Q ' + P((ulA.x + ulB.x) / 2, ulA.y + 10) + ' ' + P(ulB.x, ulB.y), 714, 728, 'softLand');
+  M.mark(714, 'snap', 'keep it at 1'); nudge('#slack', 715, 'y', -7, 10);
+  // branches from the trunk to the PR and the ticket, ends tucked under their edges
+  thread('#thr', 'M ' + P(J.x, J.y) + ' C ' + P(J.x + 380, J.y - 10) + ' ' + P(pr.x + pr.w * .42, pr.y + pr.h + 260) + ' ' + P(pr.x + pr.w * .42, pr.y + pr.h - 40), 742, 766);
+  thread('#thr', 'M ' + P(J.x, J.y) + ' C ' + P(J.x + 480, J.y + 30) + ' ' + P(bl.x + bl.w * .42, bl.y - 300) + ' ' + P(bl.x + bl.w * .42, bl.y + 40), 750, 774);
+  M.mark(766, 'snap', 'pr'); M.mark(774, 'snap', 'bill');
+  nudge('#pr', 767, 'y', -6); nudge('#bill', 775, 'y', 6);
+  const jn = document.createElement('div'); jn.className = 'pin'; jn.style.left = J.x + 'px'; jn.style.top = J.y + 'px'; jn.style.transform = 'scale(.7)'; W.appendChild(jn);
+  M.show(jn, 742); M.enter(jn, { at: 742, frames: 6, ease: 'softLand', from: { scale: 1.6 } });
+
+  /* ================= 28.6-33 s THE ANSWER ================= */
+  [['#a2', 900], ['#a3', 918], ['#a4', 938]].forEach(([s, at]) => { M.show(s, at); M.enter(s, { at, frames: 9, ease: 'softLand', from: { y: 14 } }); M.mark(at, 'enter', s); });
+
+  /* ================= 33-39 s CURSOR, the thread sweeps before into after ================= */
+  M.kf('#swipe', 'x', [[1028, -20], [1062, 960, 'softInOut']]);
+  M.kf('#cxAfterWrap', '--rv', [[1028, 0], [1062, 100, 'softInOut']], { fmt: v => v.toFixed(2) + '%' });
+  M.show('#swipe', 1028, 1063); M.mark(1028, 'whip', 'sweep');
+
+  /* ================= 39-45 s CLOSE ================= */
+  const on = M.words('#tag', { at: 1214, mech: 'rise', gaps: [4, 5, 4, 6, 5, 6], dist: 70, frames: 14, ease: 'softLand' });
+  M.show('#lockCard', 1236); M.enter('#lockCard', { at: 1236, frames: 10, ease: 'softLand', from: { scale: 1.45, rotation: -6, y: -40 } }); M.mark(1236, 'snap', 'wordmark');
+  M.show('#cmdCard', 1246); M.enter('#cmdCard', { at: 1246, frames: 9, ease: 'softLand', from: { scale: 1.5, rotation: 9, y: -50 } }); M.mark(1246, 'snap', 'command');
+  nudge('#lockCard', 1247, 'y', 6);
+  $('#cmdCar').style.left = (46 + $('#cmdTx').offsetWidth + 8) + 'px';
+  const blink = [[1246, 1]]; for (let f = 1262; f < 1350; f += 16) blink.push([f, (blink.length % 2) ? 0 : 1], [f, (blink.length % 2) ? 0 : 1]);
+  const bk = [[1246, 1]]; let v = 1; for (let f = 1262; f < 1350; f += 16) { bk.push([f, v]); v = 1 - v; bk.push([f, v]); }
+  M.kf('#cmdCar', 'opacity', bk);
+  // the thread's last job: it underlines "why."
+  const words = [...document.querySelectorAll('#tag .mw')].filter(s => s.textContent.trim());
+  const why = words[words.length - 1], tg = rel($('#tag'));
+  const wx = tg.x + why.offsetLeft, wy = tg.y + why.offsetTop + why.offsetHeight - 2;
+  thread('#thrEnd', 'M ' + P(wx - 6, wy) + ' Q ' + P(wx + why.offsetWidth / 2, wy + 14) + ' ' + P(wx + why.offsetWidth - 20, wy - 2), 1262, 1278, 'softLand');
+  M.mark(1262, 'snap', 'why');
+}
+window.__ready = Motion.loaded().then(async () => { build(); await window.__seek(44.9); await window.__seek(0.5); await window.__seek(0); if (/selftest/.test(location.search)) await Motion.selfTest(M, { samples: 24 }); });
+</script>
+</body>
+</html>

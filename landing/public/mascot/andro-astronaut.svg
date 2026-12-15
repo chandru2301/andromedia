@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 300 340" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Andro the bug-hunting astronaut</title>
+  <!-- hard offset shadow -->
+  <g fill="#111" stroke="#111" stroke-width="6" transform="translate(10 10)">
+    <rect x="70" y="128" width="104" height="108" rx="32"/><circle cx="122" cy="84" r="68"/>
+    <rect x="72" y="226" width="38" height="58" rx="15"/><rect x="132" y="226" width="38" height="58" rx="15"/>
+    <rect x="34" y="138" width="46" height="80" rx="14"/>
+  </g>
+  <!-- life-support hose -->
+  <path d="M60 152 C30 130 40 96 64 92" stroke="#111" stroke-width="16"/>
+  <path d="M60 152 C30 130 40 96 64 92" stroke="#58c760" stroke-width="7" stroke-dasharray="3 7"/>
+  <!-- backpack -->
+  <rect x="34" y="138" width="46" height="80" rx="14" fill="#2f9e4f" stroke="#111" stroke-width="6"/>
+  <rect x="44" y="152" width="26" height="8" rx="4" fill="#b8f0bd" stroke="#111" stroke-width="3"/>
+  <rect x="44" y="170" width="26" height="8" rx="4" fill="#b8f0bd" stroke="#111" stroke-width="3"/>
+  <!-- legs -->
+  <rect x="72" y="226" width="38" height="52" rx="15" fill="#fff" stroke="#111" stroke-width="6"/>
+  <rect x="132" y="226" width="38" height="52" rx="15" fill="#fff" stroke="#111" stroke-width="6"/>
+  <path d="M100 232 V270" stroke="#111" stroke-opacity=".14" stroke-width="8"/><path d="M160 232 V270" stroke="#111" stroke-opacity=".14" stroke-width="8"/>
+  <!-- boots -->
+  <path d="M64 272 h52 a8 8 0 0 1 8 8 v8 a8 8 0 0 1 -8 8 h-52 a8 8 0 0 1 -8 -8 v-8 a8 8 0 0 1 8 -8z" fill="#58c760" stroke="#111" stroke-width="6"/>
+  <path d="M124 272 h52 a8 8 0 0 1 8 8 v8 a8 8 0 0 1 -8 8 h-52 a8 8 0 0 1 -8 -8 v-8 a8 8 0 0 1 8 -8z" fill="#58c760" stroke="#111" stroke-width="6"/>
+  <path d="M62 296 h60 M122 296 h60" stroke="#111" stroke-width="5"/>
+  <!-- torso -->
+  <rect x="70" y="128" width="104" height="108" rx="32" fill="#fff" stroke="#111" stroke-width="6"/>
+  <path d="M142 134 C166 150 166 214 142 230 L152 230 C172 214 172 150 152 134Z" fill="#111" fill-opacity=".1"/>
+  <rect x="92" y="164" width="60" height="38" rx="10" fill="#58c760" stroke="#111" stroke-width="5"/>
+  <circle cx="106" cy="183" r="6" fill="#111"/><circle cx="124" cy="183" r="6" fill="#fff" stroke="#111" stroke-width="3"/><rect x="136" y="178" width="10" height="10" rx="3" fill="#ffd23f" stroke="#111" stroke-width="3"/>
+  <path d="M96 218 H148" stroke="#111" stroke-width="5"/>
+  <!-- left arm waving -->
+  <path d="M74 152 C46 150 32 126 40 102" stroke="#111" stroke-width="26"/>
+  <path d="M74 152 C46 150 32 126 40 102" stroke="#fff" stroke-width="14"/>
+  <path d="M60 144 L50 130" stroke="#58c760" stroke-width="6"/>
+  <circle cx="40" cy="98" r="14" fill="#58c760" stroke="#111" stroke-width="6"/>
+  <!-- helmet -->
+  <circle cx="122" cy="84" r="68" fill="#fff" stroke="#111" stroke-width="6"/>
+  <path d="M168 40 C200 70 196 112 160 138 C190 118 202 70 168 40Z" fill="#111" fill-opacity=".1"/>
+  <rect x="68" y="46" width="108" height="76" rx="34" fill="#12301f" stroke="#111" stroke-width="6"/>
+  <path d="M80 70 C88 58 106 54 120 58" stroke="#b8f0bd" stroke-width="7"/>
+  <path d="M148 62 l4 -9 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4z" fill="#ffd23f"/>
+  <!-- face in visor -->
+  <circle cx="102" cy="92" r="8" fill="#fff"/><circle cx="142" cy="92" r="8" fill="#fff"/>
+  <circle cx="104" cy="93" r="4" fill="#111"/><circle cx="144" cy="93" r="4" fill="#111"/>
+  <ellipse cx="90" cy="106" rx="7" ry="4" fill="#58c760" fill-opacity=".7"/><ellipse cx="154" cy="106" rx="7" ry="4" fill="#58c760" fill-opacity=".7"/>
+  <path d="M110 106 Q122 118 134 106" stroke="#fff" stroke-width="5"/>
+  <!-- collar ring -->
+  <rect x="84" y="136" width="76" height="14" rx="7" fill="#58c760" stroke="#111" stroke-width="5"/>
+  <!-- antenna -->
+  <path d="M122 18 V6" stroke="#111" stroke-width="6"/><circle cx="122" cy="6" r="8" fill="#ffd23f" stroke="#111" stroke-width="5"/>
+  
+  <!-- right arm + magnifier -->
+  <path d="M168 152 C198 158 212 176 216 196" stroke="#111" stroke-width="26"/>
+  <path d="M168 152 C198 158 212 176 216 196" stroke="#fff" stroke-width="14"/>
+  <path d="M190 160 L200 174" stroke="#58c760" stroke-width="6"/>
+  <!-- magnifier: the handle runs through the glove and ends on the lens rim; the lens tips down toward the ground -->
+  <path d="M202 186 L242 213" stroke="#111" stroke-width="15"/><path d="M202 186 L242 213" stroke="#ffd23f" stroke-width="6"/>
+  <circle cx="217" cy="196" r="14" fill="#58c760" stroke="#111" stroke-width="6"/>
+  <path d="M210 190 q7 -4 14 2" stroke="#111" stroke-width="3"/>
+  <circle cx="266" cy="230" r="31" fill="#e4fbe6" fill-opacity=".92" stroke="#111" stroke-width="7"/>
+  <circle cx="266" cy="230" r="22" stroke="#58c760" stroke-width="4"/>
+  <path d="M251 220 C254 212 262 208 270 209" stroke="#fff" stroke-width="6"/>
+</svg>

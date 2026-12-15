@@ -1,0 +1,776 @@
+[
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": "#sEd"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": ".n1"
+ },
+ {
+  "t": 1,
+  "frame": 30,
+  "type": "show",
+  "label": "#selBand"
+ },
+ {
+  "t": 1,
+  "frame": 30,
+  "type": "sfx",
+  "label": "key click: select"
+ },
+ {
+  "t": 1.4667,
+  "frame": 44,
+  "type": "show",
+  "label": "#minusBg"
+ },
+ {
+  "t": 1.4667,
+  "frame": 44,
+  "type": "show",
+  "label": "#minusMk"
+ },
+ {
+  "t": 1.4667,
+  "frame": 44,
+  "type": "sfx",
+  "label": "key click: diff"
+ },
+ {
+  "t": 1.5333,
+  "frame": 46,
+  "type": "show",
+  "label": "#plusRow"
+ },
+ {
+  "t": 1.7333,
+  "frame": 52,
+  "type": "sfx",
+  "label": "key click: 5"
+ },
+ {
+  "t": 1.8,
+  "frame": 54,
+  "type": "show",
+  "label": "#pcaret"
+ },
+ {
+  "t": 2.8667,
+  "frame": 86,
+  "type": "show",
+  "label": "#pcaret"
+ },
+ {
+  "t": 3.7333,
+  "frame": 112,
+  "type": "show",
+  "label": "#pcaret"
+ },
+ {
+  "t": 4.6,
+  "frame": 138,
+  "type": "show",
+  "label": "#pcaret"
+ },
+ {
+  "t": 5,
+  "frame": 150,
+  "type": "show",
+  "label": "#blame"
+ },
+ {
+  "t": 6.2,
+  "frame": 186,
+  "type": "show",
+  "label": "#pencil"
+ },
+ {
+  "t": 6.2,
+  "frame": 186,
+  "type": "sfx",
+  "label": "pencil on paper: start"
+ },
+ {
+  "t": 8,
+  "frame": 240,
+  "type": "show",
+  "label": "#sPaper"
+ },
+ {
+  "t": 8,
+  "frame": 240,
+  "type": "cut",
+  "label": "editor -> paper (cut on the line's motion)"
+ },
+ {
+  "t": 8,
+  "frame": 240,
+  "type": "show",
+  "label": "#p3aInk,#p3a"
+ },
+ {
+  "t": 9.7333,
+  "frame": 292,
+  "type": "show",
+  "label": "#ulInk,#ul"
+ },
+ {
+  "t": 9.7333,
+  "frame": 292,
+  "type": "sfx",
+  "label": "soft tick: thread lands on \"Keep it at 1\""
+ },
+ {
+  "t": 9.7333,
+  "frame": 292,
+  "type": "show",
+  "label": "thread lands"
+ },
+ {
+  "t": 10.6667,
+  "frame": 320,
+  "type": "show",
+  "label": "#p3bInk,#p3b"
+ },
+ {
+  "t": 10.7333,
+  "frame": 322,
+  "type": "enter",
+  "label": "#ans"
+ },
+ {
+  "t": 11.4667,
+  "frame": 344,
+  "type": "enter",
+  "label": "#n3b"
+ },
+ {
+  "t": 11.4667,
+  "frame": 344,
+  "type": "enter",
+  "label": "Set"
+ },
+ {
+  "t": 11.4667,
+  "frame": 344,
+  "type": "word",
+  "label": "Set"
+ },
+ {
+  "t": 11.6333,
+  "frame": 349,
+  "type": "enter",
+  "label": "to"
+ },
+ {
+  "t": 11.6333,
+  "frame": 349,
+  "type": "word",
+  "label": "to"
+ },
+ {
+  "t": 11.7667,
+  "frame": 353,
+  "type": "enter",
+  "label": "1"
+ },
+ {
+  "t": 11.7667,
+  "frame": 353,
+  "type": "word",
+  "label": "1"
+ },
+ {
+  "t": 11.9667,
+  "frame": 359,
+  "type": "enter",
+  "label": "on"
+ },
+ {
+  "t": 11.9667,
+  "frame": 359,
+  "type": "word",
+  "label": "on"
+ },
+ {
+  "t": 12.1,
+  "frame": 363,
+  "type": "enter",
+  "label": "purpose:"
+ },
+ {
+  "t": 12.1,
+  "frame": 363,
+  "type": "word",
+  "label": "purpose:"
+ },
+ {
+  "t": 12.3,
+  "frame": 369,
+  "type": "enter",
+  "label": "retries"
+ },
+ {
+  "t": 12.3,
+  "frame": 369,
+  "type": "word",
+  "label": "retries"
+ },
+ {
+  "t": 12.5,
+  "frame": 375,
+  "type": "enter",
+  "label": "double-charged"
+ },
+ {
+  "t": 12.5,
+  "frame": 375,
+  "type": "word",
+  "label": "double-charged"
+ },
+ {
+  "t": 12.7333,
+  "frame": 382,
+  "type": "enter",
+  "label": "customers."
+ },
+ {
+  "t": 12.7333,
+  "frame": 382,
+  "type": "word",
+  "label": "customers."
+ },
+ {
+  "t": 13.0667,
+  "frame": 392,
+  "type": "enter",
+  "label": "#chipSlack"
+ },
+ {
+  "t": 13.0667,
+  "frame": 392,
+  "type": "sfx",
+  "label": "chips"
+ },
+ {
+  "t": 13.2333,
+  "frame": 397,
+  "type": "enter",
+  "label": "#chipPr"
+ },
+ {
+  "t": 13.4,
+  "frame": 402,
+  "type": "enter",
+  "label": "#chipBill"
+ },
+ {
+  "t": 15,
+  "frame": 450,
+  "type": "snap",
+  "label": "pull-back reveal"
+ },
+ {
+  "t": 15,
+  "frame": 450,
+  "type": "show",
+  "label": "#ulIn"
+ },
+ {
+  "t": 15.7333,
+  "frame": 472,
+  "type": "hide",
+  "label": "#n3b"
+ },
+ {
+  "t": 15.7333,
+  "frame": 472,
+  "type": "enter",
+  "label": "#tNode"
+ },
+ {
+  "t": 15.9333,
+  "frame": 478,
+  "type": "show",
+  "label": "#bI0,#bG0"
+ },
+ {
+  "t": 16.3667,
+  "frame": 491,
+  "type": "enter",
+  "label": "#bN0"
+ },
+ {
+  "t": 16.3667,
+  "frame": 491,
+  "type": "sfx",
+  "label": "quiet tick: branch slack"
+ },
+ {
+  "t": 16.4667,
+  "frame": 494,
+  "type": "show",
+  "label": "#bI1,#bG1"
+ },
+ {
+  "t": 16.9,
+  "frame": 507,
+  "type": "enter",
+  "label": "#bN1"
+ },
+ {
+  "t": 16.9,
+  "frame": 507,
+  "type": "sfx",
+  "label": "quiet tick: branch pr"
+ },
+ {
+  "t": 17,
+  "frame": 510,
+  "type": "show",
+  "label": "#bI2,#bG2"
+ },
+ {
+  "t": 17.4333,
+  "frame": 523,
+  "type": "enter",
+  "label": "#bN2"
+ },
+ {
+  "t": 17.4333,
+  "frame": 523,
+  "type": "sfx",
+  "label": "quiet tick: branch bill"
+ },
+ {
+  "t": 17.5,
+  "frame": 525,
+  "type": "show",
+  "label": "hero frame: the decision graph"
+ },
+ {
+  "t": 18.5333,
+  "frame": 556,
+  "type": "hide",
+  "label": "#tNode"
+ },
+ {
+  "t": 18.7333,
+  "frame": 562,
+  "type": "hide",
+  "label": "#bN0"
+ },
+ {
+  "t": 18.7667,
+  "frame": 563,
+  "type": "hide",
+  "label": "#bN1"
+ },
+ {
+  "t": 18.8,
+  "frame": 564,
+  "type": "hide",
+  "label": "#bN2"
+ },
+ {
+  "t": 19,
+  "frame": 570,
+  "type": "show",
+  "label": "#sEd"
+ },
+ {
+  "t": 19,
+  "frame": 570,
+  "type": "cut",
+  "label": "paper -> editor (cut on the thread's upward motion)"
+ },
+ {
+  "t": 19,
+  "frame": 570,
+  "type": "show",
+  "label": "#edRiseInk,#edRise"
+ },
+ {
+  "t": 19.4333,
+  "frame": 583,
+  "type": "enter",
+  "label": "#edNode"
+ },
+ {
+  "t": 19.4667,
+  "frame": 584,
+  "type": "sfx",
+  "label": "node docks"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": "#newRow"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.0667,
+  "frame": 602,
+  "type": "show",
+  "label": ".n2"
+ },
+ {
+  "t": 20.4667,
+  "frame": 614,
+  "type": "type",
+  "label": "start"
+ },
+ {
+  "t": 20.4667,
+  "frame": 614,
+  "type": "sfx",
+  "label": "typing: new line (irregular)"
+ },
+ {
+  "t": 21.6,
+  "frame": 648,
+  "type": "type",
+  "label": "end"
+ },
+ {
+  "t": 21.8,
+  "frame": 654,
+  "type": "type",
+  "label": "start"
+ },
+ {
+  "t": 22,
+  "frame": 660,
+  "type": "enter",
+  "label": "#note"
+ },
+ {
+  "t": 22.0333,
+  "frame": 661,
+  "type": "type",
+  "label": "end"
+ },
+ {
+  "t": 22.1333,
+  "frame": 664,
+  "type": "enter",
+  "label": "Keeping"
+ },
+ {
+  "t": 22.1333,
+  "frame": 664,
+  "type": "word",
+  "label": "Keeping"
+ },
+ {
+  "t": 22.2667,
+  "frame": 668,
+  "type": "enter",
+  "label": "max_retries"
+ },
+ {
+  "t": 22.2667,
+  "frame": 668,
+  "type": "word",
+  "label": "max_retries"
+ },
+ {
+  "t": 22.4,
+  "frame": 672,
+  "type": "enter",
+  "label": "at"
+ },
+ {
+  "t": 22.4,
+  "frame": 672,
+  "type": "word",
+  "label": "at"
+ },
+ {
+  "t": 22.5333,
+  "frame": 676,
+  "type": "enter",
+  "label": "1."
+ },
+ {
+  "t": 22.5333,
+  "frame": 676,
+  "type": "word",
+  "label": "1."
+ },
+ {
+  "t": 22.7333,
+  "frame": 682,
+  "type": "enter",
+  "label": "Adding"
+ },
+ {
+  "t": 22.7333,
+  "frame": 682,
+  "type": "word",
+  "label": "Adding"
+ },
+ {
+  "t": 22.8667,
+  "frame": 686,
+  "type": "enter",
+  "label": "an"
+ },
+ {
+  "t": 22.8667,
+  "frame": 686,
+  "type": "word",
+  "label": "an"
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "enter",
+  "label": "idempotency"
+ },
+ {
+  "t": 23,
+  "frame": 690,
+  "type": "word",
+  "label": "idempotency"
+ },
+ {
+  "t": 23.0667,
+  "frame": 692,
+  "type": "show",
+  "label": "#edUlInk,#edUl"
+ },
+ {
+  "t": 23.1333,
+  "frame": 694,
+  "type": "enter",
+  "label": "key"
+ },
+ {
+  "t": 23.1333,
+  "frame": 694,
+  "type": "word",
+  "label": "key"
+ },
+ {
+  "t": 23.2667,
+  "frame": 698,
+  "type": "enter",
+  "label": "instead."
+ },
+ {
+  "t": 23.2667,
+  "frame": 698,
+  "type": "word",
+  "label": "instead."
+ },
+ {
+  "t": 23.4667,
+  "frame": 704,
+  "type": "sfx",
+  "label": "confirm tick: underline under the 1"
+ },
+ {
+  "t": 23.9333,
+  "frame": 718,
+  "type": "show",
+  "label": "#stemPlate"
+ },
+ {
+  "t": 24,
+  "frame": 720,
+  "type": "show",
+  "label": "#sEnd"
+ },
+ {
+  "t": 24,
+  "frame": 720,
+  "type": "cut",
+  "label": "dive through the 1 -> paper"
+ },
+ {
+  "t": 24,
+  "frame": 720,
+  "type": "hide",
+  "label": "#edNode"
+ },
+ {
+  "t": 24,
+  "frame": 720,
+  "type": "enter",
+  "label": "#mark"
+ },
+ {
+  "t": 24.1333,
+  "frame": 724,
+  "type": "sfx",
+  "label": "soft low hit: the mark"
+ },
+ {
+  "t": 24.3333,
+  "frame": 730,
+  "type": "enter",
+  "label": "#cmd"
+ },
+ {
+  "t": 24.6667,
+  "frame": 740,
+  "type": "show",
+  "label": "#caret6"
+ },
+ {
+  "t": 25.2667,
+  "frame": 758,
+  "type": "show",
+  "label": "#ul6Ink,#ul6"
+ },
+ {
+  "t": 25.8667,
+  "frame": 776,
+  "type": "show",
+  "label": "#caret6"
+ },
+ {
+  "t": 26.7333,
+  "frame": 802,
+  "type": "show",
+  "label": "#caret6"
+ }
+]

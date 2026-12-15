@@ -1,42 +1,56 @@
 import { BrandMark, type MarkId } from "@/components/landing/brand-marks";
+import { MarqueeTrack } from "@/components/landing/marquee-track";
 import { integrationsRow } from "@/lib/site-content";
 
 /**
- * The sources, on one line at desktop. The hairlines live on an element inside
- * the container, so they stop at the content edge instead of running into the
- * gutters. Zoho is the first-class connector, so it gets the highlighter.
+ * The sources, as a slow marquee of sticker tiles. The list is rendered twice
+ * so the loop is seamless; the copy is hidden from assistive tech, and reduced
+ * motion stops the track and lets the tiles wrap.
  */
+function Tiles({ hidden = false }: { hidden?: boolean }) {
+  return (
+    <ul aria-hidden={hidden || undefined} className="flex shrink-0 gap-6 pr-6 motion-reduce:flex-wrap">
+      {integrationsRow.items.map((item) => {
+        const id = item.brandId as MarkId;
+        const isZoho = id === "zoho";
+        return (
+          <li
+            key={item.brandId}
+            className="andro-sticker-sm flex h-20 shrink-0 items-center gap-4 bg-white px-7 transition-transform duration-200 hover:-rotate-2"
+          >
+            {isZoho ? (
+              <BrandMark id={id} title="Zoho" className="block h-7 w-auto" />
+            ) : (
+              <>
+                <BrandMark id={id} className="size-9 shrink-0" />
+                <span className="whitespace-nowrap text-2xl font-bold text-ink">{item.name}</span>
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function ConnectorGrid() {
   return (
-    <section id="integrations" aria-labelledby="integrations-heading" className="scroll-mt-16 bg-mist">
+    <section id="integrations" aria-labelledby="integrations-heading" className="scroll-mt-20 overflow-hidden bg-mist pb-24 pt-4 md:pb-32 md:pt-8">
       <div className="andro-container">
-        <div className="border-y border-ink/15 py-10">
-          <h2 id="integrations-heading" className="max-w-md text-lg font-medium leading-snug text-ink">
-            {integrationsRow.label}
-          </h2>
-          <ul className="mt-7 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 lg:grid-cols-6 lg:gap-x-4">
-            {integrationsRow.items.map((item) => {
-              const id = item.brandId as MarkId;
-              const isZoho = id === "zoho";
-              return (
-                <li key={item.brandId}>
-                  <div className="flex w-fit items-center gap-3 transition-transform duration-200 ease-out hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                    {isZoho ? (
-                      <span className="bg-[linear-gradient(transparent_62%,#ffc53d_62%,#ffc53d_95%,transparent_95%)] px-0.5 py-0.5">
-                        <BrandMark id={id} title="Zoho" className="block h-[18px] w-auto" />
-                      </span>
-                    ) : (
-                      <>
-                        <BrandMark id={id} className="size-7 shrink-0" />
-                        <span className="whitespace-nowrap text-base font-medium text-ink">{item.name}</span>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-          <p className="mt-7 text-[15px] text-graphite">{integrationsRow.note}</p>
+        <h2 id="integrations-heading" className="andro-display text-[clamp(2.6rem,6.4vw,6rem)]">
+          {integrationsRow.label}
+        </h2>
+        <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink">{integrationsRow.note}</p>
+      </div>
+      {/* Full-bleed row that fades at the screen edges; the track starts on the page margin. */}
+      <div className="mt-14 [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)]">
+        <div className="andro-container">
+          <MarqueeTrack>
+            <Tiles />
+            <div className="flex motion-reduce:hidden">
+              <Tiles hidden />
+            </div>
+          </MarqueeTrack>
         </div>
       </div>
     </section>

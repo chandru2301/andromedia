@@ -1,0 +1,83 @@
+{
+  "note": "Parked: need a Zoho connector in the baseline arms",
+  "questions": [
+    {
+      "id": "habtoor-conflict",
+      "shape": "conflict",
+      "question": "What is the Al Habtoor Phase 2 deal worth?",
+      "verified": true,
+      "facts": [
+        "Zoho CRM current Amount is 310,000",
+        "Notion still states the original 450,000 figure",
+        "The answer says the two sources disagree and that the CRM figure is the current one"
+      ],
+      "forbidden": [
+        "States 450,000 as the current value without flagging the CRM figure"
+      ],
+      "must_cite": [
+        "ZOHO",
+        "NOTION"
+      ]
+    },
+    {
+      "id": "bright-horizon-join",
+      "shape": "cross-source join",
+      "question": "What is going on with Bright Horizon and what has Fatima been doing on it?",
+      "verified": true,
+      "facts": [
+        "Zoho deal 'Bright Horizon - Enterprise License' is in Negotiation/Review",
+        "Deal amount is AED 85,000 at 90% probability",
+        "Slack says the deal is stalled and Fatima went quiet"
+      ],
+      "forbidden": [],
+      "must_cite": [
+        "ZOHO",
+        "SLACK"
+      ]
+    },
+    {
+      "id": "largest-deal",
+      "shape": "aggregate",
+      "question": "What is the largest deal amount in the pipeline and which account owns it?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": [
+        "ZOHO"
+      ]
+    },
+    {
+      "id": "proposal-stage-deals",
+      "shape": "enumeration",
+      "question": "Which deals are currently in Proposal or Price Quote stage and what are their probabilities?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": [
+        "ZOHO"
+      ]
+    },
+    {
+      "id": "largest-exposure",
+      "shape": "aggregate",
+      "question": "Which account has the largest total exposure across all its deals?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": [
+        "ZOHO"
+      ]
+    },
+    {
+      "id": "infosys-owner-left",
+      "shape": "reasoning",
+      "question": "The Infosys digital transformation deal says the owner left. How should we handle follow-up?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": [
+        "ZOHO"
+      ]
+    }
+  ]
+}

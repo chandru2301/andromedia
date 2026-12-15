@@ -1,0 +1,8 @@
+# The Vercel CLI uploads the working tree and does not read .gitignore.
+# Local secrets: production uses the project's own env vars.
+.env
+.env.*
+!.env.example
+# Design source library and inspector output: not part of the site.
+public/mascot-source
+.taste-skill

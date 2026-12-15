@@ -1,0 +1,75 @@
+{
+ "film": "final-a.mp4",
+ "duration": 26.9,
+ "fps": 30.0,
+ "gates": [
+  {
+   "id": "G0",
+   "name": "render exists",
+   "status": "FAIL",
+   "detail": "duration 26.90 s but --expect 45.00 s (+-0.15); audio stream present"
+  },
+  {
+   "id": "G2",
+   "name": "no empty frame",
+   "status": "PASS",
+   "detail": "no run of > 3 flat frames"
+  },
+  {
+   "id": "G3",
+   "name": "end card hold, CTA share",
+   "status": "FAIL",
+   "detail": "end hold 3.17 s > 1.40 s; final shot 11.27 s = 42 % of the film (> 25 %)"
+  }
+ ],
+ "motion_mean_luma_diff": 4.29,
+ "human_band": {
+  "median": 6.8,
+  "q1": 4.4,
+  "q3": 9.8
+ },
+ "audio": {
+  "dur": 26.9,
+  "audible": [
+   0.0,
+   26.88
+  ],
+  "lead": 0.0,
+  "tail": 0.019999999999999574,
+  "dropouts": [],
+  "onsets": [
+   0.72,
+   1.0,
+   1.1,
+   1.35,
+   1.6600000000000001,
+   4.67,
+   5.0,
+   6.33,
+   7.640000000000001,
+   7.95,
+   17.48,
+   22.27
+  ],
+  "silent": false,
+  "cut_offsets": [
+   [
+    1.4666666666666666,
+    -0.11666666666666647
+   ],
+   [
+    12.966666666666667,
+    4.513333333333334
+   ],
+   [
+    15.633333333333333,
+    1.8466666666666676
+   ]
+  ]
+ },
+ "loudness": {
+  "integrated_lufs": "-14.0",
+  "lra_lu": "4.3",
+  "true_peak_dbfs": "-1.7"
+ }
+}

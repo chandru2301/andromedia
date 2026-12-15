@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Andro: the reason behind the line</title>
+<meta name="viewport" content="width=1920, height=1080">
+<style>
+/* ACCENT = #58c760, ONE meaning: "Andro brought the reason". Fills, strokes, the thread, underlines, nodes and the logo only. Never text.
+   Product-UI signals (not accents): agent's proposal = blue #9fbaff, going against the decision = rose #ff5a6e. No amber anywhere. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(./assets/fonts/bricolage.woff2) format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: "Instrument Sans"; src: url(./assets/fonts/instrument-sans.woff2) format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "JetBrains Mono"; src: url(./assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; }
+:root {
+  --paper: #faf9f4; --ink: #111111; --ui-ink: #11141a; --card: #ffffff; --muted: #4a4f47;
+  --night: #0f2417; --night-2: #163321; --green: #58c760;
+  --agent: #9fbaff; --rose: #ff5a6e;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --ui: "Instrument Sans", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --lh: 76px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+#main { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--paper); }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.abs { position: absolute; }
+.blurable { filter: blur(var(--b, 0px)); }
+
+/* ===================== EDITOR (acts I and III) ===================== */
+#sEd { background: var(--night); }
+#edCam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#edPlane { position: absolute; left: -1400px; top: -1400px; width: 4720px; height: 3880px; background: var(--night); }
+#gutterBg { position: absolute; left: -1400px; top: -1400px; width: 1550px; height: 3880px; background: #0c1f14; }
+#tabs { position: absolute; left: -1400px; top: -1400px; width: 4720px; height: 1464px; background: #0a1b11; z-index: 6; }
+#tabs .tab { position: absolute; top: 1400px; height: 64px; padding: 0 28px; font: 500 26px/64px var(--ui); color: #6f8f78; white-space: nowrap; }
+#tabs .tab.on { background: var(--night); color: #dfe6e1; box-shadow: inset 0 -3px 0 #2f5a3e; }
+#code { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.row { position: absolute; left: 0; height: var(--lh); width: 2600px; font: 400 46px/var(--lh) var(--mono); color: #d7dde6; white-space: pre; font-variant-ligatures: none; }
+.row .ln { position: absolute; left: 0; width: 118px; text-align: right; font: 400 30px/var(--lh) var(--mono); color: #4f6d5a; }
+.row .tx { position: absolute; left: 170px; top: 0; }
+.k { color: #c3a6ff; } .f { color: #eef1f4; font-weight: 600; } .b { color: #8fc9e0; } .s { color: #b9cdbd; } .n { color: #eef1f4; } .p { color: #9aa6b4; }
+.band { position: absolute; left: 150px; top: 0; height: var(--lh); width: 2600px; transform-origin: 0 50%; }
+.mk { position: absolute; left: 128px; top: 0; font: 600 40px/var(--lh) var(--mono); }
+#blame { position: relative; font: italic 400 38px/var(--lh) var(--ui); color: #7f9a89; white-space: pre; }
+.caretA { position: absolute; top: 12px; width: 4px; height: 52px; background: var(--agent); }
+#note { position: absolute; left: -1400px; width: 4720px; height: 300px; background: #0b1e13; border-top: 2px solid #23452f; z-index: 7; }
+#noteTx { position: absolute; left: 1570px; top: 34px; font: 500 44px/60px var(--ui); color: #e9eee9; white-space: nowrap; }
+#noteBar { position: absolute; left: 1544px; top: 40px; width: 5px; height: 50px; background: var(--agent); border-radius: 3px; }
+#edLight { position: absolute; inset: 0; pointer-events: none; z-index: 20;
+  background:
+    radial-gradient(80% 70% at 14% 6%, rgba(150, 230, 180, .085), rgba(150, 230, 180, 0) 62%),
+    radial-gradient(110% 95% at 100% 100%, rgba(0, 8, 3, .42), rgba(0, 8, 3, 0) 58%); }
+#edGrain { position: absolute; inset: 0; z-index: 21; opacity: .07; mix-blend-mode: overlay; pointer-events: none; }
+#stemPlate { position: absolute; top: -20px; height: 1120px; background: #e6e9ef; z-index: 30; }
+
+/* ===================== PAPER (acts II and IV) ===================== */
+.paper { position: absolute; left: -192px; top: -108px; width: 2304px; height: 1296px;
+  background:
+    radial-gradient(85% 75% at 10% 0%, rgba(255, 255, 251, .62), rgba(255, 255, 251, 0) 58%),
+    radial-gradient(120% 110% at 100% 100%, rgba(78, 66, 40, .10), rgba(78, 66, 40, 0) 60%),
+    url(./assets/gen/paper-brand.jpg) 0 0 / 2304px 1296px no-repeat,
+    var(--paper); }
+#cam3 { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.sticker { position: absolute; background: var(--card); border: 2.5px solid var(--ink); border-radius: 22px; box-shadow: 3px 3px 0 var(--ink); color: var(--ui-ink); font-family: var(--ui); }
+
+#slack { left: 320px; top: 330px; width: 1280px; padding: 34px 52px 34px; z-index: 4; }
+.sk-top { display: flex; align-items: center; gap: 16px; font: 600 34px/1 var(--ui); color: var(--muted); }
+.sk-top img { width: 42px; height: 42px; }
+.sk-msg { display: flex; gap: 24px; margin-top: 28px; }
+.av { flex: 0 0 72px; height: 72px; border-radius: 14px; background: #f3d9c9; border: 2px solid var(--ink); font: 700 30px/68px var(--ui); text-align: center; color: #5a3524; }
+.sk-who { font: 700 38px/1.1 var(--ui); color: var(--ui-ink); display: flex; align-items: baseline; gap: 16px; }
+.sk-who span { font: 500 32px/1 var(--ui); color: #6b7067; }
+.sk-body { position: relative; margin-top: 14px; font: 500 48px/64px var(--ui); color: var(--ui-ink); white-space: nowrap; letter-spacing: -.005em; }
+.sk-replies { margin-top: 16px; font: 600 30px/1 var(--ui); color: #1264a3; }
+#keep { position: relative; }
+#ulIn { position: absolute; overflow: visible; left: 0; top: 0; width: 1px; height: 1px; }
+
+.src { width: 1200px; padding: 36px 48px 38px; z-index: 2; }
+.src-head { display: flex; align-items: center; gap: 18px; font: 700 44px/1.1 var(--ui); color: var(--ui-ink); }
+.src-head img { width: 52px; height: 52px; }
+.src-title { margin-top: 14px; font: 500 44px/1.2 var(--ui); color: var(--ui-ink); white-space: nowrap; }
+.src-meta { margin-top: 14px; font: 500 32px/1.2 var(--ui); color: #6b7067; white-space: nowrap; }
+
+#ans { left: 420px; top: 940px; width: 1080px; padding: 0; z-index: 6; overflow: hidden; }
+.ans-head { display: flex; align-items: center; gap: 16px; padding: 18px 34px; background: #f4f2ec; border-bottom: 2px solid var(--ink); }
+.ans-head img { width: 46px; height: 46px; }
+.ans-head b { font: 700 34px/1 var(--ui); color: var(--ink); }
+.ans-head code { font: 500 28px/1 var(--mono); color: var(--muted); }
+#ansBody { padding: 28px 40px 36px; font: 600 60px/72px var(--display); letter-spacing: -.012em; color: var(--ink); }
+.line { display: block; white-space: nowrap; }
+.chips { display: flex; gap: 14px; margin-top: 22px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 18px 0 14px; border-radius: 12px; font: 600 34px/1 var(--ui); color: var(--ui-ink); border: 2px solid var(--ink); }
+.chip img { width: 32px; height: 32px; }
+.chip.slack { background: #fde7ef; box-shadow: inset 0 -5px 0 #e01e5a; }
+.chip.git { background: #eceef1; box-shadow: inset 0 -5px 0 #24292f; }
+.chip.jira { background: #e3edff; box-shadow: inset 0 -5px 0 #2684ff; }
+
+svg.thr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; z-index: 9; }
+.th-ink { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.th-g { fill: none; stroke: var(--green); stroke-linecap: round; stroke-linejoin: round; }
+.node { fill: var(--green); stroke: var(--ink); }
+.hnode { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--green); border: 3px solid var(--ink); z-index: 10; }
+
+/* ===================== END (act IV) ===================== */
+#lockWrap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#mark { position: absolute; width: 196px; height: 196px; }
+#cmd { position: absolute; font: 500 80px/1 var(--mono); color: var(--ink); white-space: pre; letter-spacing: -.01em; }
+#caret6 { position: absolute; width: 46px; height: 84px; background: var(--ink); }
+</style>
+</head>
+<body>
+<div id="main">
+
+<!-- ============ ACT I + III: the editor (beats 1, 2, 5) ============ -->
+<section id="sEd" class="scene">
+  <div id="edCam">
+    <div id="edPlane"></div>
+    <div id="gutterBg"></div>
+    <div id="code" data-ui="captured">
+      <div id="above" class="blurable abs" style="left:0;top:0;width:1920px;height:1080px"></div>
+      <div id="r39wrap" class="abs" style="left:0;top:0;width:1920px;height:1080px">
+        <div id="selBand" class="band" style="background:rgba(159,186,255,.13);box-shadow:inset 5px 0 0 #9fbaff"></div>
+        <div id="minusBg" class="band" style="background:rgba(255,90,110,.15)"></div>
+        <div id="r39" class="row"><span class="ln" style="color:#c9d3cc">39</span><span id="minusMk" class="mk" style="color:#ff5a6e">-</span><span class="tx">    max_retries = <span class="n" id="one">1</span><span id="blame">    R. Menon, Mar 3</span></span></div>
+      </div>
+      <div id="plusRow" class="abs blurable" style="left:0;top:0;width:2600px;height:var(--lh)">
+        <div class="band" style="background:rgba(159,186,255,.15)"></div>
+        <div class="row"><span class="mk" style="color:#9fbaff">+</span><span class="tx" id="plusTx">    max_retries = <span class="n">5</span></span></div>
+        <div id="pcaret" class="caretA"></div>
+      </div>
+      <div id="newRow" class="abs" style="left:0;top:0;width:2600px;height:var(--lh)">
+        <div class="band" style="background:rgba(159,186,255,.10)"></div>
+        <div class="row"><span class="ln">40</span><span class="mk" style="color:#9fbaff">+</span><span class="tx">    <span id="newCode"><span>idempotency_key</span> <span class="p">=</span> <span class="b">uuid</span><span class="p">()</span></span><span id="ncaret" class="caretA"></span></span></div>
+      </div>
+      <div id="below" class="blurable abs" style="left:0;top:0;width:1920px;height:1080px"></div>
+    </div>
+    <div id="tabs" class="blurable" data-ui="captured"><div class="tab on" style="left:1550px">charge.py</div><div class="tab" style="left:1752px">gateway.py</div><div class="tab" style="left:1964px">ids.py</div></div>
+    <svg id="thrEd" class="thr" aria-hidden="true">
+      <path id="pencil" d="" fill="none" stroke="#e6e9ef" stroke-width="2" stroke-linecap="round" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="edRiseInk" class="th-ink" d="" stroke-width="11" pathLength="1000" stroke-dasharray="1000 1200" style="stroke:#07140c"/>
+      <path id="edRise" class="th-g" d="" stroke-width="6" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="edUlInk" class="th-ink" d="" stroke-width="11" pathLength="1000" stroke-dasharray="1000 1200" style="stroke:#07140c"/>
+      <path id="edUl" class="th-g" d="" stroke-width="6" pathLength="1000" stroke-dasharray="1000 1200"/>
+    </svg>
+    <div id="edNode" class="hnode" style="border-color:#07140c"></div>
+    <div id="note" data-ui="captured"><div id="noteBar"></div><div id="noteTx">Keeping max_retries at 1. Adding an idempotency key instead.</div></div>
+  </div>
+  <svg id="edGrain" width="1920" height="1080" aria-hidden="true"><filter id="fn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1920" height="1080" filter="url(#fn)"/></svg>
+  <div id="edLight"></div>
+  <div id="stemPlate"></div>
+</section>
+
+<!-- ============ ACT II: paper, the source and the cited answer (beats 3, 4) ============ -->
+<section id="sPaper" class="scene">
+  <div id="paper3" class="paper"></div>
+  <div id="cam3">
+    <div id="pr" class="sticker src blurable" data-ui="captured">
+      <div class="src-head"><img src="./assets/logos/github-icon.svg" alt="">PR #318</div>
+      <div class="src-title">Cap charge retries at 1</div>
+      <div class="src-meta">Pull request · R. Menon · merged Mar 3</div>
+    </div>
+    <div id="bill" class="sticker src blurable" data-ui="captured">
+      <div class="src-head"><img src="./assets/logos/jira.svg" alt="">BILL-481</div>
+      <div class="src-title">Add idempotency key to gateway charges</div>
+      <div class="src-meta">Jira ticket · Open · assigned to R. Menon</div>
+    </div>
+    <div id="slack" class="sticker" data-ui="captured">
+      <div class="sk-top"><img src="./assets/logos/slack-icon.svg" alt="">#payments</div>
+      <div class="sk-msg">
+        <div class="av">AK</div>
+        <div>
+          <div class="sk-who">Asha K.<span>Mar 14</span></div>
+          <div class="sk-body"><span>Retries double-charged two customers.</span><br><span id="keep">Keep it at 1</span> until the idempotency fix ships.<svg id="ulIn" aria-hidden="true"><path id="ulInInk" class="th-ink" d="" stroke-width="10"/><path id="ulInG" class="th-g" d="" stroke-width="6"/></svg></div>
+          <div class="sk-replies">2 replies</div>
+        </div>
+      </div>
+    </div>
+    <div id="ans" class="sticker" data-ui="captured">
+      <div class="ans-head"><img src="./assets/brand/andro-mark.png" alt=""><b>Andro</b> <code>andro_investigate</code></div>
+      <div id="ansBody">
+        <span id="ansL1" class="line">Set to 1 on purpose: retries</span>
+        <span id="ansL2" class="line">double-charged customers.</span>
+        <div class="chips">
+          <span id="chipSlack" class="chip slack"><img src="./assets/logos/slack-icon.svg" alt="">Slack</span>
+          <span id="chipPr" class="chip git"><img src="./assets/logos/github-icon.svg" alt="">PR #318</span>
+          <span id="chipBill" class="chip jira"><img src="./assets/logos/jira.svg" alt="">BILL-481</span>
+        </div>
+      </div>
+    </div>
+    <svg id="thr3" class="thr" aria-hidden="true">
+      <path id="p3aInk" class="th-ink" d="" stroke-width="12" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="p3a" class="th-g" d="" stroke-width="7" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="ulInk" class="th-ink" d="" stroke-width="11" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="ul" class="th-g" d="" stroke-width="6.5" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="p3bInk" class="th-ink" d="" stroke-width="11" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="p3b" class="th-g" d="" stroke-width="6.5" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <g id="branches"></g>
+    </svg>
+    <div id="n3b" class="hnode"></div>
+    <div id="hnodes"></div>
+  </div>
+</section>
+
+<!-- ============ ACT IV: paper, the command (beat 6) ============ -->
+<section id="sEnd" class="scene">
+  <div id="paper6" class="paper" style="background-position:0 0,0 0,-140px -60px,0 0"></div>
+  <div id="lockWrap">
+    <img id="mark" src="./assets/brand/andro-mark.png" alt="Andro">
+    <div id="cmd">npx andro-mcp</div>
+    <div id="caret6"></div>
+    <svg id="ul6svg" class="thr" aria-hidden="true">
+      <path id="ul6Ink" class="th-ink" d="" stroke-width="11" pathLength="1000" stroke-dasharray="1000 1200"/>
+      <path id="ul6" class="th-g" d="" stroke-width="6.5" pathLength="1000" stroke-dasharray="1000 1200"/>
+    </svg>
+  </div>
+</section>
+
+</div>
+
+<script src="./runtime/vendor/gsap.min.js"></script>
+<script src="./runtime/motion.js"></script>
+<script>
+/* SEEK CONTRACT: every frame is a pure function of t. Authored only through M.* after fonts load (geometry is measured from real glyphs). */
+const M = Motion.film({ fps: 30, duration: 27, width: 1920, height: 1080, clock: 'smooth' });
+const $ = s => document.querySelector(s);
+const LH = 76, Y0 = 416 - 8 * LH;                       // line 39's top at y 416 (its centre at 0.42 H)
+const rowTop = L => Y0 + (L - 31) * LH;
+
+/* ---------- build the code rows (lines 31-49) ---------- */
+const CODE = {
+  31: '<span class="k">from</span> payments <span class="k">import</span> gateway',
+  32: '<span class="k">from</span> payments.ids <span class="k">import</span> uuid',
+  33: '<span class="k">from</span> payments.log <span class="k">import</span> log',
+  34: '', 35: '',
+  36: '<span class="k">class</span> <span class="f">ChargeFailed</span><span class="p">(</span><span class="b">Exception</span><span class="p">):</span> ...',
+  37: '',
+  38: '<span class="k">def</span> <span class="f">charge</span><span class="p">(</span>order<span class="p">):</span>',
+  40: '    <span class="k">for</span> attempt <span class="k">in</span> <span class="b">range</span><span class="p">(</span>max_retries + <span class="n">1</span><span class="p">):</span>',
+  41: '        <span class="k">try</span><span class="p">:</span>',
+  42: '            <span class="k">return</span> gateway.charge<span class="p">(</span>order<span id="callAdd"><span class="p">,</span> idempotency_key</span><span class="p">)</span><span id="ccaret" class="caretA"></span>',
+  43: '        <span class="k">except</span> gateway.Timeout<span class="p">:</span>',
+  44: '            log.warn<span class="p">(</span><span class="s">"charge timeout"</span><span class="p">,</span> attempt<span class="p">)</span>',
+  45: '    <span class="k">raise</span> ChargeFailed<span class="p">(</span>order.id<span class="p">)</span>',
+  46: '', 47: '',
+  48: '<span class="k">def</span> <span class="f">refund</span><span class="p">(</span>order<span class="p">):</span>',
+  49: '    ...', 50: '', 51: '',
+};
+const mkRow = (L, html, num) => {
+  const r = document.createElement('div'); r.className = 'row'; r.style.top = rowTop(L) + 'px';
+  r.innerHTML = '<span class="ln">' + num + '</span><span class="tx">' + html + '</span>'; return r;
+};
+for (let L = 31; L <= 38; L++) $('#above').appendChild(mkRow(L, CODE[L], L));
+for (let L = 40; L <= 51; L++) {
+  const r = mkRow(L, CODE[L], L); r.querySelector('.ln').innerHTML = '<span class="n1">' + L + '</span><span class="n2" style="position:absolute;right:0">' + (L + 1) + '</span>';
+  if (L === 42) r.id = 'r42';
+  $('#below').appendChild(r);
+}
+['#r39wrap .band', '#r39'].forEach(s => document.querySelectorAll(s).forEach(e => { e.style.top = rowTop(39) + 'px'; }));
+$('#plusRow').style.top = rowTop(40) + 'px'; $('#newRow').style.top = rowTop(40) + 'px';
+$('#note').style.top = '880px';
+
+/* ---------- small helpers ---------- */
+const P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1);
+const setD = (ids, d) => ids.forEach(id => $(id).setAttribute('d', d));
+const draw = (ids, keys) => M.kf(ids.join(','), 'strokeDashoffset', keys.map(k => [k[0], k[1] * 1000, k[2]]));   // keys in path fractions: 1 = hidden, 0 = drawn, -1 = erased from the start (pathLength 1000: GSAP rounds px)
+const localRect = (el, root) => {                                                       // untransformed layout box of el in root's coordinates
+  let x = 0, y = 0, e = el; while (e && e !== root) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+};
+const textBox = (node, root) => {                                                       // a text span's box in root coords (inline span: use a Range)
+  const rg = document.createRange(); rg.selectNodeContents(node); const a = rg.getBoundingClientRect(), b = root.getBoundingClientRect();
+  return { x: a.left - b.left, y: a.top - b.top, w: a.width, h: a.height };
+};
+const SFX = (f, label) => M.mark(f, 'sfx', label);
+
+function build() {
+  /* ======================= ACT I: editor (0-240) ======================= */
+  const ed = $('#edCam');
+  const one = textBox($('#one'), ed);                                                     // the "1" glyph box at camera 1.0
+  const stem = { x: one.x + one.w * 0.5, y: rowTop(39) + LH / 2 - 3 };                     // camera origin: the 1's stem
+  $('#blame').style.left = '0px';                                                          // sits inline after the 1
+
+  M.show('#sEd', 0, 240); M.show('#sPaper', 240, 570); M.show('#sEd', 570, 720); M.show('#sEnd', 720);
+  M.cut(240, { hide: [], show: [], label: 'editor -> paper (cut on the line\'s motion)' });
+  M.cut(570, { hide: [], show: [], label: 'paper -> editor (cut on the thread\'s upward motion)' });
+  M.cut(720, { hide: [], show: [], label: 'dive through the 1 -> paper' });
+
+  // one camera for the whole editor: origin = the 1's stem
+  const dive = []; for (let i = 1; i <= 12; i++) dive.push([706 + i, { scale: 1.20 * Math.pow(Math.pow(36, 1 / 12), i), x: 0, y: 30 }, 'cruise']);
+  M.camera('#edCam', [
+    [0, { scale: 1, x: 0, y: 0 }],
+    [56, { scale: 1.035, x: 0, y: 0 }, 'cruise'],
+    [120, { scale: 1.16, x: 8, y: 0 }, 'gentleIn'],
+    [196, { scale: 2.62, x: 52, y: -6 }, 'glide'],
+    [240, { scale: 2.80, x: 56, y: -8 }, 'cruise'],
+    [570, { scale: 1.06, x: 0, y: 180 }],
+    [571, { scale: 1.06, x: 0, y: 180 }],
+    [588, { scale: 1.06, x: 0, y: 30 }, 'softLand'],
+    [692, { scale: 1.13, x: 0, y: 30 }, 'cruise'],
+    [706, { scale: 1.20, x: 0, y: 30 }, 'gentleIn'],
+    ...dive,
+  ], { origin: stem.x + 'px ' + stem.y + 'px' });
+
+  // beat 1: already scrolling at frame 0, lands on line 39
+  M.kf('#code', 'y', [[0, 330], [26, 0, 'softLand']]);
+  // the agent selects line 39
+  M.show('#selBand', 30, 44); M.kf('#selBand', 'scaleX', [[30, 0.02], [36, 1, 'softLand']]); SFX(30, 'key click: select');
+  // the line becomes the "-" row; the "+" strip opens under it
+  M.show('#minusBg', 44, 590); M.show('#minusMk', 44, 590); SFX(44, 'key click: diff');
+  M.kf('#below', 'y', [[46, 0], [58, LH, 'softLand'], [590, LH], [598, 0, 'accelExit'], [602, 0], [610, LH, 'softLand']]);
+  M.show('#plusRow', 46, 598);
+  M.kf('#plusRow', 'scaleY', [[46, 0.05], [56, 1, 'softLand'], [590, 1], [598, 0.04, 'accelExit']]);
+  $('#plusRow').style.transformOrigin = '0 0';
+  M.kf('#plusTx', 'x', [[48, -46], [60, 0, 'softLand']]);
+  SFX(52, 'key click: 5');
+  // the agent's caret after the 5 (solid while writing, blinking while it waits)
+  const ptx = textBox($('#plusTx'), $('#plusRow'));
+  $('#pcaret').style.left = (ptx.x + ptx.w + 4) + 'px';
+  [[54, 76], [86, 102], [112, 128], [138, 150]].forEach(([a, b]) => M.show('#pcaret', a, b));
+  // slow push (camera) already authored; the blame ghost appears when the camera arrives
+  M.show('#blame', 150, 240);
+  // depth of field in the macro: everything but line 39 defocuses
+  M.kf('#above,#below,#plusRow,#tabs', '--b', [[124, 0], [196, 7, 'softInOut'], [570, 7], [570, 0], [700, 0], [716, 9, 'gentleIn']], { fmt: v => v + 'px' });
+
+  // beat 2: a pale line grows out of the 1 and accelerates off the right edge
+  const ox = stem.x + 4, ly = rowTop(39) + LH / 2;
+  setD(['#pencil'], 'M ' + P(ox - 2, ly + 20) + ' C ' + P(ox + 30, ly + 30) + ' ' + P(ox + 150, ly + 34) + ' ' + P(ox + 300, ly + 28) +
+    ' S ' + P(ox + 520, ly - 20) + ' ' + P(ox + 700, ly - 70));
+  M.show('#pencil', 186, 240);
+  draw(['#pencil'], [[186, 1], [214, .84, 'softInOut'], [240, 0, 'gentleIn']]);
+  SFX(186, 'pencil on paper: start');
+
+  /* ======================= ACT II: paper (240-570) ======================= */
+  const cam3 = $('#cam3');
+  // layout facts (untransformed)
+  const slack = localRect($('#slack'), cam3), pr = localRect($('#pr'), cam3), bill = localRect($('#bill'), cam3), ans = localRect($('#ans'), cam3);
+  const keepBox = textBox($('#keep'), $('#slack'));                                        // in the card's own coords
+  // the card is rotated -0.6deg about its centre: map a card-local point to cam3
+  const SLROT = -0.6;
+  const cardPt = (r, rotDeg, lx, ly2) => {
+    const cx = r.w / 2, cy = r.h / 2, a = rotDeg * Math.PI / 180, dx = lx - cx, dy = ly2 - cy;
+    return { x: r.x + cx + dx * Math.cos(a) - dy * Math.sin(a), y: r.y + cy + dx * Math.sin(a) + dy * Math.cos(a) };
+  };
+  const kL = cardPt(slack, SLROT, keepBox.x - 6, keepBox.y + keepBox.h + 2);
+  const kR = cardPt(slack, SLROT, keepBox.x + keepBox.w + 8, keepBox.y + keepBox.h + 1);
+  const kMid = cardPt(slack, SLROT, keepBox.x + keepBox.w * .5, keepBox.y + keepBox.h + 6);
+
+  // static tilts and depths (set at frame 0 through Motion so seeks agree)
+  M.kf('#slack', 'rotation', [[0, SLROT], [452, SLROT], [474, 1, 'softLand']]);
+  // beat 3: the near card is still settling when we cut in
+  M.kf('#slack', 'scale', [[240, 1.06], [256, 1, 'softLand'], [452, 1], [474, .4557, 'softLand']]);
+
+  // PR peeks top-left, BILL top-right, both behind and soft
+  const prC0 = { x: 470, y: 96 }, billC0 = { x: 1450, y: 104 };
+  $('#pr').style.left = (prC0.x - pr.w / 2) + 'px'; $('#pr').style.top = (prC0.y - pr.h / 2) + 'px';
+  $('#bill').style.left = (billC0.x - bill.w / 2) + 'px'; $('#bill').style.top = (billC0.y - bill.h / 2) + 'px';
+  const prR = localRect($('#pr'), cam3), billR = localRect($('#bill'), cam3);
+
+  // beat 4 camera (C4) and the fan, in cam3 coordinates
+  const S4 = 1000 / ans.w, TX4 = 460 - ans.x * S4, TY4 = 560 - ans.y * S4;
+  const toCam = (sx, sy) => ({ x: (sx - TX4) / S4, y: (sy - TY4) / S4 });
+  const fanScale = w => 468 / (w * S4);
+  const FAN = {
+    slack: { c: toCam(960, 232), rot: 1, s: fanScale(slack.w) },
+    pr: { c: toCam(432, 300), rot: -5, s: fanScale(pr.w) },
+    bill: { c: toCam(1488, 300), rot: 5, s: fanScale(bill.w) },
+  };
+  const slC0 = { x: slack.x + slack.w / 2, y: slack.y + slack.h / 2 };
+  M.kf('#slack', 'x', [[452, 0], [474, FAN.slack.c.x - slC0.x, 'softLand']]);
+  M.kf('#slack', 'y', [[452, 0], [474, FAN.slack.c.y - slC0.y, 'softLand'], [548, FAN.slack.c.y - slC0.y], [570, FAN.slack.c.y - slC0.y - 26, 'accelExit']]);
+  const fanMove = (sel, R, C0, F, rot0, s0, b0, at) => {
+    M.kf(sel, 'x', [[0, 0], [at, 0], [at + 22, F.c.x - C0.x, 'softLand']]);
+    M.kf(sel, 'y', [[0, 0], [at, 0], [at + 22, F.c.y - C0.y, 'softLand'], [548, F.c.y - C0.y], [570, F.c.y - C0.y - 26, 'accelExit']]);
+    M.kf(sel, 'scale', [[0, s0], [at, s0], [at + 22, F.s, 'softLand']]);
+    M.kf(sel, 'rotation', [[0, rot0], [at, rot0], [at + 22, F.rot, 'softLand']]);
+    M.kf(sel, '--b', [[0, b0], [at, b0], [at + 16, 0, 'softInOut']], { fmt: v => v + 'px' });
+  };
+  fanMove('#pr', prR, prC0, FAN.pr, -3, .62, 7, 455);
+  fanMove('#bill', billR, billC0, FAN.bill, 2.5, .6, 8, 458);
+  // a slow drift on the back cards in beat 3 (no dead frame); x is owned by fanMove, so drift lives on y via the paper and camera
+
+  // camera: entry drift, tilt down to the answer, slow push into it, one-frame snap pull-back, drift
+  const aC = { x: ans.x + ans.w / 2, y: ans.y + 210 };
+  const push = { s: 1.25 }; push.x = 960 - aC.x * push.s; push.y = 590 - aC.y * push.s;
+  const snapS = push.s + .6 * (S4 - push.s), snapX = push.x + .6 * (TX4 - push.x), snapY = push.y + .6 * (TY4 - push.y);
+  M.camera('#cam3', [
+    [240, { scale: 1.0, x: 0, y: 0 }],
+    [318, { scale: 1.022, x: -10, y: -6 }, 'cruise'],
+    [348, { scale: 1.06, x: -40, y: 540 - ((kL.y + ans.y + 300) / 2) * 1.06 }, 'glide'],
+    [450, { scale: push.s, x: push.x, y: push.y }, 'softInOut'],
+    [451, { scale: snapS, x: snapX, y: snapY }, 'cruise'],
+    [470, { scale: S4, x: TX4, y: TY4 }, 'softLand'],
+    [548, { scale: S4 * 1.018, x: TX4 - 9, y: TY4 - 14 }, 'cruise'],
+    [570, { scale: S4 * 1.024, x: TX4 - 12, y: TY4 + 10 }, 'gentleIn'],
+  ], { origin: '0px 0px' });
+  M.mark(450, 'snap', 'pull-back reveal');
+  // paper parallax (slower than the cards)
+  M.kf('#paper3', 'x', [[240, 0], [450, -26, 'cruise'], [451, 8], [470, 30, 'softLand'], [570, 22, 'cruise']]);
+  M.kf('#paper3', 'y', [[240, 0], [318, -4, 'cruise'], [348, -70, 'glide'], [450, -96, 'softInOut'], [451, -40], [470, -10, 'softLand'], [570, 4, 'cruise']]);
+
+  // the green thread enters from the top, moving right, and lands under "Keep it at 1"
+  const a0 = { x: kL.x - 820, y: -170 };
+  setD(['#p3a', '#p3aInk'], 'M ' + P(a0.x, a0.y) + ' C ' + P(kL.x - 330, -60) + ' ' + P(kL.x - 300, kL.y + 4) + ' ' + P(kL.x, kL.y));
+  setD(['#ul', '#ulInk'], 'M ' + P(kL.x, kL.y) + ' Q ' + P(kMid.x, kMid.y + 3) + ' ' + P(kR.x, kR.y));
+  M.show('#p3a,#p3aInk', 240, 450);
+  draw(['#p3a', '#p3aInk'], [[240, .66], [292, 0, 'snapSettle']]);
+  M.show('#ul,#ulInk', 292, 450);
+  draw(['#ul', '#ulInk'], [[292, 1], [303, 0, 'softLand']]);
+  SFX(292, 'soft tick: thread lands on "Keep it at 1"');
+  M.mark(292, 'show', 'thread lands');
+  // the in-card underline takes over at the snap (moves with the card into the fan)
+  const kLc = { x: keepBox.x - 6, y: keepBox.y + keepBox.h + 2 }, kRc = { x: keepBox.x + keepBox.w + 8, y: keepBox.y + keepBox.h + 2 };
+  const body = localRect($('.sk-body'), $('#slack'));
+  const ulLocal = 'M ' + P(kLc.x - body.x, kLc.y - body.y) + ' Q ' + P(kLc.x - body.x + keepBox.w / 2, kLc.y - body.y + 4) + ' ' + P(kRc.x - body.x, kRc.y - body.y);
+  setD(['#ulInG', '#ulInInk'], ulLocal);
+  M.show('#ulIn', 450);
+
+  // the thread runs on from the underline down to Andro's answer (during the tilt)
+  const ansIn = { x: ans.x + 150, y: ans.y + 1 };
+  setD(['#p3b', '#p3bInk'], 'M ' + P(kR.x, kR.y) + ' C ' + P(kR.x + 60, kR.y + 6) + ' ' + P(kR.x + 30, kR.y + 170) +
+    ' ' + P((kR.x + ansIn.x) / 2 + 10, (kR.y + ansIn.y) / 2 + 20) + ' S ' + P(ansIn.x, ansIn.y - 120) + ' ' + P(ansIn.x, ansIn.y));
+  M.show('#p3b,#p3bInk', 320, 450);
+  draw(['#p3b', '#p3bInk'], [[320, 1], [344, 0, 'glide']]);
+  $('#n3b').style.left = ansIn.x + 'px'; $('#n3b').style.top = ansIn.y + 'px';
+  M.enter('#n3b', { at: 344, frames: 8, ease: 'snapSettle', from: { scale: 1.6 } }); M.hide('#n3b', 472);
+
+  // Andro's answer rises in, word by word, then the three citations
+  M.enter('#ans', { at: 322, frames: 18, ease: 'softLand', from: { y: 150 } });
+  const w1 = M.words('#ansL1', { at: 344, mech: 'rise', dist: 40, frames: 12, gaps: [5, 4, 6, 4, 6] });
+  const w2 = M.words('#ansL2', { at: w1[w1.length - 1] + 6, mech: 'rise', dist: 40, frames: 12, gaps: [7] });
+  const c0 = w2[w2.length - 1] + 10;
+  ['#chipSlack', '#chipPr', '#chipBill'].forEach((c, i) => M.enter(c, { at: c0 + i * 5, frames: 9, ease: 'softLand', from: { y: 22, scale: .92 } }));
+  SFX(c0, 'chips');
+
+  // beat 4: branches from one node on the answer card to each source, in turn; the chip answers a frame later
+  const trunk = { x: ans.x + ans.w / 2, y: ans.y + 1 };
+  const bottomOf = (C, R, rot, s) => { const a = rot * Math.PI / 180, d = R.h * s / 2; return { x: C.x - Math.sin(a) * d, y: C.y + Math.cos(a) * d - 4 }; };
+  const ends = [
+    { id: 'slack', e: bottomOf(FAN.slack.c, slack, FAN.slack.rot, FAN.slack.s), at: 478, chip: '#chipSlack' },
+    { id: 'pr', e: bottomOf(FAN.pr.c, prR, FAN.pr.rot, FAN.pr.s), at: 494, chip: '#chipPr' },
+    { id: 'bill', e: bottomOf(FAN.bill.c, billR, FAN.bill.rot, FAN.bill.s), at: 510, chip: '#chipBill' },
+  ];
+  const g = $('#branches'), NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); g.appendChild(e); return e; };
+  ends.forEach((b, i) => {
+    const d = 'M ' + P(trunk.x, trunk.y) + ' C ' + P(trunk.x + (b.e.x - trunk.x) * .08, trunk.y - 120) + ' ' + P(b.e.x, b.e.y + 150) + ' ' + P(b.e.x, b.e.y);
+    mk('path', { id: 'bI' + i, class: 'th-ink', d, 'stroke-width': 11, pathLength: 1000, 'stroke-dasharray': '1000 1200' });
+    mk('path', { id: 'bG' + i, class: 'th-g', d, 'stroke-width': 6.5, pathLength: 1000, 'stroke-dasharray': '1000 1200' });
+    const n = document.createElement('div'); n.id = 'bN' + i; n.className = 'hnode'; n.style.left = b.e.x + 'px'; n.style.top = b.e.y + 'px'; $('#hnodes').appendChild(n);
+    M.show('#bI' + i + ',#bG' + i, b.at, 570);
+    draw(['#bI' + i, '#bG' + i], [[b.at, 1], [b.at + 14, 0, 'softLand'], [548 + i * 2, 0], [566 + i, -1, 'accelExit']]);
+    M.enter('#bN' + i, { at: b.at + 13, frames: 8, ease: 'snapSettle', from: { scale: 1.7 } });
+    M.kf('#bN' + i, 'y', [[0, 0], [548 + i * 2, 0], [566 + i, -60, 'accelExit']]);
+    M.hide('#bN' + i, 562 + i);
+    M.kf(b.chip, 'scale', [[b.at + 14, 1], [b.at + 16, .93, 'softInOut'], [b.at + 24, 1, 'softLand']]);
+    SFX(b.at + 13, 'quiet tick: branch ' + b.id);
+  });
+  const tn = document.createElement('div'); tn.id = 'tNode'; tn.className = 'hnode'; tn.style.left = trunk.x + 'px'; tn.style.top = trunk.y + 'px'; $('#hnodes').appendChild(tn);
+  M.enter('#tNode', { at: 472, frames: 8, ease: 'snapSettle', from: { scale: 1.6 } });
+  M.hide('#tNode', 556);
+  M.mark(525, 'show', 'hero frame: the decision graph');
+
+  /* ======================= ACT III: editor again (570-720) ======================= */
+  // the green thread rises from the bottom edge and docks as a node in the gutter beside line 39
+  const gx = 146, ny = rowTop(39) + LH / 2;
+  setD(['#edRise', '#edRiseInk'], 'M ' + P(gx + 30, ny + 980) + ' C ' + P(gx + 34, ny + 600) + ' ' + P(gx - 4, ny + 240) + ' ' + P(gx, ny));
+  M.show('#edRise,#edRiseInk', 570, 604);
+  draw(['#edRise', '#edRiseInk'], [[570, .55], [584, 0, 'softLand'], [590, 0], [604, -1, 'gentleIn']]);
+  $('#edNode').style.left = gx + 'px'; $('#edNode').style.top = ny + 'px';
+  M.enter('#edNode', { at: 583, frames: 9, ease: 'snapSettle', from: { scale: 1.7 } }); M.hide('#edNode', 720);
+  SFX(584, 'node docks');
+  // the agent withdraws its own proposal (diff collapses, authored above), then a new line opens and the agent types
+  M.show('#newRow', 602, 720);
+  M.kf('#newRow', 'scaleY', [[602, .05], [610, 1, 'softLand']]); $('#newRow').style.transformOrigin = '0 0';
+  document.querySelectorAll('#below .n1').forEach(e => M.show(e, 0, 602));
+  document.querySelectorAll('#below .n2').forEach(e => M.show(e, 602, 720));
+  M.type('#newCode', { at: 614, caret: '#ncaret', caretGap: 3, caretOff: 652, recenter: true,
+    events: [[0, 2], [2, 5], [4, 6], [5, 9], [7, 11], [11, 12], [13, 15], [19, 16], [21, 17], [22, 18], [27, 20], [29, 22], [33, 23], [34, 24]] });
+  SFX(614, 'typing: new line (irregular)');
+  M.type('#callAdd', { at: 654, caret: '#ccaret', caretGap: 3, caretOff: 676, recenter: true,
+    events: [[0, 2], [1, 5], [2, 8], [4, 11], [5, 14], [7, 17]] });
+  // the agent's note rises from the bottom of the editor, then its words
+  M.enter('#note', { at: 660, frames: 12, ease: 'softLand', from: { y: 220 } });
+  M.words('#noteTx', { at: 664, mech: 'rise', dist: 26, frames: 10, gaps: [4, 4, 4, 6, 4, 4, 4, 4] });
+  // the node unspools a short underline under the 1; confirm tick; the camera pushes in and dives through the stem
+  const one1 = textBox($('#one'), ed);
+  const uy = rowTop(39) + LH / 2 + 27;
+  setD(['#edUl', '#edUlInk'], 'M ' + P(gx, ny) + ' C ' + P(gx + 150, ny + 38) + ' ' + P(one1.x - 150, uy + 4) + ' ' + P(one1.x - 4, uy) + ' L ' + P(one1.x + one1.w + 5, uy - 1));
+  M.show('#edUl,#edUlInk', 692, 720);
+  draw(['#edUl', '#edUlInk'], [[692, 1], [704, 0, 'softLand']]);
+  SFX(704, 'confirm tick: underline under the 1');
+  // stem plate: the 1's pale stem fills the frame on the last frames of the dive
+  const plateW = 0.118 * 46 * 1.20 * 36;                                                    // stem width x dive scale at f718
+  M.show('#stemPlate', 718, 720);
+  M.kf('#stemPlate', 'width', [[718, plateW], [719, 1960, 'cruise']], { fmt: v => v + 'px' });
+  M.kf('#stemPlate', 'left', [[718, stem.x - plateW / 2], [719, -20, 'cruise']], { fmt: v => v + 'px' });
+  M.kf('#stemPlate', 'backgroundColor', [[718, '#e6e9ef'], [719, '#f6f5ef', 'cruise']]);
+
+  /* ======================= ACT IV: the command (720-810) ======================= */
+  const cmdEl = $('#cmd'), cw = cmdEl.offsetWidth, ch = 80;
+  const markW = 196, gap = 46, caretW = 46, caretGap = 12, total = markW + gap + cw + caretGap + caretW;
+  const x0 = (1920 - total) / 2, cy = 540;
+  $('#mark').style.left = x0 + 'px'; $('#mark').style.top = (cy - markW / 2) + 'px';
+  cmdEl.style.left = (x0 + markW + gap) + 'px'; cmdEl.style.top = (cy - ch * .5) + 'px';
+  $('#caret6').style.left = (x0 + markW + gap + cw + caretGap) + 'px'; $('#caret6').style.top = (cy - 44) + 'px';
+  const ux0 = x0 + markW + gap - 4, ux1 = x0 + markW + gap + cw + 6, uyy = cy + 62;
+  setD(['#ul6', '#ul6Ink'], 'M ' + P(ux0, uyy) + ' Q ' + P((ux0 + ux1) / 2, uyy + 6) + ' ' + P(ux1, uyy - 2));
+  // the push carries through the cut: the paper keeps coming toward us and settles
+  M.kf('#paper6', 'scale', [[720, .9], [744, 1, 'softLand']]);
+  M.kf('#lockWrap', 'scale', [[720, .94], [744, 1, 'softLand'], [776, 1], [810, .982, 'cruise']]);
+  M.enter('#mark', { at: 720, frames: 30, ease: 'snapSettle', from: { scale: 1.4 } });
+  SFX(724, 'soft low hit: the mark');
+  M.enter('#cmd', { at: 730, frames: 10, ease: 'softLand', from: { x: 30 } });
+  M.show('#ul6,#ul6Ink', 758, 810);
+  draw(['#ul6', '#ul6Ink'], [[758, 1], [776, 0, 'softLand']]);
+  [[740, 758], [776, 792], [802, 811]].forEach(([a, b]) => M.show('#caret6', a, b));     // its own blink clock; ends mid-blink
+}
+
+window.__ready = Motion.loaded().then(async () => {
+  build();
+  await window.__seek(0.5); await window.__seek(0);              // authored after the runtime's first render: prime the initial sets
+  if (/selftest/.test(location.search)) window.__st = Motion.selfTest(M, { samples: 24 });
+});
+</script>
+</body>
+</html>

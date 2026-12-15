@@ -3,19 +3,19 @@ import Link from "next/link";
 
 import { nav, siteConfig } from "@/lib/site-content";
 
-/** Homepage header: wordmark, a few anchors, one primary action. */
+/** Homepage header: wordmark, a few plain links, one pill action. */
 export function HomeHeader() {
   const links = nav.links.filter((link) => link.label !== "Demo");
   return (
-    <header className="sticky top-0 z-50 w-full bg-mist/85 backdrop-blur-md">
-      <div className="andro-container flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 w-full bg-mist">
+      <div className="andro-container flex h-[4.5rem] items-center justify-between gap-4">
         <Link href="/" className="flex items-center" aria-label={`${siteConfig.name} home`}>
           <Image
             src="/brand/andro-wordmark.png"
             alt={siteConfig.name}
-            width={107}
-            height={20}
-            className="h-5 w-auto brightness-0"
+            width={128}
+            height={24}
+            className="h-6 w-auto brightness-0"
             priority
           />
         </Link>
@@ -25,18 +25,16 @@ export function HomeHeader() {
               key={link.href}
               href={link.href}
               className={
-                link.label === "Docs" || link.label === "Install"
-                  ? "hidden text-[15px] text-graphite transition-colors hover:text-ink sm:inline"
-                  : "hidden text-[15px] text-graphite transition-colors hover:text-ink md:inline"
+                (link.label === "Docs" || link.label === "Install"
+                  ? "hidden sm:inline"
+                  : "hidden md:inline") +
+                " text-base font-semibold text-ink underline decoration-transparent decoration-2 underline-offset-[6px] transition-colors hover:decoration-[#58c760]"
               }
             >
               {link.label}
             </Link>
           ))}
-          <Link
-            href={nav.primaryCta.href}
-            className="inline-flex h-9 items-center rounded-md bg-amber px-4 text-[15px] font-semibold text-ink shadow-[inset_0_0_0_1px_rgba(17,20,26,0.18)] transition-colors hover:bg-[#ffd264]"
-          >
+          <Link href={nav.primaryCta.href} className="andro-btn andro-btn-green h-11 px-5 text-base">
             {nav.primaryCta.label}
           </Link>
         </nav>

@@ -1,0 +1,1071 @@
+{
+ "url": "http://localhost:3111",
+ "finalUrl": "http://localhost:3111/",
+ "capturedAt": "2026-12-10T08:10:26.872Z",
+ "viewport": {
+  "w": 1920,
+  "h": 1080
+ },
+ "docHeight": 9030,
+ "name": "Andro",
+ "title": "Andro — Your AI trusts one tool. The truth lives in five.",
+ "description": "Andro indexes Slack, Notion, Jira, Linear and Zoho CRM into one local memory, then grounds Cursor and Claude Code over MCP — so answers come from real records, not blind trust.",
+ "tagline": "YOUR CODING AGENT FINALLY KNOWS WHY.",
+ "lang": "en",
+ "themeColorMeta": null,
+ "colorSchemeMeta": null,
+ "manifest": null,
+ "copy": {
+  "h1": [
+   "YOUR CODING AGENT FINALLY KNOWS WHY."
+  ],
+  "h2": [
+   "THE REASON FOR A LINE IS RARELY IN THE LINE.",
+   "FIVE SEARCHES AND A GUESS, OR ONE CITED ANSWER.",
+   "TWO MINUTES TO YOUR FIRST CITED ANSWER.",
+   "READS WHERE DECISIONS GET MADE.",
+   "THE INDEX LIVES ON YOUR HOST, NOT OURS.",
+   "FREE TO START, THEN ONE PRICE PER TEAM.",
+   "JOIN THE FIRST 20 TEAMS."
+  ],
+  "h3": [
+   "Plain agent + connectors",
+   "With Andro",
+   "Copy the MCP config",
+   "Connect your tools",
+   "Ask a why question",
+   "Free",
+   "Team"
+  ],
+  "heroLine": "YOUR CODING AGENT",
+  "ctas": [
+   {
+    "text": "Install free",
+    "bg": "#58c760",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 999,
+    "filled": true,
+    "inHeader": true,
+    "inHero": true,
+    "top": 14,
+    "w": 124,
+    "h": 44
+   },
+   {
+    "text": "Watch 60s demo",
+    "bg": "#ffffff",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": true,
+    "top": 868,
+    "w": 205,
+    "h": 56
+   },
+   {
+    "text": "Request a spot",
+    "bg": "#58c760",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 8504,
+    "w": 195,
+    "h": 56
+   },
+   {
+    "text": "Slack thread",
+    "bg": "#58c760",
+    "color": "#111111",
+    "border": "#58c760",
+    "radius": 33554400,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 1535,
+    "w": 123,
+    "h": 30
+   },
+   {
+    "text": "Claude Code",
+    "bg": "#111111",
+    "color": "#ffffff",
+    "border": "#111111",
+    "radius": 33554400,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 5095,
+    "w": 164,
+    "h": 44
+   },
+   {
+    "text": "Cursor",
+    "bg": "#ffffff",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 33554400,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 5095,
+    "w": 118,
+    "h": 44
+   },
+   {
+    "text": "Copy",
+    "bg": "#58c760",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 5211,
+    "w": 93,
+    "h": 36
+   },
+   {
+    "text": "Self-host guide",
+    "bg": "#ffffff",
+    "color": "#111111",
+    "border": "#111111",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 6610,
+    "w": 169,
+    "h": 48
+   },
+   {
+    "text": "Email the founder",
+    "bg": "#ffffff",
+    "color": "#111111",
+    "border": "#050d08",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 8570,
+    "w": 213,
+    "h": 48
+   },
+   {
+    "text": "DM on LinkedIn",
+    "bg": "#ffffff",
+    "color": "#111111",
+    "border": "#050d08",
+    "radius": 999,
+    "filled": true,
+    "inHeader": false,
+    "inHero": false,
+    "top": 8570,
+    "w": 191,
+    "h": 48
+   }
+  ],
+  "nav": [
+   "Install",
+   "Trust",
+   "Pricing",
+   "Docs"
+  ],
+  "sentences": [
+   "Connect Slack, Git, Jira, Linear and Zoho to Cursor and Claude Code. Ask why something was built that way and get the thread, commit and ticket as proof.",
+   "Andro follows a line of code back to the Slack thread, pull request, ticket and doc where it was decided.",
+   "Slack thread #eng-integrations Asha K.: “Can we go to 15 min until we paginate?”",
+   "Pull request PR #412 Raise EXPORT_TIMEOUT to 15m for bulk Zoho sync",
+   "Ticket ENG-218 Paginate bulk export so the timeout can come down",
+   "Notion doc Export limits RFC 15 min ceiling agreed, revisit after pagination",
+   "Best guess: probably a slow upstream API. (unverified, no source found)",
+   "“Can we go to 15 min until we paginate?” Slack thread · Asha K. in #eng-integrations · Mar 3"
+  ]
+ },
+ "colors": {
+  "theme": "light",
+  "monochrome": false,
+  "ground": [
+   {
+    "hex": "#faf9f4",
+    "share": 0.727,
+    "sources": [
+     "dom",
+     "pixels"
+    ]
+   },
+   {
+    "hex": "#11241a",
+    "share": 0.206,
+    "sources": [
+     "pixels",
+     "dom"
+    ]
+   }
+  ],
+  "ink": {
+   "hex": "#111111",
+   "contrastOnGround": 17.91,
+   "source": "computed colour of the largest heading (h1 \"YOUR CODING AGENT FINALLY KNOWS WHY.\", 170px)"
+  },
+  "inkSoft": null,
+  "accentCandidates": {
+   "note": "saturated colours sampled from imagery (a CSS/DOM accent exists, these are extra)",
+   "items": [
+    {
+     "hex": "#58c361",
+     "file": "screens/01.jpg",
+     "share": 0.01739,
+     "sharePct": 1.74
+    },
+    {
+     "hex": "#4b9653",
+     "file": "screens/01.jpg",
+     "share": 0.00202,
+     "sharePct": 0.2
+    },
+    {
+     "hex": "#b7535b",
+     "file": "screens/03.jpg",
+     "share": 0.00158,
+     "sharePct": 0.16
+    },
+    {
+     "hex": "#24e8a7",
+     "file": "screens/06.jpg",
+     "share": 0.00121,
+     "sharePct": 0.12
+    }
+   ]
+  },
+  "inkMuted": {
+   "hex": "#4a4f47",
+   "contrastOnGround": 7.97
+  },
+  "accents": [
+   {
+    "hex": "#58c760",
+    "role": "accent (primary)",
+    "score": 205,
+    "sources": [
+     "CTA background",
+     "button",
+     "background",
+     "screenshot pixels",
+     "text"
+    ]
+   }
+  ],
+  "ctaBg": "#58c760",
+  "link": "#111111",
+  "palette": [
+   {
+    "hex": "#faf9f4",
+    "role": "ground (light theme)",
+    "share": 0.727
+   },
+   {
+    "hex": "#11241a",
+    "role": "surface/ground 2",
+    "share": 0.206
+   },
+   {
+    "hex": "#111111",
+    "role": "ink (headline / logo ink)",
+    "contrast": 17.9
+   },
+   {
+    "hex": "#4a4f47",
+    "role": "ink muted",
+    "contrast": 8
+   },
+   {
+    "hex": "#58c760",
+    "role": "accent (primary)",
+    "sources": [
+     "CTA background",
+     "button",
+     "background",
+     "screenshot pixels",
+     "text"
+    ]
+   }
+  ],
+  "pixelPalette": [
+   {
+    "hex": "#f3f3ef",
+    "share": 0.614
+   },
+   {
+    "hex": "#11241a",
+    "share": 0.271
+   },
+   {
+    "hex": "#bdbebb",
+    "share": 0.02
+   },
+   {
+    "hex": "#dcddda",
+    "share": 0.019
+   },
+   {
+    "hex": "#25392c",
+    "share": 0.012
+   },
+   {
+    "hex": "#a2a4a0",
+    "share": 0.012
+   },
+   {
+    "hex": "#626763",
+    "share": 0.011
+   },
+   {
+    "hex": "#47504a",
+    "share": 0.01
+   },
+   {
+    "hex": "#848783",
+    "share": 0.008
+   },
+   {
+    "hex": "#57c160",
+    "share": 0.006
+   }
+  ],
+  "domBackgrounds": [
+   {
+    "hex": "#faf9f4",
+    "share": 0.801
+   },
+   {
+    "hex": "#0f2417",
+    "share": 0.14
+   },
+   {
+    "hex": "#ffffff",
+    "share": 0.033
+   },
+   {
+    "hex": "#163321",
+    "share": 0.01
+   },
+   {
+    "hex": "#58c760",
+    "share": 0.007
+   },
+   {
+    "hex": "#1d3d29",
+    "share": 0.003
+   },
+   {
+    "hex": "#e9f7ea",
+    "share": 0.003
+   },
+   {
+    "hex": "#f4f2ec",
+    "share": 0.001
+   },
+   {
+    "hex": "#fde7ef",
+    "share": 0
+   },
+   {
+    "hex": "#e3edff",
+    "share": 0
+   }
+  ],
+  "textColors": [
+   {
+    "hex": "#111111",
+    "share": 0.631
+   },
+   {
+    "hex": "#eef5ef",
+    "share": 0.113
+   },
+   {
+    "hex": "#e6e9ef",
+    "share": 0.096
+   },
+   {
+    "hex": "#b9cdbd",
+    "share": 0.056
+   },
+   {
+    "hex": "#4a4f47",
+    "share": 0.04
+   },
+   {
+    "hex": "#aab2c2",
+    "share": 0.029
+   },
+   {
+    "hex": "#9fbaff",
+    "share": 0.01
+   },
+   {
+    "hex": "#d2d8e4",
+    "share": 0.009
+   }
+  ],
+  "cssVars": [
+   {
+    "name": "--background",
+    "value": "#000",
+    "hex": "#000000"
+   },
+   {
+    "name": "--foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--card",
+    "value": "#0a0a0a",
+    "hex": "#0a0a0a"
+   },
+   {
+    "name": "--card-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--popover",
+    "value": "#0a0a0a",
+    "hex": "#0a0a0a"
+   },
+   {
+    "name": "--popover-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--primary",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--primary-foreground",
+    "value": "#000",
+    "hex": "#000000"
+   },
+   {
+    "name": "--secondary",
+    "value": "#111",
+    "hex": "#111111"
+   },
+   {
+    "name": "--secondary-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--muted",
+    "value": "#111",
+    "hex": "#111111"
+   },
+   {
+    "name": "--muted-foreground",
+    "value": "#a8a8a8",
+    "hex": "#a8a8a8"
+   },
+   {
+    "name": "--accent",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--accent-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--destructive",
+    "value": "lab(63.7053% 60.745 31.3109)",
+    "hex": "#ff6467"
+   },
+   {
+    "name": "--border",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--input",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--ring",
+    "value": "#3a3a3a",
+    "hex": "#3a3a3a"
+   },
+   {
+    "name": "--mint",
+    "value": "#3dd68c",
+    "hex": "#3dd68c"
+   },
+   {
+    "name": "--chart-1",
+    "value": "#3dd68c",
+    "hex": "#3dd68c"
+   },
+   {
+    "name": "--chart-2",
+    "value": "#888",
+    "hex": "#888888"
+   },
+   {
+    "name": "--chart-3",
+    "value": "#555",
+    "hex": "#555555"
+   },
+   {
+    "name": "--chart-4",
+    "value": "#333",
+    "hex": "#333333"
+   },
+   {
+    "name": "--chart-5",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--sidebar",
+    "value": "#0a0a0a",
+    "hex": "#0a0a0a"
+   },
+   {
+    "name": "--sidebar-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--sidebar-primary",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--sidebar-primary-foreground",
+    "value": "#000",
+    "hex": "#000000"
+   },
+   {
+    "name": "--sidebar-accent",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--sidebar-accent-foreground",
+    "value": "#fff",
+    "hex": "#ffffff"
+   },
+   {
+    "name": "--sidebar-border",
+    "value": "#1a1a1a",
+    "hex": "#1a1a1a"
+   },
+   {
+    "name": "--sidebar-ring",
+    "value": "#3a3a3a",
+    "hex": "#3a3a3a"
+   }
+  ]
+ },
+ "fonts": {
+  "roles": {
+   "heading": {
+    "family": "\"Bricolage Grotesque\", \"Bricolage Grotesque Fallback\", Geist, \"Geist Fallback\", sans-serif",
+    "weight": "800",
+    "size": "169.6px",
+    "style": "normal",
+    "letterSpacing": "-1.696px",
+    "lineHeight": "149.248px",
+    "textTransform": "uppercase",
+    "color": "#111111",
+    "primaryFamily": "Bricolage Grotesque",
+    "file": null,
+    "fileWeight": null
+   },
+   "body": {
+    "family": "\"Instrument Sans\", \"Instrument Sans Fallback\", Geist, \"Geist Fallback\", sans-serif",
+    "weight": "400",
+    "size": "20px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "32.5px",
+    "textTransform": "none",
+    "color": "#111111",
+    "primaryFamily": "Instrument Sans",
+    "file": null,
+    "fileWeight": null
+   },
+   "button": {
+    "family": "\"Instrument Sans\", \"Instrument Sans Fallback\", Geist, \"Geist Fallback\", sans-serif",
+    "weight": "700",
+    "size": "16px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "24px",
+    "textTransform": "none",
+    "color": "#111111",
+    "primaryFamily": "Instrument Sans",
+    "file": null,
+    "fileWeight": null
+   },
+   "nav": {
+    "family": "\"Instrument Sans\", \"Instrument Sans Fallback\", Geist, \"Geist Fallback\", sans-serif",
+    "weight": "400",
+    "size": "16px",
+    "style": "normal",
+    "letterSpacing": "normal",
+    "lineHeight": "24px",
+    "textTransform": "none",
+    "color": "#111111",
+    "primaryFamily": "Instrument Sans",
+    "file": null,
+    "fileWeight": null
+   }
+  },
+  "faces": [
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2",
+    "file": "fonts/geist-100-900.woff2",
+    "bytes": 29288,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/99e609270109b47d-s.p.40sczeszzbjw1.woff2",
+    "file": "fonts/ibm-plex-mono-400.woff2",
+    "bytes": 10052,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/effe91970fc4db64-s.p.0oace-s_gkfks.woff2",
+    "file": "fonts/ibm-plex-mono-500.woff2",
+    "bytes": 10060,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/23b7a97ae3b5c134-s.p.226pwps5o-gq_.woff2",
+    "file": "fonts/ibm-plex-mono-600.woff2",
+    "bytes": 10120,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/f7054824cbb51795-s.128w4kk8i02cq.woff2",
+    "file": "fonts/bricolage-grotesque-200-800.woff2",
+    "bytes": 53648,
+    "used": true,
+    "range": "U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
+   },
+   {
+    "family": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/74effe3e2193102a-s.p.1jake7ccbq8_p.woff2",
+    "file": "fonts/bricolage-grotesque-200-800-2.woff2",
+    "bytes": 131312,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "Instrument Sans",
+    "weight": "400 700",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2",
+    "file": "fonts/instrument-sans-400-700.woff2",
+    "bytes": 29904,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "url": "http://localhost:3111/_next/static/media/70bc3e132a0a741e-s.p.3t6q91iet4nsy.woff2",
+    "file": "fonts/jetbrains-mono-100-800.woff2",
+    "bytes": 40480,
+    "used": true,
+    "range": "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+   }
+  ],
+  "loadedByPage": [
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Geist",
+    "weight": "100 900",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "Geist Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "error"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "400",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "500",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono",
+    "weight": "600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "IBM Plex Mono Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "Bricolage Grotesque",
+    "weight": "200 800",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "Bricolage Grotesque Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "error"
+   },
+   {
+    "family": "Instrument Sans",
+    "weight": "400 700",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "Instrument Sans",
+    "weight": "400 700",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "Instrument Sans Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "error"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "JetBrains Mono",
+    "weight": "100 800",
+    "style": "normal",
+    "status": "loaded"
+   },
+   {
+    "family": "JetBrains Mono Fallback",
+    "weight": "normal",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "__nextjs-Geist",
+    "weight": "400 600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "__nextjs-Geist Mono",
+    "weight": "400 600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "__nextjs-Geist",
+    "weight": "400 600",
+    "style": "normal",
+    "status": "unloaded"
+   },
+   {
+    "family": "__nextjs-Geist Mono",
+    "weight": "400 600",
+    "style": "normal",
+    "status": "unloaded"
+   }
+  ],
+  "mostUsed": [
+   {
+    "key": "Instrument Sans|400",
+    "weight": 44990
+   },
+   {
+    "key": "Bricolage Grotesque|800",
+    "weight": 40626
+   },
+   {
+    "key": "Instrument Sans|700",
+    "weight": 9363
+   },
+   {
+    "key": "JetBrains Mono|400",
+    "weight": 7584
+   },
+   {
+    "key": "Instrument Sans|600",
+    "weight": 3724
+   },
+   {
+    "key": "IBM Plex Mono|400",
+    "weight": 1952
+   },
+   {
+    "key": "Instrument Sans|500",
+    "weight": 1120
+   }
+  ],
+  "platformFonts": {
+   "h1": [
+    {
+     "family": "Bricolage Grotesque 96pt ExtraBold",
+     "custom": true,
+     "glyphs": 34
+    }
+   ],
+   "body": [
+    {
+     "family": "Instrument Sans",
+     "custom": true,
+     "glyphs": 150
+    }
+   ]
+  }
+ },
+ "logo": {
+  "file": "logo/logo.png",
+  "kind": "raster",
+  "source": "img http://localhost:3111/_next/image?url=%2Fbrand%2Fandro-wordmark.png&w=128&q=75",
+  "fills": [],
+  "onDark": null,
+  "favicon": "logo/favicon.ico",
+  "appIcon": null,
+  "text": {
+   "text": "Install",
+   "font": "\"Instrument Sans\", \"Instrument Sans Fallback\", Geist, \"Geist Fallback\", sans-serif",
+   "weight": "600",
+   "size": "16px",
+   "color": "#111111"
+  },
+  "candidates": [
+   {
+    "score": 16,
+    "why": [
+     "logo-attr",
+     "home-link",
+     "header",
+     "top"
+    ],
+    "members": [
+     "img 128x24 http://localhost:3111/_next/image?url=%2Fbrand%2Fandro-wordmark.png&w=128&q=75"
+    ],
+    "lockup": false
+   }
+  ]
+ },
+ "ogImage": null,
+ "screens": [
+  {
+   "file": "screens/01.jpg",
+   "scrollY": 0
+  },
+  {
+   "file": "screens/02.jpg",
+   "scrollY": 1590
+  },
+  {
+   "file": "screens/03.jpg",
+   "scrollY": 3180
+  },
+  {
+   "file": "screens/04.jpg",
+   "scrollY": 4770
+  },
+  {
+   "file": "screens/05.jpg",
+   "scrollY": 6360
+  },
+  {
+   "file": "screens/06.jpg",
+   "scrollY": 7950
+  }
+ ],
+ "media": [],
+ "mediaDropped": [],
+ "warnings": [
+  "og:image fetch failed: fetch failed",
+  "heading font \"Bricolage Grotesque\" has no downloadable file (system font or blocked)",
+  "body font \"Instrument Sans\" has no downloadable file (system font or blocked)"
+ ]
+}

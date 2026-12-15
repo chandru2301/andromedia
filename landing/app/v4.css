@@ -42,7 +42,7 @@
   z-index: 1;
   opacity: var(--lit, 0);
   transition: opacity 300ms ease;
-  background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), rgba(255, 197, 61, 0.075), transparent 70%);
+  background: radial-gradient(circle 300px at var(--mx, 50%) var(--my, 50%), rgba(88,199,96, 0.075), transparent 70%);
 }
 
 /* Preview card entrance in the hero agent panel (answers a hover or tap). */
@@ -72,5 +72,33 @@
   }
   .andro-light::after {
     transition: none;
+  }
+}
+
+/* Source marquee: two copies of the list, so -50% lands exactly on the second. */
+@keyframes andro-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hero entrance. Only runs when motion is welcome; otherwise the content is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes andro-rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .andro-rise {
+    animation: andro-rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--rise-delay, 0ms);
   }
 }

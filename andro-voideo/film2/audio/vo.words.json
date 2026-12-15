@@ -1,0 +1,478 @@
+[
+ {
+  "word": "Your",
+  "start": 0.074,
+  "end": 0.209,
+  "raw_start": 0.0,
+  "raw_end": 0.209
+ },
+ {
+  "word": "agent",
+  "start": 0.267,
+  "end": 0.627,
+  "raw_start": 0.267,
+  "raw_end": 0.627
+ },
+ {
+  "word": "just",
+  "start": 0.673,
+  "end": 0.848,
+  "raw_start": 0.673,
+  "raw_end": 0.848
+ },
+ {
+  "word": "changed",
+  "start": 0.894,
+  "end": 1.347,
+  "raw_start": 0.894,
+  "raw_end": 1.347
+ },
+ {
+  "word": "one",
+  "start": 1.556,
+  "end": 1.823,
+  "raw_start": 1.556,
+  "raw_end": 1.823
+ },
+ {
+  "word": "number.",
+  "start": 1.881,
+  "end": 2.289,
+  "raw_start": 1.881,
+  "raw_end": 2.438
+ },
+ {
+  "word": "It",
+  "start": 3.1,
+  "end": 3.181,
+  "raw_start": 3.042,
+  "raw_end": 3.181
+ },
+ {
+  "word": "looked",
+  "start": 3.228,
+  "end": 3.413,
+  "raw_start": 3.228,
+  "raw_end": 3.413
+ },
+ {
+  "word": "like",
+  "start": 3.437,
+  "end": 3.564,
+  "raw_start": 3.437,
+  "raw_end": 3.564
+ },
+ {
+  "word": "a",
+  "start": 3.587,
+  "end": 3.622,
+  "raw_start": 3.587,
+  "raw_end": 3.622
+ },
+ {
+  "word": "bug.",
+  "start": 3.68,
+  "end": 4.034,
+  "raw_start": 3.68,
+  "raw_end": 4.145
+ },
+ {
+  "word": "Claude",
+  "start": 4.768,
+  "end": 5.143,
+  "raw_start": 4.748,
+  "raw_end": 5.143
+ },
+ {
+  "word": "Code",
+  "start": 5.19,
+  "end": 5.503,
+  "raw_start": 5.19,
+  "raw_end": 5.503
+ },
+ {
+  "word": "thought",
+  "start": 5.538,
+  "end": 5.77,
+  "raw_start": 5.538,
+  "raw_end": 5.77
+ },
+ {
+  "word": "so",
+  "start": 5.828,
+  "end": 5.956,
+  "raw_start": 5.828,
+  "raw_end": 5.956
+ },
+ {
+  "word": "too.",
+  "start": 6.037,
+  "end": 6.382,
+  "raw_start": 6.037,
+  "raw_end": 6.525
+ },
+ {
+  "word": "The",
+  "start": 6.718,
+  "end": 6.803,
+  "raw_start": 6.676,
+  "raw_end": 6.803
+ },
+ {
+  "word": "reason",
+  "start": 6.861,
+  "end": 7.129,
+  "raw_start": 6.861,
+  "raw_end": 7.129
+ },
+ {
+  "word": "was",
+  "start": 7.187,
+  "end": 7.279,
+  "raw_start": 7.187,
+  "raw_end": 7.279
+ },
+ {
+  "word": "right",
+  "start": 7.338,
+  "end": 7.5,
+  "raw_start": 7.338,
+  "raw_end": 7.5
+ },
+ {
+  "word": "here.",
+  "start": 7.546,
+  "end": 7.823,
+  "raw_start": 7.546,
+  "raw_end": 7.999
+ },
+ {
+  "word": "Your",
+  "start": 8.318,
+  "end": 8.44,
+  "raw_start": 8.278,
+  "raw_end": 8.44
+ },
+ {
+  "word": "agent",
+  "start": 8.475,
+  "end": 8.731,
+  "raw_start": 8.475,
+  "raw_end": 8.731
+ },
+ {
+  "word": "never",
+  "start": 8.766,
+  "end": 8.951,
+  "raw_start": 8.766,
+  "raw_end": 8.951
+ },
+ {
+  "word": "saw",
+  "start": 9.009,
+  "end": 9.195,
+  "raw_start": 9.009,
+  "raw_end": 9.195
+ },
+ {
+  "word": "it.",
+  "start": 9.265,
+  "end": 9.326,
+  "raw_start": 9.265,
+  "raw_end": 9.509
+ },
+ {
+  "word": "Add",
+  "start": 9.745,
+  "end": 9.915,
+  "raw_start": 9.718,
+  "raw_end": 9.915
+ },
+ {
+  "word": "Andro.",
+  "start": 9.985,
+  "end": 10.489,
+  "raw_start": 9.985,
+  "raw_end": 10.67
+ },
+ {
+  "word": "Same",
+  "start": 10.913,
+  "end": 11.18,
+  "raw_start": 10.913,
+  "raw_end": 11.18
+ },
+ {
+  "word": "agent.",
+  "start": 11.215,
+  "end": 11.562,
+  "raw_start": 11.215,
+  "raw_end": 11.691
+ },
+ {
+  "word": "Same",
+  "start": 11.9,
+  "end": 12.144,
+  "raw_start": 11.9,
+  "raw_end": 12.144
+ },
+ {
+  "word": "question.",
+  "start": 12.179,
+  "end": 12.595,
+  "raw_start": 12.179,
+  "raw_end": 12.794
+ },
+ {
+  "word": "This",
+  "start": 13.656,
+  "end": 13.827,
+  "raw_start": 13.607,
+  "raw_end": 13.827
+ },
+ {
+  "word": "time,",
+  "start": 13.897,
+  "end": 14.209,
+  "raw_start": 13.897,
+  "raw_end": 14.338
+ },
+ {
+  "word": "it",
+  "start": 14.721,
+  "end": 14.872,
+  "raw_start": 14.721,
+  "raw_end": 14.872
+ },
+ {
+  "word": "follows",
+  "start": 14.942,
+  "end": 15.314,
+  "raw_start": 14.942,
+  "raw_end": 15.314
+ },
+ {
+  "word": "the",
+  "start": 15.348,
+  "end": 15.418,
+  "raw_start": 15.348,
+  "raw_end": 15.418
+ },
+ {
+  "word": "line",
+  "start": 15.488,
+  "end": 15.755,
+  "raw_start": 15.488,
+  "raw_end": 15.755
+ },
+ {
+  "word": "back",
+  "start": 15.863,
+  "end": 16.091,
+  "raw_start": 15.824,
+  "raw_end": 16.091
+ },
+ {
+  "word": "to",
+  "start": 16.161,
+  "end": 16.219,
+  "raw_start": 16.161,
+  "raw_end": 16.219
+ },
+ {
+  "word": "the",
+  "start": 16.289,
+  "end": 16.358,
+  "raw_start": 16.289,
+  "raw_end": 16.358
+ },
+ {
+  "word": "decision.",
+  "start": 16.405,
+  "end": 16.923,
+  "raw_start": 16.405,
+  "raw_end": 17.02
+ },
+ {
+  "word": "It",
+  "start": 17.268,
+  "end": 17.368,
+  "raw_start": 17.229,
+  "raw_end": 17.368
+ },
+ {
+  "word": "keeps",
+  "start": 17.438,
+  "end": 17.751,
+  "raw_start": 17.438,
+  "raw_end": 17.751
+ },
+ {
+  "word": "the",
+  "start": 17.798,
+  "end": 17.879,
+  "raw_start": 17.798,
+  "raw_end": 17.879
+ },
+ {
+  "word": "one,",
+  "start": 17.96,
+  "end": 18.211,
+  "raw_start": 17.96,
+  "raw_end": 18.355
+ },
+ {
+  "word": "and",
+  "start": 18.501,
+  "end": 18.622,
+  "raw_start": 18.471,
+  "raw_end": 18.622
+ },
+ {
+  "word": "fixes",
+  "start": 18.703,
+  "end": 19.075,
+  "raw_start": 18.703,
+  "raw_end": 19.075
+ },
+ {
+  "word": "the",
+  "start": 19.121,
+  "end": 19.191,
+  "raw_start": 19.121,
+  "raw_end": 19.191
+ },
+ {
+  "word": "real",
+  "start": 19.272,
+  "end": 19.47,
+  "raw_start": 19.272,
+  "raw_end": 19.47
+ },
+ {
+  "word": "problem.",
+  "start": 19.539,
+  "end": 20.026,
+  "raw_start": 19.539,
+  "raw_end": 20.108
+ },
+ {
+  "word": "In",
+  "start": 20.377,
+  "end": 20.491,
+  "raw_start": 20.352,
+  "raw_end": 20.491
+ },
+ {
+  "word": "Cursor,",
+  "start": 20.584,
+  "end": 21.14,
+  "raw_start": 20.584,
+  "raw_end": 21.165
+ },
+ {
+  "word": "in",
+  "start": 21.221,
+  "end": 21.327,
+  "raw_start": 21.188,
+  "raw_end": 21.327
+ },
+ {
+  "word": "Claude",
+  "start": 21.385,
+  "end": 21.652,
+  "raw_start": 21.385,
+  "raw_end": 21.652
+ },
+ {
+  "word": "Code,",
+  "start": 21.687,
+  "end": 22.024,
+  "raw_start": 21.687,
+  "raw_end": 22.024
+ },
+ {
+  "word": "in",
+  "start": 22.059,
+  "end": 22.163,
+  "raw_start": 22.059,
+  "raw_end": 22.163
+ },
+ {
+  "word": "any",
+  "start": 22.308,
+  "end": 22.628,
+  "raw_start": 22.291,
+  "raw_end": 22.628
+ },
+ {
+  "word": "agent",
+  "start": 22.709,
+  "end": 23.034,
+  "raw_start": 22.709,
+  "raw_end": 23.034
+ },
+ {
+  "word": "that",
+  "start": 23.069,
+  "end": 23.185,
+  "raw_start": 23.069,
+  "raw_end": 23.185
+ },
+ {
+  "word": "speaks",
+  "start": 23.231,
+  "end": 23.51,
+  "raw_start": 23.231,
+  "raw_end": 23.51
+ },
+ {
+  "word": "MCP.",
+  "start": 23.556,
+  "end": 24.128,
+  "raw_start": 23.556,
+  "raw_end": 24.265
+ },
+ {
+  "word": "Your",
+  "start": 24.698,
+  "end": 24.822,
+  "raw_start": 24.648,
+  "raw_end": 24.822
+ },
+ {
+  "word": "coding",
+  "start": 24.868,
+  "end": 25.159,
+  "raw_start": 24.868,
+  "raw_end": 25.159
+ },
+ {
+  "word": "agent",
+  "start": 25.205,
+  "end": 25.449,
+  "raw_start": 25.205,
+  "raw_end": 25.449
+ },
+ {
+  "word": "finally",
+  "start": 25.507,
+  "end": 25.844,
+  "raw_start": 25.507,
+  "raw_end": 25.844
+ },
+ {
+  "word": "knows",
+  "start": 25.878,
+  "end": 26.076,
+  "raw_start": 25.878,
+  "raw_end": 26.076
+ },
+ {
+  "word": "why.",
+  "start": 26.122,
+  "end": 26.401,
+  "raw_start": 26.122,
+  "raw_end": 26.749
+ }
+]

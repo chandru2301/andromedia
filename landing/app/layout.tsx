@@ -29,7 +29,9 @@ const plexMono = IBM_Plex_Mono({
 const display = Bricolage_Grotesque({
   variable: "--nf-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  // Variable weight plus the width axis: the homepage sets display type at
+  // wdth 75 / weight 800 for the condensed "poster" voice.
+  axes: ["wdth", "opsz"],
 });
 
 const body = Instrument_Sans({

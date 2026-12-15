@@ -1,0 +1,4 @@
+# cuts from detected scene>=0.3 | scene>=0.12+structure | pixel spike (time s, frame, timecode, source)
+1.467	frame 44	0:01.47	scene 0.30
+12.967	frame 389	0:12.97	scene 0.79
+15.633	frame 469	0:15.63	scene 1.00

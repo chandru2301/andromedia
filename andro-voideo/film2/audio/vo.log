@@ -1,0 +1,12 @@
+voice: Zara - The Warm, Real-World Conversationalist (jqcCZkN6Knx8BJ5TBdYR)  model: eleven_multilingual_v2
+audio/vo.mp3  (26.75s, 68 words, 10 lines) -> audio/vo.words.json, audio/vo.lines.json  (refined to audible speech; raw_start/raw_end kept)
+  line 1  0.074-2.289  (raw 0.000-2.438, start +74 ms, end -149 ms)  Your agent just changed one number.
+  line 2  3.100-4.034  (raw 3.042-4.145, start +58 ms, end -111 ms)  It looked like a bug.
+  line 3  4.768-6.382  (raw 4.748-6.525, start +20 ms, end -143 ms)  Claude Code thought so too.
+  line 4  6.718-9.326  (raw 6.676-9.509, start +42 ms, end -183 ms)  The reason was right here. Your agent never 
+  line 5  9.745-10.489  (raw 9.718-10.670, start +27 ms, end -181 ms)  Add Andro.
+  line 6  10.913-12.595  (raw 10.913-12.794, start +0 ms, end -199 ms)  Same agent. Same question.
+  line 7  13.656-16.923  (raw 13.607-17.020, start +49 ms, end -97 ms)  This time, it follows the line back to the d
+  line 8  17.268-20.026  (raw 17.229-20.108, start +39 ms, end -82 ms)  It keeps the one, and fixes the real problem
+  line 9  20.377-24.128  (raw 20.352-24.265, start +25 ms, end -137 ms)  In Cursor, in Claude Code, in any agent that
+  line 10  24.698-26.401  (raw 24.648-26.749, start +50 ms, end -348 ms)  Your coding agent finally knows why.

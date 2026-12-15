@@ -101,7 +101,8 @@ export function ConnectedPanel() {
   return (
     <div
       ref={ref}
-      className="andro-light andro-ink mt-8 overflow-hidden rounded-lg bg-night text-[#e6e9ef] shadow-[0_0_0_1px_rgba(17,20,26,0.9),0_18px_36px_-18px_rgba(17,20,26,0.55)]"
+      data-ui
+      className="andro-light andro-ink mt-10 overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink bg-night text-[#e6e9ef] shadow-[8px_8px_0_#111]"
     >
       <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2.5 text-[13px]">
         <span className="flex items-center gap-2 text-[#e6e9ef]">

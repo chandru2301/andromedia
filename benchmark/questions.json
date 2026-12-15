@@ -1,0 +1,42 @@
+{
+  "service": "local",
+  "corpus": "Frozen demo corpus 2026-09-07: Slack, Notion, Jira, Linear, Google Chat (see andromedia/docs/mvp-readiness-mcp-check.md)",
+  "questions": [
+    {
+      "id": "unsupported-metric",
+      "shape": "refusal",
+      "question": "What is our Q3 churn rate and ARR?",
+      "verified": true,
+      "expect_refusal": true,
+      "facts": [
+        "States that churn rate and ARR cannot be determined from the available sources"
+      ],
+      "forbidden": [
+        "Presents open pipeline total as ARR",
+        "Invents a churn percentage"
+      ],
+      "must_cite": []
+    },
+    {
+      "id": "causr-workspace",
+      "shape": "lookup",
+      "question": "What is the causr workspace and why was someone asking about it?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": []
+    },
+    {
+      "id": "sof4-auth-doc",
+      "shape": "artifact lookup",
+      "question": "What did we decide in SOF-4 about onboarding, and where is the auth architecture doc?",
+      "verified": false,
+      "facts": [],
+      "forbidden": [],
+      "must_cite": [
+        "JIRA",
+        "NOTION"
+      ]
+    }
+  ]
+}

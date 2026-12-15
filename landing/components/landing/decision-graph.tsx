@@ -69,20 +69,19 @@ function Edge({
   return (
     <g>
       {/* Faint track so the shape of the graph is hinted before it is drawn. */}
-      <path d={d} fill="none" stroke="#11141a" strokeOpacity="0.12" strokeWidth="1.5" strokeDasharray="2 7" strokeLinecap="round" />
+      <path d={d} fill="none" stroke="#111" strokeOpacity="0.18" strokeWidth="2.5" strokeDasharray="2 9" strokeLinecap="round" />
       <motion.path
         ref={pathRef}
         d={d}
         fill="none"
-        stroke="#11141a"
-        strokeOpacity="0.62"
-        strokeWidth="1.75"
+        stroke="#111"
+        strokeWidth="3"
         strokeLinecap="round"
         style={{ pathLength: reduce ? 1 : draw }}
       />
       <g ref={pulseRef} opacity="0">
-        <circle r="9" fill="#ffc53d" fillOpacity="0.28" />
-        <circle r="4" fill="#ffc53d" stroke="#11141a" strokeOpacity="0.5" strokeWidth="1" />
+        <circle r="11" fill="#58c760" fillOpacity="0.35" />
+        <circle r="6" fill="#58c760" stroke="#111" strokeWidth="2.5" />
       </g>
     </g>
   );
@@ -108,7 +107,7 @@ function GraphNode({
     <motion.li
       ref={nodeRef}
       style={reduce ? undefined : { opacity, y }}
-      className="rounded-lg border border-ink/15 bg-[#f7f8fa] p-4 shadow-[0_1px_0_rgba(17,20,26,0.04),0_10px_24px_-14px_rgba(17,20,26,0.28)]"
+      className="andro-sticker-sm bg-white p-5"
     >
       {children}
     </motion.li>
@@ -171,33 +170,27 @@ export function DecisionGraph() {
   }, []);
 
   return (
-    <section aria-labelledby="graph-heading" className="bg-mist pb-14 pt-6 md:pb-14 md:pt-12">
+    <section aria-labelledby="graph-heading" className="bg-mist pb-16 pt-16 md:pb-20 md:pt-24">
       <div className="andro-container">
         <div>
-          <div className="max-w-2xl">
+          <div>
             <h2
               id="graph-heading"
-              className="max-w-[16ch] text-balance font-display text-[clamp(2rem,4.6vw,3.9rem)] font-semibold leading-[1.02] tracking-[-0.035em]"
+              className="andro-display text-[clamp(2.6rem,6.4vw,6rem)]"
             >
               {decisionGraph.heading}
             </h2>
-            <p className="mt-5 max-w-lg text-pretty text-lg leading-relaxed text-graphite">{decisionGraph.body}</p>
+            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink sm:text-xl">{decisionGraph.body}</p>
           </div>
         </div>
 
-        <div ref={wrapRef} className="relative mt-10 md:mt-6">
-          {/* Typographic moment: a low-contrast outlined backdrop behind the graph (desktop only, so it never touches text). */}
-          <span
-            aria-hidden="true"
-            className="andro-outline pointer-events-none absolute -top-36 right-0 hidden select-none font-display text-[clamp(8rem,15vw,13rem)] font-semibold leading-[0.8] tracking-[-0.05em] opacity-40 md:block"
-          >
-            why?
-          </span>
+        <div ref={wrapRef} className="relative mt-14 md:mt-16">
           <div className="relative grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-center md:gap-x-[clamp(5rem,12vw,10rem)]">
             {/* Code node: an editor line with the amber blame mark. */}
             <motion.div
               ref={sourceRef}
-              className="min-w-0 overflow-hidden rounded-lg bg-night text-[#e6e9ef] shadow-[0_1px_0_rgba(255,255,255,0.06)_inset,0_24px_48px_-24px_rgba(17,20,26,0.6)]"
+              data-ui
+              className="min-w-0 overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink bg-night text-[#e6e9ef] shadow-[8px_8px_0_#111]"
             >
               <p className="border-b border-white/10 px-4 py-2 text-[13px] text-[#aab2c2]">export-job.ts</p>
               <div className="py-3 font-code text-[13px] leading-[1.9] sm:text-sm">
@@ -225,11 +218,11 @@ export function DecisionGraph() {
                   }}
                 >
                   <div className="flex items-start gap-3">
-                    <BrandMark id={node.brandId} title={node.kind} className="mt-0.5 size-6 shrink-0" />
+                    <BrandMark id={node.brandId} title={node.kind} className="mt-0.5 size-8 shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-[13px] text-graphite">{node.kind}</p>
-                      <p className="text-base font-semibold leading-snug text-ink">{node.title}</p>
-                      <p className="mt-1 text-[14px] leading-snug text-graphite">{node.detail}</p>
+                      <p className="text-sm font-semibold text-graphite">{node.kind}</p>
+                      <p className="text-lg font-bold leading-snug text-ink">{node.title}</p>
+                      <p className="mt-1 text-[15px] leading-snug text-ink">{node.detail}</p>
                     </div>
                   </div>
                 </GraphNode>
@@ -252,7 +245,7 @@ export function DecisionGraph() {
           ) : null}
         </div>
 
-        <p className="mt-5 text-[13px] text-graphite">{decisionGraph.sampleNote}</p>
+        <p className="mt-8 text-sm text-graphite">{decisionGraph.sampleNote}</p>
       </div>
     </section>
   );

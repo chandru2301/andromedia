@@ -1,0 +1,10 @@
+[
+  {"id": "roomtone", "prompt": "Quiet late-night office room tone, faint computer fan hum and soft air, no voices, steady and even", "seconds": 8},
+  {"id": "key1", "prompt": "Single dry mechanical keyboard keystroke, close and quiet, no reverb", "seconds": 0.4},
+  {"id": "key2", "prompt": "One soft laptop key press, dry tactile click, close microphone", "seconds": 0.4},
+  {"id": "pencil", "prompt": "Faint graphite pencil drawing one long fast line across paper, accelerating, close and quiet", "seconds": 2},
+  {"id": "tick", "prompt": "One soft muted wooden tick, small and warm, like a pencil tapping a desk once, dry", "seconds": 0.4},
+  {"id": "typing", "prompt": "Short burst of irregular typing on a quiet laptop keyboard, a few hesitations, dry and close", "seconds": 2},
+  {"id": "confirm", "prompt": "Soft gentle confirm tick, a single warm wooden click with a tiny tonal ping, subtle UI sound", "seconds": 0.6},
+  {"id": "lowhit", "prompt": "One soft low warm hit, felt mallet on a deep bass drum, short natural decay, cinematic but gentle", "seconds": 2}
+]

@@ -1,0 +1,5 @@
+Your coding agent read the line.
+It didn't read the thread where your team decided it.
+So Andro follows the line back to that thread.
+The agent sees why the number is one, and keeps it.
+Your coding agent finally knows why.

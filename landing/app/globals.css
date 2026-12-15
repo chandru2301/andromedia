@@ -13,12 +13,12 @@
   --font-display: var(--nf-display), var(--font-geist-sans), sans-serif;
   --font-body: var(--nf-body), var(--font-geist-sans), sans-serif;
   --font-code: var(--nf-code), var(--font-plex-mono), monospace;
-  --color-amber: #ffc53d;
-  --color-night: #171b24;
-  --color-night-2: #1e2430;
-  --color-mist: #edeff2;
-  --color-ink: #11141a;
-  --color-graphite: #4b5363;
+  --color-amber: #58c760;
+  --color-night: #0f2417;
+  --color-night-2: #163321;
+  --color-mist: #faf9f4;
+  --color-ink: #111111;
+  --color-graphite: #4a4f47;
   --color-mint: var(--mint);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -143,9 +143,9 @@
  * components (inputs, buttons) adapt without changes.
  */
 .andro-home {
-  --background: #edeff2;
-  --foreground: #11141a;
-  --card: #f7f8fa;
+  --background: #faf9f4;
+  --foreground: #111111;
+  --card: #ffffff;
   --card-foreground: #11141a;
   --primary: #11141a;
   --primary-foreground: #ffffff;
@@ -158,7 +158,7 @@
   --border: #c9ced8;
   --input: #8a93a3;
   --ring: #11141a;
-  --mint: #ffc53d;
+  --mint: #58c760;
   --destructive: #b42318;
   color-scheme: light;
   font-family: var(--font-body);
@@ -167,22 +167,22 @@
 }
 
 .andro-ink {
-  --background: #171b24;
-  --foreground: #e6e9ef;
-  --card: #1e2430;
-  --card-foreground: #e6e9ef;
-  --primary: #e6e9ef;
-  --primary-foreground: #11141a;
-  --secondary: #262d3b;
-  --secondary-foreground: #e6e9ef;
-  --muted: #262d3b;
-  --muted-foreground: #c3c9d6;
-  --accent: #262d3b;
-  --accent-foreground: #e6e9ef;
-  --border: #323a4b;
-  --input: #6d7790;
-  --ring: #ffc53d;
-  --mint: #ffc53d;
+  --background: #0f2417;
+  --foreground: #eef5ef;
+  --card: #163321;
+  --card-foreground: #eef5ef;
+  --primary: #eef5ef;
+  --primary-foreground: #111111;
+  --secondary: #1d3d29;
+  --secondary-foreground: #eef5ef;
+  --muted: #1d3d29;
+  --muted-foreground: #b9cdbd;
+  --accent: #1d3d29;
+  --accent-foreground: #eef5ef;
+  --border: #2d5a3c;
+  --input: #6f9a7b;
+  --ring: #58c760;
+  --mint: #58c760;
   --destructive: #ff8f84;
   color-scheme: dark;
   background: var(--background);
@@ -227,4 +227,106 @@
   .text-balance {
     text-wrap: balance;
   }
+}
+/*
+ * Andro "field kit" components: the homepage's one visual language.
+ * Ink outline + hard offset shadow (no blur), pill buttons that press into
+ * their shadow, condensed uppercase display type.
+ */
+@layer components {
+  .andro-display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-variation-settings: "wdth" 75, "opsz" 96;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.88;
+  }
+  .andro-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 2.5px solid #111;
+    font-weight: 700;
+    color: #111;
+    box-shadow: 4px 4px 0 #111;
+    transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 140ms;
+  }
+  .andro-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #111;
+  }
+  .andro-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #111;
+  }
+  .andro-btn-green {
+    background: #58c760;
+  }
+  .andro-btn-green:hover {
+    background: #6fd878;
+  }
+  .andro-btn-light {
+    background: #fff;
+  }
+  .andro-btn-yellow {
+    background: #ffd23f;
+  }
+  .andro-sticker {
+    border: 2.5px solid #111;
+    border-radius: 1.25rem;
+    box-shadow: 8px 8px 0 #111;
+  }
+  .andro-sticker-sm {
+    border: 2px solid #111;
+    border-radius: 0.875rem;
+    box-shadow: 4px 4px 0 #111;
+  }
+  .andro-ink .andro-sticker,
+  .andro-ink .andro-sticker-sm {
+    border-color: #050d08;
+    box-shadow: 8px 8px 0 #050d08;
+  }
+  .andro-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    padding: 0.25rem 0.85rem;
+    font-weight: 600;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .andro-btn,
+    .andro-btn:hover,
+    .andro-btn:active {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
+/* The tester form, set on a white sticker card: inked fields, readable size. */
+.andro-form label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #111;
+}
+.andro-form input,
+.andro-form select {
+  height: 3rem;
+  border: 2px solid #111;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #111;
+  font-size: 1rem;
+  padding-inline: 0.875rem;
+}
+.andro-form input:focus-visible,
+.andro-form select:focus-visible {
+  outline: 3px solid #58c760;
+  outline-offset: 2px;
 }

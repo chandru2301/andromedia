@@ -1,0 +1,5 @@
+audio/music.mp3  (46.0s)
+audible span  3.40-37.20 s  (33.80 s audible of 46.05 s file, 46.00 s requested; loud level -19.5 dBFS RMS, counted down to -31.5)
+WARNING: audio/music.mp3: leading silence 3.40 s; trailing silence 8.85 s; audible 73% of the requested 46.0 s. Audible span is 3.40-37.20 s.
+  fix (loops the audible bars to the film length; change --duration):  python3 /home/chan/.claude/skills/motionmaxxing/scripts/voice.py music-fit --in audio/music.mp3 --out audio/music_fit.wav --duration 46.0 --loop-bars
+  or just trim:                                        ffmpeg -ss 3.40 -i audio/music.mp3 -t 33.80 -c:a pcm_s16le audio/music_trim.wav

@@ -721,7 +721,7 @@ function RightPanel({ message }: { message: ChatMessage | undefined }) {
   if (!message) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-2 px-6 text-center">
-        <Database className="h-5 w-5 text-muted-foreground/50" />
+        <img src="/mascot/sleeping.svg" alt="" aria-hidden="true" draggable={false} className="w-40 select-none" />
         <p className="text-xs text-muted-foreground">
           Evidence and structured results for your questions will appear here.
         </p>
@@ -740,11 +740,14 @@ function RightPanel({ message }: { message: ChatMessage | undefined }) {
   if (message.status === 'error') {
     return (
       <div className="px-4 py-4">
-        <section className="flex items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
-          <div>
-            <h2 className="text-xs font-medium text-destructive">Investigation failed</h2>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">{message.error}</p>
+        <section className="rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3">
+          <img src="/mascot/this-is-fine.svg" alt="" aria-hidden="true" draggable={false} className="mx-auto mb-3 w-44 select-none" />
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+            <div>
+              <h2 className="text-xs font-medium text-destructive">Investigation failed</h2>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">{message.error}</p>
+            </div>
           </div>
         </section>
       </div>

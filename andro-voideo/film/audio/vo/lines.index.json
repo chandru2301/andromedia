@@ -1,0 +1,47 @@
+[
+ {
+  "i": 1,
+  "text": "Your coding agent read the line.",
+  "clip": "audio/vo/line01.wav",
+  "dur": 1.525,
+  "lead": 0.03,
+  "start": 0.067,
+  "end": 1.532
+ },
+ {
+  "i": 2,
+  "text": "It didn't read the thread where your team decided it.",
+  "clip": "audio/vo/line02.wav",
+  "dur": 2.146,
+  "lead": 0.03,
+  "start": 1.885,
+  "end": 3.971
+ },
+ {
+  "i": 3,
+  "text": "So Andro follows the line back to that thread.",
+  "clip": "audio/vo/line03.wav",
+  "dur": 2.08,
+  "lead": 0.03,
+  "start": 4.435,
+  "end": 6.455
+ },
+ {
+  "i": 4,
+  "text": "The agent sees why the number is one, and keeps it.",
+  "clip": "audio/vo/line04.wav",
+  "dur": 2.34,
+  "lead": 0.03,
+  "start": 6.933,
+  "end": 9.213
+ },
+ {
+  "i": 5,
+  "text": "Your coding agent finally knows why.",
+  "clip": "audio/vo/line05.wav",
+  "dur": 1.933,
+  "lead": 0.03,
+  "start": 9.753,
+  "end": 11.626
+ }
+]

@@ -1,0 +1,12 @@
+{
+  "size": [1920, 1080],
+  "style": "overhead macro photograph, neutral warm white, soft natural daylight, fine detail, matte, calm, no objects on the surface",
+  "plates": [
+    {
+      "id": "paper-fibre",
+      "role": "ground",
+      "aspect": "16:9",
+      "prompt": "an empty sheet of heavy off-white cotton rag paper filling the whole frame, seen straight down, fine visible fibres and a soft tooth, a gentle raking daylight from the upper left that falls off slowly toward the lower right, very even exposure, no folds, no stains, no edges of the sheet visible"
+    }
+  ]
+}

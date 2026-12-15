@@ -1,0 +1,644 @@
+[
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": "#acar"
+ },
+ {
+  "t": 0,
+  "frame": 0,
+  "type": "show",
+  "label": "#ccBefore"
+ },
+ {
+  "t": 0.3,
+  "frame": 9,
+  "type": "show",
+  "label": "#sel"
+ },
+ {
+  "t": 0.3,
+  "frame": 9,
+  "type": "press",
+  "label": "select 1"
+ },
+ {
+  "t": 0.7333,
+  "frame": 22,
+  "type": "hide",
+  "label": "#one"
+ },
+ {
+  "t": 0.7333,
+  "frame": 22,
+  "type": "press",
+  "label": "delete 1"
+ },
+ {
+  "t": 1,
+  "frame": 30,
+  "type": "show",
+  "label": "#five"
+ },
+ {
+  "t": 1,
+  "frame": 30,
+  "type": "type",
+  "label": "type 5"
+ },
+ {
+  "t": 1,
+  "frame": 30,
+  "type": "enter",
+  "label": "#five"
+ },
+ {
+  "t": 1.4667,
+  "frame": 44,
+  "type": "show",
+  "label": "#slack"
+ },
+ {
+  "t": 1.7333,
+  "frame": 52,
+  "type": "snap",
+  "label": "slack lands"
+ },
+ {
+  "t": 4.4,
+  "frame": 132,
+  "type": "enter",
+  "label": "#cb1"
+ },
+ {
+  "t": 4.6667,
+  "frame": 140,
+  "type": "enter",
+  "label": "#cb2"
+ },
+ {
+  "t": 5,
+  "frame": 150,
+  "type": "enter",
+  "label": "#cb3"
+ },
+ {
+  "t": 5.2667,
+  "frame": 158,
+  "type": "enter",
+  "label": "#cb4"
+ },
+ {
+  "t": 5.6,
+  "frame": 168,
+  "type": "show",
+  "label": "#ptr"
+ },
+ {
+  "t": 6.3333,
+  "frame": 190,
+  "type": "press",
+  "label": "#kpb"
+ },
+ {
+  "t": 6.4,
+  "frame": 192,
+  "type": "hide",
+  "label": "#cx1"
+ },
+ {
+  "t": 6.4,
+  "frame": 192,
+  "type": "show",
+  "label": "#cx5"
+ },
+ {
+  "t": 8.7333,
+  "frame": 262,
+  "type": "enter",
+  "label": "#b1"
+ },
+ {
+  "t": 8.7333,
+  "frame": 262,
+  "type": "enter",
+  "label": "#b1"
+ },
+ {
+  "t": 9.0667,
+  "frame": 272,
+  "type": "enter",
+  "label": "#b2"
+ },
+ {
+  "t": 9.0667,
+  "frame": 272,
+  "type": "enter",
+  "label": "#b2"
+ },
+ {
+  "t": 9.6,
+  "frame": 288,
+  "type": "enter",
+  "label": "#b3"
+ },
+ {
+  "t": 9.6,
+  "frame": 288,
+  "type": "enter",
+  "label": "#b3"
+ },
+ {
+  "t": 10.8,
+  "frame": 324,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 10.8667,
+  "frame": 326,
+  "type": "whip",
+  "label": "reach"
+ },
+ {
+  "t": 12.1333,
+  "frame": 364,
+  "type": "show",
+  "label": "#miss"
+ },
+ {
+  "t": 12.1333,
+  "frame": 364,
+  "type": "enter",
+  "label": "#miss"
+ },
+ {
+  "t": 12.1333,
+  "frame": 364,
+  "type": "snap",
+  "label": "miss"
+ },
+ {
+  "t": 16.1333,
+  "frame": 484,
+  "type": "show",
+  "label": "#ccIn"
+ },
+ {
+  "t": 16.2,
+  "frame": 486,
+  "type": "type",
+  "label": "start"
+ },
+ {
+  "t": 16.2,
+  "frame": 486,
+  "type": "type",
+  "label": "install typed"
+ },
+ {
+  "t": 16.9333,
+  "frame": 508,
+  "type": "press",
+  "label": "enter"
+ },
+ {
+  "t": 17,
+  "frame": 510,
+  "type": "show",
+  "label": "#i1"
+ },
+ {
+  "t": 17,
+  "frame": 510,
+  "type": "enter",
+  "label": "#i1"
+ },
+ {
+  "t": 17.3333,
+  "frame": 520,
+  "type": "show",
+  "label": "#andro"
+ },
+ {
+  "t": 17.3333,
+  "frame": 520,
+  "type": "enter",
+  "label": "#andro"
+ },
+ {
+  "t": 17.3333,
+  "frame": 520,
+  "type": "snap",
+  "label": "andro sticker"
+ },
+ {
+  "t": 17.6,
+  "frame": 528,
+  "type": "type",
+  "label": "end"
+ },
+ {
+  "t": 18.2667,
+  "frame": 548,
+  "type": "exit",
+  "label": "#i1"
+ },
+ {
+  "t": 18.2667,
+  "frame": 548,
+  "type": "whip",
+  "label": "rewind"
+ },
+ {
+  "t": 18.4,
+  "frame": 552,
+  "type": "exit",
+  "label": "#b3"
+ },
+ {
+  "t": 18.5333,
+  "frame": 556,
+  "type": "exit",
+  "label": "#b2"
+ },
+ {
+  "t": 18.6667,
+  "frame": 560,
+  "type": "show",
+  "label": "#one"
+ },
+ {
+  "t": 18.6667,
+  "frame": 560,
+  "type": "exit",
+  "label": "#b1"
+ },
+ {
+  "t": 18.8,
+  "frame": 564,
+  "type": "exit",
+  "label": "#b0"
+ },
+ {
+  "t": 19.6667,
+  "frame": 590,
+  "type": "show",
+  "label": "#ccAfter"
+ },
+ {
+  "t": 19.6667,
+  "frame": 590,
+  "type": "enter",
+  "label": "#a0"
+ },
+ {
+  "t": 19.6667,
+  "frame": 590,
+  "type": "enter",
+  "label": "same question"
+ },
+ {
+  "t": 20.4,
+  "frame": 612,
+  "type": "show",
+  "label": "#a1"
+ },
+ {
+  "t": 20.4,
+  "frame": 612,
+  "type": "enter",
+  "label": "#a1"
+ },
+ {
+  "t": 20.4,
+  "frame": 612,
+  "type": "press",
+  "label": "andro_investigate"
+ },
+ {
+  "t": 21.3333,
+  "frame": 640,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 21.3333,
+  "frame": 640,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 21.3333,
+  "frame": 640,
+  "type": "whip",
+  "label": "thread out"
+ },
+ {
+  "t": 22.2667,
+  "frame": 668,
+  "type": "show",
+  "label": ".pin"
+ },
+ {
+  "t": 22.2667,
+  "frame": 668,
+  "type": "enter",
+  "label": ".pin"
+ },
+ {
+  "t": 22.2667,
+  "frame": 668,
+  "type": "snap",
+  "label": "pin"
+ },
+ {
+  "t": 22.3333,
+  "frame": 670,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 22.3333,
+  "frame": 670,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 23.1333,
+  "frame": 694,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 23.1333,
+  "frame": 694,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 23.8,
+  "frame": 714,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 23.8,
+  "frame": 714,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 23.8,
+  "frame": 714,
+  "type": "snap",
+  "label": "keep it at 1"
+ },
+ {
+  "t": 24.7333,
+  "frame": 742,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 24.7333,
+  "frame": 742,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 24.7333,
+  "frame": 742,
+  "type": "show",
+  "label": ".pin"
+ },
+ {
+  "t": 24.7333,
+  "frame": 742,
+  "type": "enter",
+  "label": ".pin"
+ },
+ {
+  "t": 25,
+  "frame": 750,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 25,
+  "frame": 750,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 25.5333,
+  "frame": 766,
+  "type": "snap",
+  "label": "pr"
+ },
+ {
+  "t": 25.8,
+  "frame": 774,
+  "type": "snap",
+  "label": "bill"
+ },
+ {
+  "t": 30,
+  "frame": 900,
+  "type": "show",
+  "label": "#a2"
+ },
+ {
+  "t": 30,
+  "frame": 900,
+  "type": "enter",
+  "label": "#a2"
+ },
+ {
+  "t": 30,
+  "frame": 900,
+  "type": "enter",
+  "label": "#a2"
+ },
+ {
+  "t": 30.6,
+  "frame": 918,
+  "type": "show",
+  "label": "#a3"
+ },
+ {
+  "t": 30.6,
+  "frame": 918,
+  "type": "enter",
+  "label": "#a3"
+ },
+ {
+  "t": 30.6,
+  "frame": 918,
+  "type": "enter",
+  "label": "#a3"
+ },
+ {
+  "t": 31.2667,
+  "frame": 938,
+  "type": "show",
+  "label": "#a4"
+ },
+ {
+  "t": 31.2667,
+  "frame": 938,
+  "type": "enter",
+  "label": "#a4"
+ },
+ {
+  "t": 31.2667,
+  "frame": 938,
+  "type": "enter",
+  "label": "#a4"
+ },
+ {
+  "t": 34.2667,
+  "frame": 1028,
+  "type": "show",
+  "label": "#swipe"
+ },
+ {
+  "t": 34.2667,
+  "frame": 1028,
+  "type": "whip",
+  "label": "sweep"
+ },
+ {
+  "t": 34.3333,
+  "frame": 1030,
+  "type": "show",
+  "label": "#cx1"
+ },
+ {
+  "t": 40.4667,
+  "frame": 1214,
+  "type": "enter",
+  "label": "Your"
+ },
+ {
+  "t": 40.4667,
+  "frame": 1214,
+  "type": "word",
+  "label": "Your"
+ },
+ {
+  "t": 40.6,
+  "frame": 1218,
+  "type": "enter",
+  "label": "coding"
+ },
+ {
+  "t": 40.6,
+  "frame": 1218,
+  "type": "word",
+  "label": "coding"
+ },
+ {
+  "t": 40.7667,
+  "frame": 1223,
+  "type": "enter",
+  "label": "agent"
+ },
+ {
+  "t": 40.7667,
+  "frame": 1223,
+  "type": "word",
+  "label": "agent"
+ },
+ {
+  "t": 40.9,
+  "frame": 1227,
+  "type": "enter",
+  "label": "finally"
+ },
+ {
+  "t": 40.9,
+  "frame": 1227,
+  "type": "word",
+  "label": "finally"
+ },
+ {
+  "t": 41.1,
+  "frame": 1233,
+  "type": "enter",
+  "label": "knows"
+ },
+ {
+  "t": 41.1,
+  "frame": 1233,
+  "type": "word",
+  "label": "knows"
+ },
+ {
+  "t": 41.2,
+  "frame": 1236,
+  "type": "show",
+  "label": "#lockCard"
+ },
+ {
+  "t": 41.2,
+  "frame": 1236,
+  "type": "enter",
+  "label": "#lockCard"
+ },
+ {
+  "t": 41.2,
+  "frame": 1236,
+  "type": "snap",
+  "label": "wordmark"
+ },
+ {
+  "t": 41.2667,
+  "frame": 1238,
+  "type": "enter",
+  "label": "why."
+ },
+ {
+  "t": 41.2667,
+  "frame": 1238,
+  "type": "word",
+  "label": "why."
+ },
+ {
+  "t": 41.5333,
+  "frame": 1246,
+  "type": "show",
+  "label": "#cmdCard"
+ },
+ {
+  "t": 41.5333,
+  "frame": 1246,
+  "type": "enter",
+  "label": "#cmdCard"
+ },
+ {
+  "t": 41.5333,
+  "frame": 1246,
+  "type": "snap",
+  "label": "command"
+ },
+ {
+  "t": 42.0667,
+  "frame": 1262,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 42.0667,
+  "frame": 1262,
+  "type": "show",
+  "label": "path"
+ },
+ {
+  "t": 42.0667,
+  "frame": 1262,
+  "type": "snap",
+  "label": "why"
+ }
+]

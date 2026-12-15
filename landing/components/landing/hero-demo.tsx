@@ -249,7 +249,8 @@ export function HeroDemo() {
   return (
     <figure
       aria-label="Editor with the Andro agent answering why a timeout is 15 minutes. Sample data."
-      className="andro-light m-0 min-w-0 overflow-hidden rounded-xl bg-night text-[#e6e9ef] shadow-[0_0_0_1px_rgba(17,20,26,0.92),0_2px_4px_rgba(17,20,26,0.18),0_12px_24px_-6px_rgba(17,20,26,0.26),0_36px_60px_-20px_rgba(17,20,26,0.45),0_80px_120px_-40px_rgba(17,20,26,0.4)]"
+      data-ui
+      className="andro-light m-0 min-w-0 overflow-hidden rounded-[1.25rem] border-[2.5px] border-ink bg-night text-[#e6e9ef] shadow-[10px_10px_0_#111]"
     >
       <div className="flex items-center gap-2 border-b border-white/10 bg-night-2 px-4 py-2.5 lg:pr-16">
         <span className="flex gap-1.5" aria-hidden="true">

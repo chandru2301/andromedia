@@ -302,7 +302,22 @@ export const beforeAfter = {
     label: "With Andro",
     call: "andro_investigate",
     answer: "Raised in PR #412 for bulk Zoho exports; agreed in Slack, tracked in ENG-218.",
-    chips: ["Slack thread", "PR #412", "ENG-218"],
+    // The same sentence, split so each claim carries its citation inline.
+    answerParts: [
+      { text: "Raised in " },
+      { cite: "git", label: "PR #412" },
+      { text: " for bulk Zoho exports, agreed in " },
+      { cite: "slack", label: "#eng-integrations" },
+      { text: ", and tracked in " },
+      { cite: "jira", label: "ENG-218" },
+      { text: "." },
+    ] as ({ text: string } | { cite: "git" | "slack" | "jira"; label: string })[],
+    sources: [
+      { id: "slack", kind: "Slack thread", title: "“Can we go to 15 min until we paginate?”", meta: "Asha K. in #eng-integrations · Mar 3" },
+      { id: "git", kind: "Pull request", title: "PR #412: raise EXPORT_TIMEOUT to 15m", meta: "R. Menon · merged Mar 3" },
+      { id: "jira", kind: "Jira ticket", title: "ENG-218: paginate bulk export", meta: "Open · assigned to R. Menon" },
+    ] as { id: "git" | "slack" | "jira"; kind: string; title: string; meta: string }[],
+    verdict: "3 sources agree",
   },
   benchmarkPlaceholder: "— (benchmark coming)",
   metrics: ["Accuracy", "Time to answer", "Tokens used"],
@@ -329,7 +344,7 @@ export const setup = {
 };
 
 export const integrationsRow = {
-  label: "Reads from the tools where decisions get made.",
+  label: "Reads where decisions get made.",
   items: [
     { brandId: "slack", name: "Slack" },
     { brandId: "git", name: "GitHub / Git" },

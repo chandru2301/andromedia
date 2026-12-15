@@ -1,0 +1,12 @@
+page: 1920x1080 @1x  seek=__seek [main]  videos=0  duration=27 (window.__duration)
+render: 195 frames (6.50s, 20.5s..27s) -> /home/chan/Documents/GitHub/andromedia/andro-voideo/film/seg/seg3.mp4  shutter 180 deg x 8 sub-frames (1560 captures)  grain 0.03 seed 7
+  t=1s/7s  frame 30/195  0.3 fps render speed
+  t=2s/7s  frame 60/195  0.3 fps render speed
+  t=3s/7s  frame 90/195  0.3 fps render speed
+  t=4s/7s  frame 120/195  0.2 fps render speed
+  t=5s/7s  frame 150/195  0.2 fps render speed
+  t=6s/7s  frame 180/195  0.2 fps render speed
+codec_name=h264  width=1920  height=1080  avg_frame_rate=30/1  duration=6.500000
+/home/chan/Documents/GitHub/andromedia/andro-voideo/film/seg/seg3.mp4
+/home/chan/Documents/GitHub/andromedia/andro-voideo/film/seg/seg3.mp4.events.json
+events: 129 written (show,sfx,cut,enter,word,snap,hide,type)

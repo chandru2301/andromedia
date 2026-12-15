@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { testerCta } from "@/lib/site-content";
@@ -133,9 +132,13 @@ export function WaitlistForm({
           {error}
         </p>
       ) : null}
-      <Button type="submit" size="lg" className="h-12 w-full bg-amber px-6 text-base font-semibold text-ink hover:bg-[#ffd264] sm:w-auto" disabled={status === "submitting"}>
+      <button
+        type="submit"
+        className="andro-btn andro-btn-green h-14 w-full px-8 text-lg disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
+        disabled={status === "submitting"}
+      >
         {status === "submitting" ? "Sending…" : submitLabel}
-      </Button>
+      </button>
     </form>
   );
 }

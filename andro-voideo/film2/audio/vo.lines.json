@@ -1,0 +1,72 @@
+[
+ {
+  "text": "Your agent just changed one number.",
+  "start": 0.074,
+  "end": 2.289,
+  "raw_start": 0.0,
+  "raw_end": 2.438
+ },
+ {
+  "text": "It looked like a bug.",
+  "start": 3.1,
+  "end": 4.034,
+  "raw_start": 3.042,
+  "raw_end": 4.145
+ },
+ {
+  "text": "Claude Code thought so too.",
+  "start": 4.768,
+  "end": 6.382,
+  "raw_start": 4.748,
+  "raw_end": 6.525
+ },
+ {
+  "text": "The reason was right here. Your agent never saw it.",
+  "start": 6.718,
+  "end": 9.326,
+  "raw_start": 6.676,
+  "raw_end": 9.509
+ },
+ {
+  "text": "Add Andro.",
+  "start": 9.745,
+  "end": 10.489,
+  "raw_start": 9.718,
+  "raw_end": 10.67
+ },
+ {
+  "text": "Same agent. Same question.",
+  "start": 10.913,
+  "end": 12.595,
+  "raw_start": 10.913,
+  "raw_end": 12.794
+ },
+ {
+  "text": "This time, it follows the line back to the decision.",
+  "start": 13.656,
+  "end": 16.923,
+  "raw_start": 13.607,
+  "raw_end": 17.02
+ },
+ {
+  "text": "It keeps the one, and fixes the real problem.",
+  "start": 17.268,
+  "end": 20.026,
+  "raw_start": 17.229,
+  "raw_end": 20.108
+ },
+ {
+  "text": "In Cursor, in Claude Code, in any agent that speaks MCP.",
+  "start": 20.377,
+  "end": 24.128,
+  "raw_start": 20.352,
+  "raw_end": 24.265
+ },
+ {
+  "text": "Your coding agent finally knows why.",
+  "start": 24.698,
+  "end": 26.401,
+  "raw_start": 24.648,
+  "raw_end": 26.749
+ }
+]

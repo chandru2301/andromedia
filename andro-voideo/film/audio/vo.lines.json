@@ -1,0 +1,37 @@
+[
+ {
+  "text": "Your coding agent read the line.",
+  "start": 0.067,
+  "end": 1.532,
+  "raw_start": 0.0,
+  "raw_end": 1.637
+ },
+ {
+  "text": "It didn't read the thread where your team decided it.",
+  "start": 1.885,
+  "end": 3.971,
+  "raw_start": 1.846,
+  "raw_end": 4.156
+ },
+ {
+  "text": "So Andro follows the line back to that thread.",
+  "start": 4.435,
+  "end": 6.455,
+  "raw_start": 4.435,
+  "raw_end": 6.502
+ },
+ {
+  "text": "The agent sees why the number is one, and keeps it.",
+  "start": 6.933,
+  "end": 9.213,
+  "raw_start": 6.885,
+  "raw_end": 9.3
+ },
+ {
+  "text": "Your coding agent finally knows why.",
+  "start": 9.753,
+  "end": 11.626,
+  "raw_start": 9.741,
+  "raw_end": 11.935
+ }
+]

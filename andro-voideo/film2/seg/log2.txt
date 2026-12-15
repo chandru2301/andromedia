@@ -1,0 +1,5 @@
+page: 1920x1080 @1x  seek=__seek [main]  videos=0  duration=45 (window.__duration)
+render: 338 frames (11.27s, 22.5s..33.75s) -> /home/chan/Documents/GitHub/andromedia/andro-voideo/film2/seg/seg2.mp4  shutter 300 deg x 10 sub-frames (3380 captures)  grain 0.03 seed 7
+  t=1s/11s  frame 30/338  0.2 fps render speed
+  t=2s/11s  frame 60/338  0.2 fps render speed
+error: Runtime.evaluate: timeout after 30000ms

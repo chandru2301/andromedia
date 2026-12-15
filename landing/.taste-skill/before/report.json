@@ -1,0 +1,2658 @@
+{
+ "url": "http://localhost:3111/",
+ "at": "2026-12-10T05:05:38.808Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    1,
+    1,
+    1,
+    0.98,
+    1,
+    1,
+    0.98
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 8,
+    "transitions": 0,
+    "scripted": 14,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 6184,
+     "screens": 6.9,
+     "words": 770,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 32,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "chars": 36,
+     "lines": 2,
+     "size": 99.2,
+     "vw": 6.9,
+     "font": "Bricolage Grotesque",
+     "weight": 600,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.73,
+     "top": 144,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "lines": 2,
+     "size": 99.2,
+     "font": "Bricolage Grotesque"
+    },
+    "headings": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "words": 6,
+      "chars": 36,
+      "lines": 2,
+      "size": 99.2,
+      "vw": 6.9,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.73,
+      "top": 144,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "The reason for a line is rarely in the line.",
+      "words": 10,
+      "chars": 44,
+      "lines": 2,
+      "size": 62.4,
+      "vw": 4.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.46,
+      "top": 1331,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "why?",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 208,
+      "vw": 14.4,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.33,
+      "top": 1417,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Five searches and a guess, or one cited answer.",
+      "words": 9,
+      "chars": 47,
+      "lines": 2,
+      "size": 62.4,
+      "vw": 4.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.52,
+      "top": 2223,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Raised in PR #412 for bulk Zoho exports; agreed in Slack, tracked in ENG-218.",
+      "words": 14,
+      "chars": 77,
+      "lines": 4,
+      "size": 33.6,
+      "vw": 2.3,
+      "font": "Bricolage Grotesque",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.25,
+      "top": 2482,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Two minutes to your first cited answer.",
+      "words": 7,
+      "chars": 39,
+      "lines": 3,
+      "size": 57.6,
+      "vw": 4,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.29,
+      "top": 3136,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The index lives on your host, not ours.",
+      "words": 8,
+      "chars": 39,
+      "lines": 4,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 4306,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free to start, then one price per team.",
+      "words": 8,
+      "chars": 39,
+      "lines": 2,
+      "size": 54.4,
+      "vw": 3.8,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.5,
+      "top": 4874,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 80,
+      "vw": 5.6,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.06,
+      "top": 5114,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "TBD",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 80,
+      "vw": 5.6,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.1,
+      "top": 5114,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Join the first 20 teams.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 73.6,
+      "vw": 5.1,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 5722,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 4,
+     "over2Lines": 2,
+     "statements": 3,
+     "centered": 0,
+     "medianWords": 8,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Instrument Sans",
+       "share": 0.75,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.14,
+       "mono": true
+      },
+      {
+       "family": "Bricolage Grotesque",
+       "share": 0.08,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      24,
+      34,
+      54,
+      58,
+      62,
+      74,
+      80,
+      99,
+      208
+     ],
+     "sizeCount": 18,
+     "notLoaded": [],
+     "body": {
+      "font": "Instrument Sans",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.3
+     },
+     "measureChars": 43,
+     "max": {
+      "size": 208,
+      "vw": 14.4,
+      "font": "Bricolage Grotesque",
+      "text": "why?"
+     },
+     "monoShare": 0.17,
+     "monoProseShare": 0.11,
+     "monoFamilies": [
+      "JetBrains Mono",
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [
+      "8",
+      "{ zoho } ;",
+      "import",
+      "from",
+      "\"./zoho\"",
+      "9"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 6
+    },
+    "eyebrows": [
+     {
+      "text": "andro_investigate",
+      "above": "Raised in PR #412 for bulk Zoho exports;",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 14,
+      "top": 2450
+     },
+     {
+      "text": "Free",
+      "above": "₹0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 5074
+     },
+     {
+      "text": "Team",
+      "above": "TBD",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 5074
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#faf9f4",
+       "top": 0,
+       "hsl": {
+        "h": 50,
+        "s": 0.37,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#171b24",
+       "top": 642,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4b5363",
+       "share": 0.35
+      },
+      {
+       "color": "#e6e9ef",
+       "share": 0.23
+      },
+      {
+       "color": "#11141a",
+       "share": 0.18
+      },
+      {
+       "color": "#c3c9d6",
+       "share": 0.1
+      },
+      {
+       "color": "#aab2c2",
+       "share": 0.08
+      }
+     ],
+     "button": {
+      "bg": "#58c760",
+      "hsl": {
+       "h": 124,
+       "s": 0.5,
+       "l": 0.56
+      },
+      "fg": "#11141a"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 6,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 30,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install free",
+      "Install free"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 8,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "figure.andro-light.m-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.min-w-0.overflow-hidden → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "li.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 1,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.pointer-events-none.absolute → radial-gradient(62% 58% at 46% 40%, rgba(88, 199, 96, 0.62), rgba(88, 199, 96, 0.26) 50%, rgba(0, 0, 0, 0) 100"
+     ],
+     "gradientText": 0,
+     "hairlines": 36,
+     "hairlineSamples": [
+      "div.flex.items-center 1268px",
+      "nav.hidden.border-r 210px",
+      "div.flex.border-b 716px",
+      "div.flex.min-w-0 403px",
+      "div.flex.items-center 370px"
+     ],
+     "outlinedBoxes": 5,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 9,
+     "boxRadius": 8,
+     "squareMedia": 2,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1561
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "geist",
+     "ibm plex mono",
+     "bricolage grotesque",
+     "instrument sans",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 6184,
+    "margins": {
+     "left": 176,
+     "right": 67
+    },
+    "sections": [
+     {
+      "sel": "section.overflow-x-clip.bg-mist",
+      "tag": "section",
+      "top": 64,
+      "height": 1219,
+      "words": 200,
+      "media": 2,
+      "middle": 0,
+      "heading": {
+       "text": "Your coding agent finally knows why.",
+       "size": 99,
+       "tag": "h1"
+      },
+      "left": 176,
+      "right": 58,
+      "textLeft": 176,
+      "textRight": 58,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-mist.pb-14",
+      "tag": "section",
+      "top": 1283,
+      "height": 816,
+      "words": 94,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "why?",
+       "size": 208,
+       "tag": "span"
+      },
+      "left": 176,
+      "right": 176,
+      "textLeft": 176,
+      "textRight": 176,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.andro-ink.andro-dots",
+      "tag": "section",
+      "top": 2159,
+      "height": 790,
+      "words": 99,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Five searches and a guess, or one cited answer.",
+       "size": 62,
+       "tag": "h2"
+      },
+      "left": 176,
+      "right": 216,
+      "textLeft": 176,
+      "textRight": 216,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 3008,
+      "height": 925,
+      "words": 129,
+      "media": 0,
+      "middle": 117,
+      "heading": {
+       "text": "Two minutes to your first cited answer.",
+       "size": 58,
+       "tag": "h2"
+      },
+      "left": 176,
+      "right": 186,
+      "textLeft": 176,
+      "textRight": 192,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#integrations.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 3933,
+      "height": 213,
+      "words": 27,
+      "media": 0,
+      "middle": 158,
+      "heading": {
+       "text": "Reads from the tools where decisions get made.",
+       "size": 18,
+       "tag": "h2"
+      },
+      "left": 176,
+      "right": 438,
+      "textLeft": 176,
+      "textRight": 438,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trust.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 4146,
+      "height": 568,
+      "words": 91,
+      "media": 0,
+      "middle": 172,
+      "heading": {
+       "text": "The index lives on your host, not ours.",
+       "size": 54,
+       "tag": "h2"
+      },
+      "left": 176,
+      "right": 180,
+      "textLeft": 176,
+      "textRight": 180,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#pricing.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 4714,
+      "height": 821,
+      "words": 63,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "₹0",
+       "size": 80,
+       "tag": "span"
+      },
+      "left": 176,
+      "right": 407,
+      "textLeft": 176,
+      "textRight": 407,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.andro-ink.andro-dots",
+      "tag": "div",
+      "top": 5594,
+      "height": 589,
+      "words": 52,
+      "media": 0,
+      "middle": 9381,
+      "heading": {
+       "text": "Join the first 20 teams.",
+       "size": 74,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 176,
+      "textLeft": 176,
+      "textRight": 176,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "size": 99,
+      "top": 144,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 176,
+      "n": 16
+     },
+     {
+      "x": 908,
+      "n": 2
+     },
+     {
+      "x": 193,
+      "n": 1
+     },
+     {
+      "x": 785,
+      "n": 1
+     },
+     {
+      "x": 1096,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 8,
+   "filled": [
+    1,
+    1,
+    1,
+    0.92,
+    1,
+    1,
+    0.94,
+    0.88
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 8,
+    "transitions": 0,
+    "scripted": 14,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 7313,
+     "screens": 7.1,
+     "words": 764,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 32,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "chars": 36,
+     "lines": 2,
+     "size": 56.8,
+     "vw": 7.4,
+     "font": "Bricolage Grotesque",
+     "weight": 600,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.78,
+     "top": 144,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "lines": 2,
+     "size": 56.8,
+     "font": "Bricolage Grotesque"
+    },
+    "headings": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "words": 6,
+      "chars": 36,
+      "lines": 2,
+      "size": 56.8,
+      "vw": 7.4,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 144,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "The reason for a line is rarely in the line.",
+      "words": 10,
+      "chars": 44,
+      "lines": 2,
+      "size": 35.3,
+      "vw": 4.6,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.49,
+      "top": 1416,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "why?",
+      "words": 1,
+      "chars": 4,
+      "lines": 1,
+      "size": 128,
+      "vw": 16.7,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.05,
+      "leading": 0.8,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.38,
+      "top": 1447,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Five searches and a guess, or one cited answer.",
+      "words": 9,
+      "chars": 47,
+      "lines": 2,
+      "size": 35.3,
+      "vw": 4.6,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 2301,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Two minutes to your first cited answer.",
+      "words": 7,
+      "chars": 39,
+      "lines": 2,
+      "size": 32.3,
+      "vw": 4.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.39,
+      "top": 3411,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "The index lives on your host, not ours.",
+      "words": 8,
+      "chars": 39,
+      "lines": 3,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 5163,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free to start, then one price per team.",
+      "words": 8,
+      "chars": 39,
+      "lines": 2,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.55,
+      "top": 5925,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.07,
+      "top": 6120,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "TBD",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 48,
+      "vw": 6.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 6120,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Join the first 20 teams.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 41.5,
+      "vw": 5.4,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 6668,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 10,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 2,
+     "centered": 0,
+     "medianWords": 7,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Instrument Sans",
+       "share": 0.75,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.14,
+       "mono": true
+      },
+      {
+       "family": "Bricolage Grotesque",
+       "share": 0.08,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      24,
+      32,
+      35,
+      42,
+      48,
+      57,
+      128
+     ],
+     "sizeCount": 16,
+     "notLoaded": [],
+     "body": {
+      "font": "Instrument Sans",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.3
+     },
+     "measureChars": 100,
+     "max": {
+      "size": 128,
+      "vw": 16.7,
+      "font": "Bricolage Grotesque",
+      "text": "why?"
+     },
+     "monoShare": 0.17,
+     "monoProseShare": 0.11,
+     "monoFamilies": [
+      "JetBrains Mono",
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [
+      "8",
+      "{ zoho } ;",
+      "import",
+      "from",
+      "\"./zoho\"",
+      "9"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 6
+    },
+    "eyebrows": [
+     {
+      "text": "Free",
+      "above": "₹0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 6080
+     },
+     {
+      "text": "Team",
+      "above": "TBD",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 6080
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#faf9f4",
+       "top": 0,
+       "hsl": {
+        "h": 50,
+        "s": 0.37,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#171b24",
+       "top": 559,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#1e2430",
+       "top": 905,
+       "hsl": {
+        "h": 220,
+        "s": 0.23,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4b5363",
+       "share": 0.35
+      },
+      {
+       "color": "#e6e9ef",
+       "share": 0.23
+      },
+      {
+       "color": "#11141a",
+       "share": 0.18
+      },
+      {
+       "color": "#c3c9d6",
+       "share": 0.1
+      },
+      {
+       "color": "#aab2c2",
+       "share": 0.07
+      }
+     ],
+     "button": {
+      "bg": "#58c760",
+      "hsl": {
+       "h": 124,
+       "s": 0.5,
+       "l": 0.56
+      },
+      "fg": "#11141a"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 6,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 31,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install free",
+      "Install free"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 8,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "figure.andro-light.m-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.min-w-0.overflow-hidden → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "li.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 1,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.pointer-events-none.absolute → radial-gradient(62% 58% at 46% 40%, rgba(88, 199, 96, 0.62), rgba(88, 199, 96, 0.26) 50%, rgba(0, 0, 0, 0) 100"
+     ],
+     "gradientText": 0,
+     "hairlines": 32,
+     "hairlineSamples": [
+      "div.flex.items-center 706px",
+      "div.flex.border-b 708px",
+      "div.flex.min-w-0 749px",
+      "div.flex.items-center 726px",
+      "p.border-b.border-white/10 278px"
+     ],
+     "outlinedBoxes": 5,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 9,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1591
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 6,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "geist",
+     "ibm plex mono",
+     "bricolage grotesque",
+     "instrument sans",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 7313,
+    "margins": {
+     "left": 32,
+     "right": 32
+    },
+    "sections": [
+     {
+      "sel": "section.overflow-x-clip.bg-mist",
+      "tag": "section",
+      "top": 64,
+      "height": 1304,
+      "words": 194,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your coding agent finally knows why.",
+       "size": 57,
+       "tag": "h1"
+      },
+      "left": 31,
+      "right": 36,
+      "textLeft": 31,
+      "textRight": 36,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-mist.pb-14",
+      "tag": "section",
+      "top": 1368,
+      "height": 838,
+      "words": 94,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "why?",
+       "size": 128,
+       "tag": "span"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.andro-ink.andro-dots",
+      "tag": "section",
+      "top": 2237,
+      "height": 1015,
+      "words": 99,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Five searches and a guess, or one cited answer.",
+       "size": 35,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 36,
+      "textLeft": 32,
+      "textRight": 36,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 3283,
+      "height": 1455,
+      "words": 129,
+      "media": 0,
+      "middle": 68,
+      "heading": {
+       "text": "Two minutes to your first cited answer.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 42,
+      "textLeft": 32,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#integrations.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 4738,
+      "height": 265,
+      "words": 27,
+      "media": 0,
+      "middle": 111,
+      "heading": {
+       "text": "Reads from the tools where decisions get made.",
+       "size": 18,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 185,
+      "textLeft": 32,
+      "textRight": 185,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trust.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 5003,
+      "height": 762,
+      "words": 91,
+      "media": 0,
+      "middle": 21,
+      "heading": {
+       "text": "The index lives on your host, not ours.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 40,
+      "textLeft": 32,
+      "textRight": 40,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#pricing.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 5765,
+      "height": 743,
+      "words": 63,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "₹0",
+       "size": 48,
+       "tag": "span"
+      },
+      "left": 32,
+      "right": 71,
+      "textLeft": 32,
+      "textRight": 71,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.andro-ink.andro-dots",
+      "tag": "div",
+      "top": 6540,
+      "height": 773,
+      "words": 52,
+      "media": 0,
+      "middle": 9973,
+      "heading": {
+       "text": "Join the first 20 teams.",
+       "size": 41,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "size": 57,
+      "top": 144,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 19
+     },
+     {
+      "x": 49,
+      "n": 1
+     },
+     {
+      "x": 449,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    1,
+    0.99,
+    1,
+    0.99,
+    0.95,
+    0.99,
+    0.99,
+    1,
+    1,
+    0.89
+   ],
+   "motion": {
+    "elements": 22,
+    "css": 8,
+    "transitions": 0,
+    "scripted": 14,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 8324,
+     "screens": 9.9,
+     "words": 738,
+     "img": 4,
+     "video": 0,
+     "canvas": 0,
+     "svg": 32,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "chars": 36,
+     "lines": 3,
+     "size": 46.4,
+     "vw": 11.9,
+     "font": "Bricolage Grotesque",
+     "weight": 600,
+     "tracking": -0.04,
+     "leading": 0.98,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.9,
+     "top": 112,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Your coding agent finally knows why.",
+     "words": 6,
+     "lines": 3,
+     "size": 46.4,
+     "font": "Bricolage Grotesque"
+    },
+    "headings": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "words": 6,
+      "chars": 36,
+      "lines": 3,
+      "size": 46.4,
+      "vw": 11.9,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 0.98,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 112,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "The reason for a line is rarely in the line.",
+      "words": 10,
+      "chars": 44,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.87,
+      "top": 1395,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Five searches and a guess, or one cited answer.",
+      "words": 9,
+      "chars": 47,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 2440,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Raised in PR #412 for bulk Zoho exports; agreed in Slack, tracked in ENG-218.",
+      "words": 14,
+      "chars": 77,
+      "lines": 3,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Bricolage Grotesque",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 3019,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Two minutes to your first cited answer.",
+      "words": 7,
+      "chars": 39,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.76,
+      "top": 3714,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "1",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 3828,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "2",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 3970,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "3",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.025,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.09,
+      "top": 4147,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "The index lives on your host, not ours.",
+      "words": 8,
+      "chars": 39,
+      "lines": 3,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.65,
+      "top": 5576,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Free to start, then one price per team.",
+      "words": 8,
+      "chars": 39,
+      "lines": 2,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.035,
+      "leading": 1.02,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.9,
+      "top": 6440,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "₹0",
+      "words": 1,
+      "chars": 2,
+      "lines": 1,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.14,
+      "top": 6634,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "TBD",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 48,
+      "vw": 12.3,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.22,
+      "top": 6943,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Join the first 20 teams.",
+      "words": 5,
+      "chars": 24,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 9.8,
+      "font": "Bricolage Grotesque",
+      "weight": 600,
+      "tracking": -0.04,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.78,
+      "top": 7463,
+      "tag": "h2",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 13,
+     "maxLines": 3,
+     "over2Lines": 3,
+     "statements": 6,
+     "centered": 0,
+     "medianWords": 7,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Instrument Sans",
+       "share": 0.76,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.13,
+       "mono": true
+      },
+      {
+       "family": "Bricolage Grotesque",
+       "share": 0.09,
+       "mono": false
+      },
+      {
+       "family": "IBM Plex Mono",
+       "share": 0.03,
+       "mono": true
+      }
+     ],
+     "familyCount": 4,
+     "sizes": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      24,
+      32,
+      38,
+      46,
+      48
+     ],
+     "sizeCount": 13,
+     "notLoaded": [],
+     "body": {
+      "font": "Instrument Sans",
+      "size": 16,
+      "leading": 1.63,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 7.3
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 48,
+      "vw": 12.3,
+      "font": "Bricolage Grotesque",
+      "text": "₹0"
+     },
+     "monoShare": 0.15,
+     "monoProseShare": 0.09,
+     "monoFamilies": [
+      "JetBrains Mono",
+      "IBM Plex Mono"
+     ],
+     "monoSamples": [
+      "11",
+      "// seconds",
+      "12",
+      "TIMEOUT = ;",
+      "const",
+      "15 * 60"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.02,
+     "smallText": 10
+    },
+    "eyebrows": [
+     {
+      "text": "Free",
+      "above": "₹0",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 6594
+     },
+     {
+      "text": "Team",
+      "above": "TBD",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 6903
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#000000",
+     "bodyBgHsl": {
+      "h": 0,
+      "s": 0,
+      "l": 0
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#faf9f4",
+       "top": 0,
+       "hsl": {
+        "h": 50,
+        "s": 0.37,
+        "l": 0.97
+       }
+      },
+      {
+       "color": "#171b24",
+       "top": 556,
+       "hsl": {
+        "h": 222,
+        "s": 0.22,
+        "l": 0.12
+       }
+      },
+      {
+       "color": "#1e2430",
+       "top": 805,
+       "hsl": {
+        "h": 220,
+        "s": 0.23,
+        "l": 0.15
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#4b5363",
+       "share": 0.36
+      },
+      {
+       "color": "#e6e9ef",
+       "share": 0.22
+      },
+      {
+       "color": "#11141a",
+       "share": 0.19
+      },
+      {
+       "color": "#c3c9d6",
+       "share": 0.1
+      },
+      {
+       "color": "#aab2c2",
+       "share": 0.08
+      }
+     ],
+     "button": {
+      "bg": "#58c760",
+      "hsl": {
+       "h": 124,
+       "s": 0.5,
+       "l": 0.56
+      },
+      "fg": "#11141a"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 6,
+     "inHero": 2,
+     "radius": "pill",
+     "height": 31,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Install free",
+      "Install free"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 8,
+     "shadowOverlay": 0,
+     "shadowSamples": [
+      "figure.andro-light.m-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "div.min-w-0.overflow-hidden → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+      "li.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0"
+     ],
+     "gradients": 1,
+     "scrims": 0,
+     "gradientSamples": [
+      "div.pointer-events-none.absolute → radial-gradient(62% 58% at 46% 40%, rgba(88, 199, 96, 0.62), rgba(88, 199, 96, 0.26) 50%, rgba(0, 0, 0, 0) 100"
+     ],
+     "gradientText": 0,
+     "hairlines": 35,
+     "hairlineSamples": [
+      "div.flex.items-center 351px",
+      "div.flex.border-b 352px",
+      "div.flex.min-w-0 373px",
+      "div.flex.items-center 358px",
+      "p.border-b.border-white/10 350px"
+     ],
+     "outlinedBoxes": 5,
+     "dashed": 0,
+     "blurred": 1,
+     "roundedBoxes": 9,
+     "boxRadius": 8,
+     "squareMedia": 1,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1762
+      }
+     ]
+    },
+    "heroMedia": [
+     {
+      "type": "bg-image",
+      "ratio": 1
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": true,
+     "height": 64,
+     "floatingPill": false,
+     "blur": true
+    },
+    "fontsLoaded": [
+     "geist",
+     "ibm plex mono",
+     "bricolage grotesque",
+     "instrument sans",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 8324,
+    "margins": {
+     "left": 20,
+     "right": 20
+    },
+    "sections": [
+     {
+      "sel": "section.overflow-x-clip.bg-mist",
+      "tag": "section",
+      "top": 64,
+      "height": 1307,
+      "words": 171,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Your coding agent finally knows why.",
+       "size": 46,
+       "tag": "h1"
+      },
+      "left": 20,
+      "right": 17,
+      "textLeft": 20,
+      "textRight": 17,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.bg-mist.pb-14",
+      "tag": "section",
+      "top": 1371,
+      "height": 994,
+      "words": 93,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "The reason for a line is rarely in the line.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section.andro-ink.andro-dots",
+      "tag": "section",
+      "top": 2392,
+      "height": 1199,
+      "words": 99,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Five searches and a guess, or one cited answer.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 27,
+      "textLeft": 20,
+      "textRight": 27,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#install.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 3618,
+      "height": 1481,
+      "words": 134,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Two minutes to your first cited answer.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#integrations.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 5099,
+      "height": 365,
+      "words": 27,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Reads from the tools where decisions get made.",
+       "size": 18,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 29,
+      "textLeft": 20,
+      "textRight": 29,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#trust.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 5464,
+      "height": 864,
+      "words": 91,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "The index lives on your host, not ours.",
+       "size": 32,
+       "tag": "h2"
+      },
+      "left": 20,
+      "right": 24,
+      "textLeft": 20,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "section#pricing.scroll-mt-16.bg-mist",
+      "tag": "section",
+      "top": 6328,
+      "height": 1012,
+      "words": 63,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "₹0",
+       "size": 48,
+       "tag": "span"
+      },
+      "left": 20,
+      "right": 34,
+      "textLeft": 20,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     },
+     {
+      "sel": "div.andro-ink.andro-dots",
+      "tag": "div",
+      "top": 7367,
+      "height": 957,
+      "words": 52,
+      "media": 0,
+      "middle": 9973,
+      "heading": {
+       "text": "Join the first 20 teams.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Your coding agent finally knows why.",
+      "size": 46,
+      "top": 112,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 20,
+      "n": 20
+     },
+     {
+      "x": 37,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 21,
+    "bodySize": 16,
+    "stage": true,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "2 headline(s) wrap past two lines at 1440px: \"Two minutes to your first cited answer.\" → 3 lines (7 words, 57.6px); \"The index lives on your host, not ours.\" → 4 lines (8 words, 54.4px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "statement-length",
+   "width": 1440,
+   "message": "1 large-set statement(s) run past 3 lines at 1440px: \"Raised in PR #412 for bulk Zoho exports;…\" → 4 lines at 33.6px",
+   "fix": "A statement set large is about 30 words. Cut it, or set the rest as ordinary body text."
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "3 eyebrow/kicker label(s) above headings: \"andro_investigate\" above \"Raised in PR #412 for bulk Zoho exports;\"; \"Free\" above \"₹0\"; \"Team\" above \"TBD\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: JetBrains Mono, IBM Plex Mono — e.g. \"8\", \"{ zoho } ;\", \"import\", \"from\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "gradient",
+   "width": 1440,
+   "message": "1 gradient fill(s): div.pointer-events-none.absolute → radial-gradient(62% 58% at 46% 40%, rgba(88, 199, 96, 0.62), rgba(88, 199, 96, 0.26) 50%, rgba(0, 0, 0, 0) 100",
+   "fix": "Use a flat colour or a real image. The only gradient allowed by default is a neutral scrim over a photo for legibility.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "shadow",
+   "width": 1440,
+   "message": "8 box-shadow(s) on elements at rest: figure.andro-light.m-0 → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | div.rounded-lg.border → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0 | div.min-w-0.overflow-hidden → rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0",
+   "fix": "Remove. Separate surfaces with a tone step or space. Shadows are for things that really float (menus, dialogs, sticky bars).",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "36 thin rule(s)/divider line(s): div.flex.items-center 1268px | nav.hidden.border-r 210px | div.flex.border-b 716px | div.flex.min-w-0 403px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "5 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "1 row(s) of identical cards each topped with a small icon (4 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #faf9f4).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "font-count",
+   "width": 1440,
+   "message": "4 typefaces in use (Instrument Sans, JetBrains Mono, Bricolage Grotesque, IBM Plex Mono).",
+   "fix": "Two at most: one display, one text. Often one is enough.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "18 different font sizes (11, 12, 13, 14, 15, 16, 17, 18, 20, 24, 34, 54, 58, 62, 74, 80, 99, 208).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 0 picture(s) on the page (0 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "6 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "off-centre",
+   "width": 1440,
+   "message": "The page sits off-centre: its content comes to 176px from the left edge but only to 67px from the right, at 1440px.",
+   "fix": "Give the page one pair of equal margins. Check the wrapper for a max-width without margin-inline: auto, a grid with an empty last column, or padding on one side only. If one side is meant to hold air, it must still be closed by something that reaches the margin (a picture, the navigation's last item, a figure)."
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"Your coding agent finally knows why.\" (screen 1, 100% hidden); \"The reason for a line is rarely in the line.\" (screen 2, 100% hidden); \"why?\" (screen 2, 100% hidden); \"Five searches and a guess, or one cited answer.\" (screen 3, 100% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "1 headline(s) wrap past two lines at 768px: \"The index lives on your host, not ours.\" → 3 lines (8 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "measure",
+   "width": 768,
+   "message": "Longest paragraph runs about 100 characters per line.",
+   "fix": "Cap paragraphs at 45–75 characters (max-width: 60ch)."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "3 headline(s) wrap past two lines at 390px: \"Your coding agent finally knows why.\" → 3 lines (6 words, 46.4px); \"Five searches and a guess, or one cited answer.\" → 3 lines (9 words, 32px); \"The index lives on your host, not ours.\" → 3 lines (8 words, 32px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/desktop-fold.jpg",
+   "pages": [
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/desktop-page-01.jpg",
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/tablet-fold.jpg",
+   "pages": [
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/tablet-page-01.jpg",
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/mobile-fold.jpg",
+   "pages": [
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/mobile-page-01.jpg",
+    "/home/chan/Documents/GitHub/andromedia/landing/.taste-skill/before/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

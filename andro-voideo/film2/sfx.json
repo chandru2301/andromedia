@@ -1,0 +1,11 @@
+[
+  {"id": "air", "prompt": "Very soft airy whoosh, a gentle breath of air passing by, smooth and light, no low boom, no impact", "seconds": 1.0},
+  {"id": "airlong", "prompt": "Long soft airy swoosh, gentle wind sweep that rises and fades, light, silky and premium, no impact", "seconds": 1.8},
+  {"id": "tap", "prompt": "Soft muted cloudy click, a gentle rounded UI tap, padded and warm, very subtle and quiet", "seconds": 0.4},
+  {"id": "place", "prompt": "A small paper card gently set down on a soft desk, light papery pat with a little air, quiet and close", "seconds": 0.6},
+  {"id": "keys", "prompt": "Quiet soft laptop typing, a short burst of gentle muffled keystrokes, light and close", "seconds": 1.4},
+  {"id": "thread", "prompt": "Soft airy shimmering swish, like a silk thread pulled quickly through the air, light, smooth and delicate", "seconds": 1.4},
+  {"id": "chime", "prompt": "Soft warm glassy chime, one gentle bell tone with a long airy tail, premium and calm, subtle", "seconds": 1.6},
+  {"id": "dull", "prompt": "Soft dull muted tap, like a felt pen dot on paper, short, low and gentle, no click", "seconds": 0.4},
+  {"id": "rewind", "prompt": "Soft airy reverse swish, gentle rewinding whoosh that sucks backwards, light and smooth", "seconds": 1.0}
+]
